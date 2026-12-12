@@ -273,7 +273,15 @@
     border-radius:12px;padding:8px 16px;font-weight:900;font-size:15px;flex-shrink:0}
   .img-hint{color:#374151;font-weight:700;font-size:14.5px;line-height:1.85;margin:8px 0 12px}
   .img-hint strong{color:var(--orange-dark)}
-  .img-preview{display:block;width:100%;height:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+  .img-preview{display:block;width:100%;height:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff;
+    -webkit-touch-callout:default}
+  .img-actions{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 14px}
+  @media(min-width:480px){.img-actions{grid-template-columns:1fr 1fr}}
+  .img-actions .btn-save{width:100%}
+  .img-download{display:flex;align-items:center;justify-content:center;min-height:52px;
+    background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:14px;
+    padding:13px 10px;font-size:17px;font-weight:900;text-decoration:none;text-align:center}
+  .img-download:hover{background:#eff6ff}
   .save-fallback-link{background:none;border:none;color:var(--orange-dark);font-weight:900;
     font-size:14px;text-decoration:underline;padding:2px 4px;min-height:0}
 
@@ -1395,7 +1403,11 @@
           <h3>صورة نتيجتك جاهزة</h3>
           <button class="img-close" id="imgCloseBtn" type="button">إغلاق ✕</button>
         </div>
-        <p class="img-hint">اضغط مطولاً على الصورة واختر «حفظ الصورة».</p>
+        <p class="img-hint" id="imgHint">اضغط مطولاً على الصورة واختر «حفظ الصورة» عشان تنزل في معرض الصور عندك، أو استخدم الأزرار دي.</p>
+        <div class="img-actions">
+          <button class="btn-save" id="imgShareBtn" type="button">حفظ / مشاركة الصورة</button>
+          <a class="img-download" id="imgDownloadBtn" href="#" download>تنزيل الصورة مباشرة</a>
+        </div>
         <img class="img-preview" id="imgPreview" alt="صورة نتيجة الحسبة — اضغط مطولاً لحفظها" />
         <div class="save-msg" id="imgMsg" role="status"></div>
       </div>
@@ -3171,10 +3183,14 @@ document.getElementById('distInput').addEventListener('change', function(e){
   update('dist');
 });
 
-/* حفظ الصورة بضغطة واحدة: الصورة بتتجهّز مسبقاً وانت على شاشة النتيجة،
-   فضغطة «حفظ النتيجة كصورة» تفتح مباشرة قائمة المشاركة/الحفظ بتاعة الموبايل
-   (Web Share بالملف) لو متاحة، ولو مش متاحة تنزّل PNG مباشرة، ولو التنزيل
-   مش متاح تفتح الصورة بتعليمة واحدة قصيرة: اضغط مطولاً واختر حفظ. */
+/* حفظ الصورة — لازم يشتغل على أي موبايل، حتى لو اللينك مفتوح من جوه
+   واتساب/فيسبوك: التنزيل التلقائي (a[download]) بيخسر بصمت في متصفحات
+   التطبيقات وبعض موبايلات أندرويد، وقائمة المشاركة في أندرويد مفيهاش
+   «حفظ» أصلاً. فعلى الموبايل الصورة نفسها بتظهر قدام المستخدم في نافذة
+   يقدر يحفظها منها بضغطة مطولة (دي بتشتغل في كل حتة) أو بزرار حفظ/مشاركة
+   أو زرار تنزيل بيضغطه بنفسه. آيفون بس بيفتح قائمة المشاركة مباشرة لأن
+   فيها «حفظ الصورة»، والكمبيوتر بينزّل على طول. الصورة JPEG خفيفة بدل
+   PNG تقيل عشان التجهيز والحفظ ما يفشلوش على الموبايلات الضعيفة. */
 var savedImage = { blob:null, url:null, file:null, name:'', sig:'' };
 var prerenderTimer = null, prerenderBusy = false;
 function resultSig(){
@@ -3194,37 +3210,61 @@ function loadHtml2Canvas(){
 }
 function canvasToBlob(canvas){
   return new Promise(function(resolve){
-    if (canvas.toBlob){ canvas.toBlob(function(b){ resolve(b); }, 'image/png'); return; }
+    if (canvas.toBlob){ canvas.toBlob(function(b){ resolve(b); }, 'image/jpeg', 0.92); return; }
     try{
-      var parts = canvas.toDataURL('image/png').split(','), bin = atob(parts[1]);
+      var parts = canvas.toDataURL('image/jpeg', 0.92).split(','), bin = atob(parts[1]);
       var arr = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      resolve(new Blob([arr], {type:'image/png'}));
+      resolve(new Blob([arr], {type:'image/jpeg'}));
     }catch(e){ resolve(null); }
   });
+}
+/* مقاس الصورة: ضعف مقاس الشاشة للوضوح، بس بسقف للعرض والطول عشان
+   الكانفس ما يبقاش ضخم ويفشل على موبايل ضعيف. الطول بيتحسب والتفاصيل
+   مفتوحة (زي ما هتتصوّر) — فتح وقفل في نفس اللحظة من غير ما الشاشة ترسم. */
+function captureScale(){
+  var card = document.getElementById('resultCard');
+  var det = document.getElementById('calcDetails');
+  var wasOpen = det ? det.open : false;
+  if (det && !wasOpen) det.open = true;
+  var w = card.offsetWidth || 380, h = card.offsetHeight || 1600;
+  if (det && !wasOpen) det.open = false;
+  return Math.max(1, Math.min(2, 1080 / w, 6000 / h));
+}
+function renderResultCanvas(scale){
+  var shot = html2canvas(document.getElementById('resultCard'),
+    { scale:scale, backgroundColor:'#ffffff', useCORS:true, logging:false,
+      onclone: function(clonedDoc){
+        /* الصورة شايلة الأرقام النهائية والتفاصيل الكاملة سواء القسم مفتوح
+           أو مقفول على الشاشة — ومن غير أزرار الواتساب وحفظ الصورة */
+        var card = clonedDoc.getElementById('resultCard');
+        if (card) card.classList.add('capturing');
+        var det = clonedDoc.getElementById('calcDetails');
+        if (det) det.open = true;
+      } });
+  /* لو التصوير علّق على موبايل ضعيف، ما نسيبش الزرار واقف على «جاري التجهيز» */
+  return Promise.race([shot, new Promise(function(resolve, reject){
+    setTimeout(function(){ reject(new Error('timeout')); }, 25000);
+  })]);
 }
 function prepareResultImage(){
   var sig = resultSig();
   if (savedImage.sig === sig && savedImage.blob) return Promise.resolve(savedImage);
   return loadHtml2Canvas().then(function(){
-    return html2canvas(document.getElementById('resultCard'),
-      { scale:2, backgroundColor:'#ffffff', useCORS:true, logging:false,
-        onclone: function(clonedDoc){
-          /* الصورة شايلة الأرقام النهائية والتفاصيل الكاملة سواء القسم مفتوح
-             أو مقفول على الشاشة — ومن غير أزرار الواتساب وحفظ الصورة */
-          var card = clonedDoc.getElementById('resultCard');
-          if (card) card.classList.add('capturing');
-          var det = clonedDoc.getElementById('calcDetails');
-          if (det) det.open = true;
-        } });
-  }).then(canvasToBlob).then(function(blob){
+    var scale = captureScale();
+    return renderResultCanvas(scale).then(canvasToBlob).then(function(blob){
+      if (blob) return blob;
+      /* فشل الترميز بالمقاس الكبير؟ محاولة تانية بمقاس أصغر قبل ما نستسلم */
+      return renderResultCanvas(Math.max(1, scale * 0.6)).then(canvasToBlob);
+    });
+  }).then(function(blob){
     if (!blob) throw new Error('blob');
     if (savedImage.url) URL.revokeObjectURL(savedImage.url);
     savedImage.blob = blob;
     savedImage.sig = sig;
-    savedImage.name = 'masarak-beitak-' + state.projectId + '-' + state.area + 'm.png';
+    savedImage.name = 'masarak-beitak-' + state.projectId + '-' + state.area + 'm.jpg';
     savedImage.url = URL.createObjectURL(blob);
-    try{ savedImage.file = new File([blob], savedImage.name, {type:'image/png'}); }
+    try{ savedImage.file = new File([blob], savedImage.name, {type:'image/jpeg'}); }
     catch(e){ savedImage.file = null; }
     return savedImage;
   });
@@ -3240,13 +3280,38 @@ function schedulePrerender(){
     prepareResultImage().catch(function(){}).then(function(){ prerenderBusy = false; });
   }, 600);
 }
+/* بيئة الحفظ: آيفون/آيباد، متصفح جوه تطبيق (واتساب/فيسبوك/إنستجرام…)،
+   ولا متصفح عادي — كل واحدة ليها طريق حفظ مضمون مختلف */
+var saveEnv = (function(){
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Telegram|TikTok|musical_ly|Messenger|MicroMessenger|Snapchat|; wv\)/.test(ua) ||
+    (ios && !/Safari\//.test(ua)); /* سفاري الحقيقي فيه Safari/ — اللي من غيرها متصفح جوه تطبيق */
+  var touch = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+    navigator.maxTouchPoints > 0;
+  return { ios:ios, inApp:inApp, touch:touch };
+})();
+function canShareImage(){
+  return !!(savedImage.file && navigator.canShare &&
+    navigator.canShare({files:[savedImage.file]}));
+}
 function closeImgOverlay(){
   document.getElementById('imgOverlay').hidden = true;
   document.body.style.overflow = '';
 }
+/* النافذة هي طريق الحفظ المضمون على الموبايل: الصورة قدامك، تحفظها
+   بضغطة مطولة، أو بزرار الحفظ/المشاركة، أو بتنزيل بتضغطه بنفسك */
 function openImgOverlay(){
   document.getElementById('imgPreview').src = savedImage.url;
   document.getElementById('imgMsg').textContent = '';
+  document.getElementById('imgHint').textContent = saveEnv.inApp
+    ? 'انت فاتح اللينك من جوه تطبيق، والتنزيل التلقائي ممكن ما يشتغلش هنا — اضغط مطولاً على الصورة واختر «حفظ الصورة» عشان تنزل في معرض الصور عندك، أو استخدم الأزرار دي.'
+    : 'اضغط مطولاً على الصورة واختر «حفظ الصورة» عشان تنزل في معرض الصور عندك، أو استخدم الأزرار دي.';
+  document.getElementById('imgShareBtn').style.display = canShareImage() ? '' : 'none';
+  var dl = document.getElementById('imgDownloadBtn');
+  dl.href = savedImage.url;
+  dl.setAttribute('download', savedImage.name);
   var overlay = document.getElementById('imgOverlay');
   overlay.hidden = false;
   overlay.scrollTop = 0;
@@ -3260,46 +3325,64 @@ document.getElementById('imgOverlay').addEventListener('click', function(e){
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape' && !document.getElementById('imgOverlay').hidden) closeImgOverlay();
 });
-function downloadOrShow(){
-  if ('download' in document.createElement('a')){
-    var a = document.createElement('a');
-    a.href = savedImage.url;
-    a.download = savedImage.name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    var el = document.getElementById('saveMsg');
-    el.className = 'save-msg no-print ok';
-    el.innerHTML = 'الصورة بتنزّل دلوقتي. ما نزلتش؟ ' +
-      '<button type="button" class="save-fallback-link" id="saveFallbackBtn">اضغط هنا لعرضها وحفظها</button>';
-    document.getElementById('saveFallbackBtn').addEventListener('click', openImgOverlay);
-  } else {
-    openImgOverlay();
-  }
+function shareResultImage(onFail){
+  navigator.share({ files:[savedImage.file], title:'نتيجة حاسبة بيتك في مصر — مسارك إلى الإسكان' })
+    .then(function(){ flashSave('تمام — اخترت الحفظ أو الإرسال من القائمة.', true); })
+    .catch(function(err){
+      if (err && err.name === 'AbortError') return; /* قفل القائمة بنفسه — بلا رسالة خطأ */
+      if (onFail) onFail();
+    });
 }
-function saveResultImage(){
-  if (savedImage.file && navigator.canShare && navigator.canShare({files:[savedImage.file]})){
-    navigator.share({ files:[savedImage.file], title:'نتيجة حاسبة بيتك في مصر — مسارك إلى الإسكان' })
-      .then(function(){ flashSave('تمام — اخترت الحفظ أو الإرسال من القائمة.', true); })
-      .catch(function(err){
-        if (err && err.name === 'AbortError') return; /* قفل القائمة بنفسه — بلا رسالة خطأ */
-        downloadOrShow();
-      });
+document.getElementById('imgShareBtn').addEventListener('click', function(){
+  trackEvent('save-image-share', 'حفظ/مشاركة الصورة من النافذة');
+  if (!canShareImage()) return;
+  shareResultImage(function(){
+    var el = document.getElementById('imgMsg');
+    el.className = 'save-msg err';
+    el.textContent = 'قائمة الحفظ ما فتحتش هنا — اضغط مطولاً على الصورة نفسها واختر «حفظ الصورة».';
+  });
+});
+document.getElementById('imgDownloadBtn').addEventListener('click', function(){
+  trackEvent('save-image-download', 'تنزيل الصورة من النافذة');
+  var el = document.getElementById('imgMsg');
+  el.className = 'save-msg ok';
+  el.textContent = 'التنزيل بدأ — لو ما ظهرش في التنزيلات، اضغط مطولاً على الصورة واختر «حفظ الصورة».';
+});
+function downloadDirect(){
+  var a = document.createElement('a');
+  a.href = savedImage.url;
+  a.download = savedImage.name;
+  document.body.appendChild(a);
+  a.click();
+  /* ما نشيلش اللينك في نفس اللحظة — بعض المتصفحات بتلغي التنزيل لو اتشال فوراً */
+  setTimeout(function(){ a.remove(); }, 4000);
+  var el = document.getElementById('saveMsg');
+  el.className = 'save-msg no-print ok';
+  el.innerHTML = 'الصورة بتنزّل دلوقتي. ما نزلتش؟ ' +
+    '<button type="button" class="save-fallback-link" id="saveFallbackBtn">اضغط هنا لعرضها وحفظها</button>';
+  document.getElementById('saveFallbackBtn').addEventListener('click', openImgOverlay);
+}
+/* readyNow: الصورة كانت مجهّزة قبل الضغطة، فالمشاركة تحصل في نفس ضغطة
+   المستخدم (شرط آيفون) — لو لسه متجهّزة بعد انتظار، النافذة أضمن */
+function saveResultImage(readyNow){
+  if (saveEnv.ios && !saveEnv.inApp && readyNow && canShareImage()){
+    shareResultImage(openImgOverlay);
     return;
   }
-  downloadOrShow();
+  if (saveEnv.touch){ openImgOverlay(); return; }
+  downloadDirect();
 }
 document.getElementById('saveBtn').addEventListener('click', function(){
   var btn = this;
   if (btn.disabled) return;
   trackEvent('save-image', 'حفظ الصورة');
-  if (savedImage.sig === resultSig() && savedImage.blob){ saveResultImage(); return; }
+  if (savedImage.sig === resultSig() && savedImage.blob){ saveResultImage(true); return; }
   var original = btn.innerHTML;
   btn.disabled = true; btn.textContent = 'جاري تجهيز الصورة…';
   flashSave('', true);
   prepareResultImage().then(function(){
     btn.disabled = false; btn.innerHTML = original;
-    saveResultImage();
+    saveResultImage(false);
   }).catch(function(){
     btn.disabled = false; btn.innerHTML = original;
     flashSave('حصلت مشكلة في تجهيز الصورة — جرّب تاني، ولو استمرت صوّر الشاشة وابعتهالنا واتساب.', false);
