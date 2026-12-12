@@ -1117,11 +1117,148 @@
     .countdown-bar .timer{font-size:12px;padding:2px 8px}
   }
 
+  /* ===== قائمة المفضلة: وحدات المشاريع المنشورة تفاصيلها ===== */
+  .home-fav-btn{position:relative;z-index:1;width:100%;margin-top:10px;background:rgba(245,130,32,.16);
+    border:2px solid rgba(255,176,102,.65);color:#ffe3c2;border-radius:16px;padding:15px;
+    font-size:17px;font-weight:900;transition:background .15s}
+  .home-fav-btn:hover{background:rgba(245,130,32,.28);color:#fff}
+  .btn-fav-jump{width:100%;margin-top:10px;background:#fff7ed;color:var(--orange-dark);
+    border:2px solid #fdba74;border-radius:16px;padding:14px;font-size:17px;font-weight:900;transition:background .15s}
+  .btn-fav-jump:hover{background:#ffedd5}
+  .fav-projects{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  @media(min-width:720px){.fav-projects{grid-template-columns:repeat(3,1fr)}}
+  .fav-proj{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;text-align:right;
+    box-shadow:0 4px 14px rgba(15,46,90,.05);transition:border-color .15s,background .15s,box-shadow .15s;width:100%}
+  .fav-proj:hover{border-color:#fdba74}
+  .fav-proj[aria-pressed="true"]{border-color:var(--orange);background:linear-gradient(180deg,#fffaf3,#fff3e6);
+    box-shadow:0 10px 24px rgba(245,130,32,.2)}
+  .fav-proj .fp-name{display:block;font-weight:900;color:var(--navy);font-size:16px;line-height:1.45}
+  .fav-proj .fp-meta{display:block;color:var(--muted);font-weight:700;font-size:12.5px;margin-top:2px;line-height:1.65}
+  .fav-proj .fp-picked{display:inline-block;background:var(--orange);color:#fff;font-size:11.5px;font-weight:900;
+    padding:2px 9px;border-radius:999px;margin-top:6px;line-height:1.65}
+  .fav-proj .warn-badge{display:inline-block;background:#fef2f2;color:var(--red-dark);border:1px solid #fecaca;
+    font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:999px;margin-top:6px;line-height:1.65}
+  .fav-filters{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+  .fav-filter{margin-bottom:14px}
+  .fav-filter:last-child{margin-bottom:0}
+  .fav-filter>span{display:block;font-size:14px;font-weight:900;color:var(--navy);margin-bottom:8px}
+  .fav-filter .compare-chips{margin-bottom:0}
+  .fav-filter .chip{padding:8px 14px;min-height:44px;font-size:14px}
+  .fav-tools{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  @media(min-width:560px){.fav-tools{grid-template-columns:1fr 1fr}}
+  .fav-tools label{display:block;font-size:14px;font-weight:900;color:var(--navy);margin-bottom:8px}
+  .fav-tools input,.fav-tools select{width:100%;min-height:52px;border:1.5px solid #cbd5e1;border-radius:12px;
+    padding:10px 12px;font-size:16px;font-weight:700;color:var(--ink);background:#fff}
+  .fav-count{font-weight:900;color:var(--navy);font-size:15px;margin:16px 0 10px;line-height:1.7}
+  .fav-count small{color:var(--muted);font-weight:700}
+  .fav-units{display:flex;flex-direction:column;gap:9px}
+  .fav-unit{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;background:#fff;
+    border:2px solid var(--line);border-radius:16px;padding:11px 12px;transition:border-color .15s,background .15s}
+  .fav-unit.picked{border-color:var(--orange);background:linear-gradient(180deg,#fffaf3,#fff3e6);
+    box-shadow:0 8px 20px rgba(245,130,32,.16)}
+  .fav-star{width:52px;height:52px;min-height:52px;border-radius:14px;border:2px solid var(--line);
+    background:#fff;color:#cbd5e1;font-size:27px;line-height:1;display:flex;align-items:center;justify-content:center;
+    transition:all .15s}
+  .fav-star:hover{border-color:#fdba74;color:#fdba74}
+  .fav-star[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff;
+    box-shadow:0 8px 18px rgba(245,130,32,.4)}
+  .fav-unit-main{min-width:0}
+  .fav-unit-title{font-weight:900;color:var(--navy);font-size:16px;line-height:1.5}
+  .fav-unit-sub{color:#475569;font-weight:700;font-size:13.5px;line-height:1.75}
+  .fav-unit-code{color:var(--muted);font-weight:700;font-size:12px;direction:ltr;unicode-bidi:isolate;text-align:right}
+  .fav-unit-amt{text-align:left;white-space:nowrap}
+  .fav-unit-amt .due{display:block;font-weight:900;color:var(--orange-dark);font-size:17px;line-height:1.4}
+  .fav-unit-amt .due small{font-size:11.5px;color:#9a3412}
+  .fav-unit-amt .sub{display:block;color:var(--muted);font-weight:700;font-size:12px;line-height:1.65}
+  .fav-unit-amt .warn{display:block;color:var(--red-dark);font-weight:900;font-size:11.5px;line-height:1.6}
+  @media(max-width:719px){
+    .fav-unit{grid-template-columns:48px 1fr;gap:6px 10px;padding:11px}
+    .fav-star{width:48px;height:48px;min-height:48px;font-size:24px}
+    .fav-unit-title{font-size:15.5px}
+    .fav-unit-amt{grid-column:2;text-align:right;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+    .fav-unit-amt .due{font-size:16.5px}
+  }
+  .fav-empty{background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:16px;padding:22px 16px;
+    text-align:center;color:var(--muted);font-weight:700;font-size:15px;line-height:1.9}
+  .fav-list{display:flex;flex-direction:column;gap:9px}
+  .fav-item{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;background:#fff;
+    border:2px solid #fed7aa;border-radius:16px;padding:11px 12px}
+  .fav-prio{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;
+    font-size:18px;display:flex;align-items:center;justify-content:center}
+  .fav-item:first-child .fav-prio{background:var(--orange);box-shadow:0 8px 18px rgba(245,130,32,.4)}
+  .fav-item-btns{display:flex;gap:6px}
+  .fav-mini{width:44px;height:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;color:var(--navy);font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .fav-mini:hover{border-color:#fdba74;background:#fff7ed}
+  .fav-mini:disabled{opacity:.3;cursor:not-allowed}
+  .fav-mini.remove{color:var(--red-dark)}
+  @media(max-width:430px){
+    .fav-item{grid-template-columns:34px 1fr;gap:8px}
+    .fav-prio{width:34px;height:34px;font-size:16px}
+    .fav-item-btns{grid-column:2;justify-content:flex-start}
+  }
+  .fav-name-row{margin-top:16px}
+  .fav-name-row label{display:block;font-size:14px;font-weight:900;color:var(--navy);margin-bottom:8px}
+  .fav-name-row input{width:100%;min-height:52px;border:1.5px solid #cbd5e1;border-radius:12px;
+    padding:10px 12px;font-size:16px;font-weight:700;color:var(--ink);background:#fff}
+  /* شيت المفضلة: الجدول اللي بيتصوّر ويتبعت */
+  .fav-sheet{margin-top:16px;border:2px solid #e2e8f0;border-radius:20px;overflow:hidden;background:#fff;
+    box-shadow:0 16px 40px rgba(15,46,90,.14)}
+  .fav-sheet-head{background:linear-gradient(120deg,var(--navy-dark),var(--navy) 55%,var(--navy-soft));
+    color:#fff;padding:16px 18px}
+  .fav-sheet-head .fs-brand{font-weight:900;font-size:15px}
+  .fav-sheet-head .fs-brand .orange{color:var(--orange)}
+  .fav-sheet-head h3{margin:6px 0 2px;font-size:22px;font-weight:900;line-height:1.45}
+  .fav-sheet-head .fs-meta{font-size:13.5px;font-weight:700;color:#bfdbfe;line-height:1.8}
+  .fav-table{width:100%;border-collapse:collapse;font-size:14px}
+  .fav-table th{background:#eff6ff;color:var(--navy);font-weight:900;font-size:13px;
+    padding:10px 8px;border-bottom:2px solid #bfdbfe;line-height:1.55;text-align:right}
+  .fav-table td{padding:10px 8px;border-bottom:1px dashed #e5e7eb;vertical-align:top;line-height:1.65}
+  .fav-table tr:last-child td{border-bottom:none}
+  .fav-table .c-prio{font-weight:900;color:var(--orange-dark);font-size:17px;text-align:center;width:38px}
+  .fav-table .c-unit{font-weight:900;color:var(--navy)}
+  .fav-table .c-unit small{display:block;color:var(--muted);font-weight:700;font-size:11.5px;direction:ltr;unicode-bidi:isolate;text-align:right}
+  .fav-table .c-num{white-space:nowrap;font-weight:900;color:var(--navy);text-align:left}
+  .fav-table .c-num small{display:block;color:var(--muted);font-weight:700;font-size:11px}
+  .fav-table .c-due{color:var(--orange-dark)}
+  .fav-table .c-warn{display:block;color:var(--red-dark);font-weight:900;font-size:11px;white-space:normal}
+  .fav-sheet-foot{padding:12px 18px 16px;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.95;
+    border-top:1px solid var(--line);background:#f8fafc}
+  .fav-sheet-foot strong{color:var(--navy)}
+  @media(max-width:560px){
+    .fav-table{font-size:12.5px;table-layout:fixed}
+    .fav-table th{font-size:11.5px;padding:8px 4px}
+    .fav-table td{padding:8px 4px;overflow-wrap:anywhere}
+    .fav-table th:nth-child(1){width:8%}
+    .fav-table th:nth-child(2){width:22%}
+    .fav-table th:nth-child(3){width:18%}
+    .fav-table th:nth-child(4){width:10%}
+    .fav-table th:nth-child(5){width:21%}
+    .fav-table th:nth-child(6){width:21%}
+    .fav-table .c-prio{width:auto;font-size:15px}
+    .fav-table .c-num{white-space:normal;font-size:12px}
+    .fav-sheet-head{padding:14px 14px}
+    .fav-sheet-head h3{font-size:19px}
+    .fav-sheet-foot{padding:10px 14px 14px}
+  }
+  .fav-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+  @media(min-width:560px){.fav-actions{grid-template-columns:1fr 1fr}}
+  .fav-actions .btn-wa{margin-top:0}
+  .fav-actions button:disabled{opacity:.45;cursor:not-allowed}
+  .fav-clear{width:100%;margin-top:10px;background:transparent;border:none;color:var(--red-dark);
+    font-size:15px;font-weight:900;text-decoration:underline;padding:8px}
+  .tab .tab-badge{position:absolute;top:2px;inset-inline-end:calc(50% - 24px);background:var(--orange);color:#fff;
+    font-size:10.5px;font-weight:900;min-width:19px;height:19px;border-radius:999px;padding:0 5px;
+    display:flex;align-items:center;justify-content:center;line-height:1}
+  .tab .tab-badge[hidden]{display:none}
+
   @media print{
     body{background:#fff}
     .onboard,.countdown-bar,.wa-float,.tabbar,footer,.actions,.save-msg,.no-print,.screen-bar,.screen-nav,.img-overlay,.dd-backdrop,.dd-panel{display:none !important}
     .screen{display:none !important}
     #screen-4{display:block !important}
+    body[data-tab="favorites"] #screen-4{display:none !important}
+    body[data-tab="favorites"] #screen-7{display:block !important}
     .wrap{padding:0;max-width:none}
     .card{box-shadow:none;border-top:none;margin-top:0;padding:10px}
     .result-card{border:1.5px solid #cbd5e1}
@@ -1273,6 +1410,7 @@
         <button type="button" class="home-btn-primary" id="homeStartBtn">ابدأ الحسبة ←</button>
         <button type="button" class="home-btn-ghost" id="homeIntroBtn">▶ شاهد التعريف بالبرنامج</button>
       </div>
+      <button type="button" class="home-fav-btn" id="homeFavBtn">★ اعمل قائمة مفضلة من وحدات المشاريع المنشورة تفاصيلها</button>
       <span class="eligibility">الأهلية: مصري بالخارج، 21 سنة فأكثر — ويمكن حجز أكثر من وحدة.</span>
     </div>
     <div class="home-features">
@@ -1385,6 +1523,7 @@
           </button>
           <button class="btn-save" id="saveBtn" type="button">حفظ النتيجة كصورة</button>
         </div>
+        <button class="btn-fav-jump" id="favJumpBtn" type="button" hidden>★ وحدات المشروع ده منشورة رسمياً — ضيفها لقائمة مفضلتك</button>
         <input class="copy-link-field" id="copyLinkField" type="text" readonly hidden
                aria-label="لينك حسابك — انسخه يدوياً" />
         <div class="save-msg" id="saveMsg" role="status"></div>
@@ -1400,7 +1539,7 @@
     <div class="img-overlay no-print" id="imgOverlay" hidden role="dialog" aria-modal="true" aria-label="صورة نتيجة الحسبة">
       <div class="img-sheet">
         <div class="img-sheet-head">
-          <h3>صورة نتيجتك جاهزة</h3>
+          <h3 id="imgTitle">صورة نتيجتك جاهزة</h3>
           <button class="img-close" id="imgCloseBtn" type="button">إغلاق ✕</button>
         </div>
         <p class="img-hint" id="imgHint">اضغط مطولاً على الصورة واختر «حفظ الصورة» عشان تنزل في معرض الصور عندك، أو استخدم الأزرار دي.</p>
@@ -1494,6 +1633,76 @@
     <p class="consult-note">راجع الرسالة وعدّلها قبل ما تبعت.</p>
   </section>
 
+  <!-- ===== قائمة المفضلة: وحدات المشاريع الخمسة المنشورة تفاصيلها رسمياً ===== -->
+  <section class="card screen" id="screen-7" data-title="قائمة المفضلة" aria-label="قائمة الوحدات المفضلة">
+    <h2 class="section-head">★ قائمة المفضلة</h2>
+    <p class="section-sub">المشاريع الخمسة اللي نزلت قوائم وحداتها التفصيلية رسمياً على موقع بيتك في مصر — علّم بالنجمة على الوحدات اللي عايزها، رتّبها بالأولوية، وبعدين احفظها جدول صورة أو شيت Excel أو ابعتها واتساب لينا أو للي هيحجزلك.</p>
+
+    <h3 class="consult-step">1 — اختر المشروع وعلّم على وحداتك</h3>
+    <div class="fav-projects" id="favProjects" role="group" aria-label="مشاريع المفضلة المنشورة تفاصيلها"></div>
+
+    <div class="controls tier-big" style="grid-template-columns:1fr;margin-top:16px">
+      <div class="ctl">
+        <label>شريحة الاستكمال اللي هتحجز عليها</label>
+        <div class="seg tiers" id="favTierSeg" role="group" aria-label="شريحة استكمال قائمة المفضلة"></div>
+        <div class="ctl-note" id="favTierNote"></div>
+      </div>
+    </div>
+
+    <div class="fav-filters" id="favFilters"></div>
+    <div class="fav-tools">
+      <div>
+        <label for="favSearch">ابحث برقم الوحدة أو كودها</label>
+        <input type="search" id="favSearch" placeholder="مثال: 126A/42/1 أو 12" autocomplete="off" />
+      </div>
+      <div>
+        <label for="favSort">ترتيب عرض الوحدات</label>
+        <select id="favSort">
+          <option value="unit">العمارة ثم رقم الوحدة</option>
+          <option value="due">الأقل استكمالاً الأول</option>
+          <option value="dist">الأقل تميّزاً الأول</option>
+          <option value="area">الأصغر مساحة الأول</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="fav-count" id="favCount" role="status"></p>
+    <div class="fav-units" id="favUnits"></div>
+
+    <h3 class="consult-step">2 — قائمتك مرتبة بالأولوية</h3>
+    <p class="section-sub" style="margin-bottom:12px">رقم 1 هي أول وحدة هتتحجزلك، ولو ما اتاحتش ننزل للي بعدها — رتّب بالأسهم زي ما تحب. والقائمة بتفضل موجودة طول ما الصفحة مفتوحة، فاحفظها أو انسخ لينكها قبل ما تقفل.</p>
+    <div class="fav-list" id="favList"></div>
+    <button type="button" class="fav-clear" id="favClearBtn" hidden>امسح القائمة كلها</button>
+
+    <div class="fav-name-row">
+      <label for="favName">اسم صاحب القائمة (اختياري — بيظهر على الجدول)</label>
+      <input type="text" id="favName" placeholder="مثال: أحمد محمد" autocomplete="name" maxlength="60" />
+    </div>
+
+    <h3 class="consult-step">3 — جدول المفضلة جاهز للمشاركة</h3>
+    <div class="currency-bar no-print" style="margin-top:0">
+      <span class="cb-label">عملة العرض</span>
+      <div data-currency-dd></div>
+      <div class="currency-note"></div>
+    </div>
+    <div class="fav-sheet" id="favSheet"></div>
+
+    <div class="fav-actions no-print">
+      <a class="btn-wa disabled" id="favWaBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">ابعت القائمة لينا واتساب واطلب استشارة مجانية</a>
+      <button class="btn-save" id="favSaveBtn" type="button">حفظ الجدول كصورة</button>
+      <button class="btn-copy-link" id="favCsvBtn" type="button">تنزيل شيت Excel (CSV)</button>
+      <button class="btn-copy-link" id="favCopyLinkBtn" type="button">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span id="favCopyLinkLabel">انسخ لينك القائمة</span>
+      </button>
+      <button class="btn-copy-link" id="favCopyTextBtn" type="button">انسخ القائمة كنص</button>
+    </div>
+    <input class="copy-link-field" id="favCopyField" type="text" readonly hidden
+           aria-label="لينك قائمة المفضلة — انسخه يدوياً" />
+    <div class="save-msg" id="favMsg" role="status"></div>
+    <p class="consult-note">اللينك بيفتح على نفس قائمتك بالضبط — ابعته للي هيحجزلك أو احفظه عندك وارجعله أي وقت.</p>
+  </section>
+
 
   <nav class="screen-nav no-print" aria-label="التنقل بين الشاشات">
     <button type="button" class="nav-btn" id="prevBtn">→ رجوع</button>
@@ -1508,6 +1717,8 @@
         <span class="tab-ic"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>الرئيسية</button>
       <button type="button" class="tab" data-tab="calc" aria-current="false">
         <span class="tab-ic"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span>الحاسبة</button>
+      <button type="button" class="tab" data-tab="favorites" aria-current="false">
+        <span class="tab-ic"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>المفضلة<span class="tab-badge" id="favTabBadge" hidden>0</span></button>
       <a class="tab wa-tab" href="https://wa.me/201107833770?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B3%D8%A7%D8%B1%D9%83%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9%20%D8%A8%D9%8A%D8%AA%D9%83%20%D9%81%D9%8A%20%D9%85%D8%B5%D8%B1." target="_blank" rel="noopener" aria-label="تواصل واتساب مع مسارك">
         <span class="tab-ic wa-ic"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.052 12c0 4.962-4.038 9-9 9a8.96 8.96 0 0 1-4.521-1.222l-.323-.192-3.364.881.895-3.277-.211-.336A8.963 8.963 0 0 1 3.052 12c0-4.962 4.038-9 9-9s9 4.038 9 9zm-9-10.5C5.71 1.5 1.552 5.657 1.552 10.8c0 1.986.623 3.864 1.764 5.433l-1.26 4.615 4.72-1.238A10.457 10.457 0 0 0 12.052 22.5c5.342 0 9.5-4.157 9.5-9.3S17.394 1.5 12.052 1.5zm5.02 12.72c-.274-.138-1.63-.805-1.883-.897-.253-.092-.437-.138-.62.138-.184.276-.713.897-.873 1.08-.16.184-.322.207-.597.069-.276-.138-1.163-.429-2.215-1.371-.818-.733-1.37-1.638-1.53-1.914-.161-.276-.017-.425.12-.563.125-.125.276-.322.414-.483.138-.161.184-.276.276-.46.092-.184.046-.345-.023-.483-.069-.138-.62-1.494-.85-2.046-.224-.538-.452-.464-.62-.473-.16-.008-.344-.011-.528-.011-.184 0-.483.069-.735.345-.253.276-.965.943-.965 2.299s.988 2.667 1.126 2.851c.138.184 1.942 2.966 4.708 4.127.658.277 1.171.442 1.572.566.661.21 1.262.18 1.735.109.528-.079 1.63-.667 1.86-1.311.23-.644.23-1.196.16-1.311-.069-.115-.253-.184-.528-.322z"/></svg></span>واتساب</a>
       <button type="button" class="tab" data-tab="compare" aria-current="false">
@@ -2014,17 +2225,17 @@ function applyCalcLinkParams(){
   if (!consult.touched) consult.projects = [state.projectId];
   return true;
 }
-/* بناء رابط الحسبة الحالية على نفس عنوان الصفحة — أي باراميترات تانية موجودة
-   في الرابط (تتبّع مثلاً) بتفضل زي ما هي، وباراميترات الحسبة بتتحدّث بقيمها
+/* بناء رابط الحسبة الحالية على عنوان الحاسبة العام — باراميترات الحسبة
+   بتتحدّث بقيمها
    الحالية، ومصدر الدخول بيتحفظ في شريط العنوان (أو share لو الدخول كان
    مباشراً). أما اللينك اللي بيتنسخ بزر «انسخ لينك حسابك» فمصدره share دايماً
    (forShare) عشان اللي يفتحه يتحسب جاي من مشاركة، مش من منصة صاحب الحسبة. */
+var PUBLIC_CALC_URL = 'https://saif8rib.github.io/masarak-calculator/';
 function buildCalcLink(forShare){
   var base = projectById(state.projectId);
-  var url;
-  try { url = new URL(window.location.href); }
-  catch (e) { url = null; }
-  var params = url ? url.searchParams : new URLSearchParams();
+  var url = new URL(PUBLIC_CALC_URL);
+  var params = url.searchParams;
+  ['fav','favtier','favname'].forEach(function(k){ params.delete(k); });
   params.set('project', state.projectId);
   if (base.variants) params.set('variant', String(state.variant));
   else params.delete('variant');
@@ -2033,8 +2244,6 @@ function buildCalcLink(forShare){
   params.set('tier', String(state.tier));
   params.set('currency', state.currency);
   params.set('src', forShare ? 'share' : (state.entrySource || 'share'));
-  if (!url) return '?' + params.toString();
-  url.hash = '';
   return url.toString();
 }
 /* تحديث شريط العنوان بالحسبة الحالية من غير إعادة تحميل — عشان «الرابط
@@ -2042,8 +2251,7 @@ function buildCalcLink(forShare){
    وزر النسخ يفضل شغال لأنه بيبني الرابط وقت الضغط. */
 function syncCalcLinkToUrl(){
   try {
-    var link = buildCalcLink();
-    if (link !== window.location.href) window.history.replaceState(null, '', link);
+    window.history.replaceState(null, '', buildCalcLink());
   } catch (e) { /* العنوان مش قابل للتحديث هنا — النسخ لسه شغال */ }
 }
 
@@ -2424,6 +2632,8 @@ function renderResult(){
     (p.id === 'saba-october' ? ' وديعة صيانة صبا تقديرية — تُؤكَّد من الشركة المطوّرة.' : '') +
     (madinatyChanceNote(p) ? ' ' + madinatyChanceNote(p) : '') +
     (state.tier === 25 ? ' الأقساط تستمر بعد الاستلام عادي.' : '');
+  var favJump = document.getElementById('favJumpBtn');
+  if (favJump) favJump.hidden = !p.officialList;
   var rwa = document.getElementById('resultWaBtn');
   if (rwa) rwa.href = waLink(calcMessage(p, state.area, state.dist, state.tier, c));
 }
@@ -3048,6 +3258,546 @@ function renderConsult(){
   renderConsultState();
 }
 
+
+/* ===== قائمة المفضلة: وحدات المشاريع الخمسة المنشورة تفاصيلها رسمياً =====
+   البيانات من قوائم الوحدات التفصيلية الرسمية المنشورة على موقع بيتك في مصر
+   (ملفات 10 ديسمبر 2026): ويست فيو زايد 24 وحدة، صبا أكتوبر 182، ظلال أكتوبر
+   128 وحدة في القائمة المنشورة، ديارنا دمياط الجديدة 78، جنة زايد 25.
+   كل صف: [العمارة، رقم الوحدة، الدور، مساحة المباني، حديقة/رووف، الغرف،
+   نسبة التميّز، سعر المتر شامل التميّز، إجمالي الوحدة كاش، كود الوحدة].
+   الاستكمال والمصاريف بمعادلات القائمة نفسها من إجمالي الوحدة:
+   100% = الإجمالي×90% − جدية الحجز، 50% = الإجمالي×50% − الجدية،
+   25% = الإجمالي×25% − الجدية، والمصاريف 1.5% من الإجمالي — وجدية الحجز
+   في القوائم 534,900 EGP (10,000 USD). */
+var FAV_UNITS = {"west-view-zayed":[[27,1,0,100,70,"غرفتان",2.0,30690.0,3713490,"WEV-B-27-B-0-1"],[27,2,0,150,101,"3 غرف",5.0,31350.0,5647702,"WEV-B-27-B-0-2"],[27,3,0,150,64,"3 غرف",4.0,31050.0,5253660,"WEV-B-27-B-0-3"],[27,4,0,130,48,"3 غرف",0.3,30090.0,4344996,"WEV-B-27-B-0-4"],[27,1,1,130,0,"3 غرف",6.0,31740.0,4126200,"WEV-B-27-B-1-1"],[27,2,1,140,0,"3 غرف",6.0,31650.0,4431000,"WEV-B-27-B-1-2"],[27,3,1,140,0,"3 غرف",5.0,31350.0,4389000,"WEV-B-27-B-1-3"],[27,4,1,130,0,"3 غرف",4.0,31140.0,4048200,"WEV-B-27-B-1-4"],[27,1,2,130,0,"3 غرف",7.0,32040.0,4165200,"WEV-B-27-B-2-1"],[27,2,2,140,0,"3 غرف",7.0,31950.0,4473000,"WEV-B-27-B-2-2"],[27,3,2,140,0,"3 غرف",6.0,31650.0,4431000,"WEV-B-27-B-2-3"],[27,4,2,130,0,"3 غرف",5.0,31440.0,4087200,"WEV-B-27-B-2-4"],[27,1,3,130,0,"3 غرف",7.0,32040.0,4165200,"WEV-B-27-B-3-1"],[27,2,3,140,0,"3 غرف",7.0,31950.0,4473000,"WEV-B-27-B-3-2"],[27,3,3,140,0,"3 غرف",6.0,31650.0,4431000,"WEV-B-27-B-3-3"],[27,4,3,130,0,"3 غرف",5.0,31440.0,4087200,"WEV-B-27-B-3-4"],[27,1,4,130,0,"3 غرف",6.0,31740.0,4126200,"WEV-B-27-B-4-1"],[27,2,4,140,0,"3 غرف",6.0,31650.0,4431000,"WEV-B-27-B-4-2"],[27,3,4,140,0,"3 غرف",5.0,31350.0,4389000,"WEV-B-27-B-4-3"],[27,4,4,130,0,"3 غرف",4.0,31140.0,4048200,"WEV-B-27-B-4-4"],[27,1,6,130,0,"3 غرف",5.0,31440.0,4087200,"WEV-B-27-B-5-1"],[27,2,6,140,0,"3 غرف",5.0,31350.0,4389000,"WEV-B-27-B-5-2"],[27,3,6,140,0,"3 غرف",4.0,31050.0,4347000,"WEV-B-27-B-5-3"],[27,4,6,130,0,"3 غرف",3.0,30840.0,4009200,"WEV-B-27-B-5-4"]],"saba-october":[[1,1,0,140,0,"3 غرف",6.0,23987.8,3358292,"126/1/1"],[1,2,0,139,0,"3 غرف",6.0,23987.8,3334304,"126/1/2"],[1,3,0,139,0,"3 غرف",4.0,23535.2,3271393,"126/1/3"],[1,4,0,95,0,"غرفتان",6.0,23987.8,2278841,"126/1/4"],[1,5,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/1/5"],[1,6,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/1/6"],[1,7,1,134,0,"3 غرف",6.0,23987.8,3214365,"126/1/7"],[1,8,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/1/8"],[1,9,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/1/9"],[1,10,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/1/10"],[1,11,2,141,0,"3 غرف",6.0,23987.8,3382280,"126/1/11"],[1,12,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/1/12"],[1,13,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/1/13"],[1,14,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/1/14"],[1,15,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/1/15"],[1,16,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/1/16"],[1,17,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/1/17"],[1,18,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/1/18"],[1,19,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/1/19"],[1,20,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/1/20"],[1,21,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/1/21"],[1,22,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/1/22"],[1,23,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/1/23"],[1,24,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/1/24"],[2,1,0,140,0,"3 غرف",4.0,23535.2,3294928,"126/2/1"],[2,2,0,139,0,"3 غرف",6.0,23987.8,3334304,"126/2/2"],[2,3,0,139,0,"3 غرف",4.0,23535.2,3271393,"126/2/3"],[2,4,0,95,0,"غرفتان",2.0,23082.6,2192847,"126/2/4"],[2,5,1,134,0,"3 غرف",6.0,23987.8,3214365,"126/2/5"],[2,6,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/2/6"],[2,7,1,134,0,"3 غرف",6.0,23987.8,3214365,"126/2/7"],[2,8,1,134,0,"3 غرف",4.0,23535.2,3153717,"126/2/8"],[2,9,2,141,0,"3 غرف",6.0,23987.8,3382280,"126/2/9"],[2,10,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/2/10"],[2,11,2,141,0,"3 غرف",6.0,23987.8,3382280,"126/2/11"],[2,12,2,141,0,"3 غرف",4.0,23535.2,3318463,"126/2/12"],[2,13,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/2/13"],[2,14,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/2/14"],[2,15,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/2/15"],[2,16,3,141,0,"3 غرف",4.0,23535.2,3318463,"126/2/16"],[2,17,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/2/17"],[2,18,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/2/18"],[2,19,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/2/19"],[2,20,4,141,0,"3 غرف",4.0,23535.2,3318463,"126/2/20"],[2,21,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/2/21"],[2,22,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/2/22"],[2,23,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/2/23"],[2,24,6,141,0,"3 غرف",2.0,23082.6,3254647,"126/2/24"],[3,1,0,140,0,"3 غرف",6.0,23987.8,3358292,"126/3/1"],[3,2,0,139,0,"3 غرف",6.0,23987.8,3334304,"126/3/2"],[3,3,0,139,0,"3 غرف",4.0,23535.2,3271393,"126/3/3"],[3,4,0,95,0,"غرفتان",2.0,23082.6,2192847,"126/3/4"],[3,5,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/3/5"],[3,6,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/3/6"],[3,7,1,134,0,"3 غرف",6.0,23987.8,3214365,"126/3/7"],[3,8,1,134,0,"3 غرف",4.0,23535.2,3153717,"126/3/8"],[3,9,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/3/9"],[3,10,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/3/10"],[3,11,2,141,0,"3 غرف",6.0,23987.8,3382280,"126/3/11"],[3,12,2,141,0,"3 غرف",4.0,23535.2,3318463,"126/3/12"],[3,13,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/3/13"],[3,14,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/3/14"],[3,15,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/3/15"],[3,16,3,141,0,"3 غرف",4.0,23535.2,3318463,"126/3/16"],[3,17,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/3/17"],[3,18,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/3/18"],[3,19,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/3/19"],[3,20,4,141,0,"3 غرف",4.0,23535.2,3318463,"126/3/20"],[3,21,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/3/21"],[3,22,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/3/22"],[3,23,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/3/23"],[3,24,6,141,0,"3 غرف",2.0,23082.6,3254647,"126/3/24"],[5,1,0,140,0,"3 غرف",4.0,23535.2,3294928,"126/5/1"],[5,2,0,139,0,"3 غرف",6.0,23987.8,3334304,"126/5/2"],[5,3,0,139,0,"3 غرف",4.0,23535.2,3271393,"126/5/3"],[5,4,0,95,0,"غرفتان",2.0,23082.6,2192847,"126/5/4"],[5,5,1,134,0,"3 غرف",6.0,23987.8,3214365,"126/5/5"],[5,6,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/5/6"],[5,7,1,134,0,"3 غرف",6.0,23987.8,3214365,"126/5/7"],[5,8,1,134,0,"3 غرف",4.0,23535.2,3153717,"126/5/8"],[5,9,2,141,0,"3 غرف",6.0,23987.8,3382280,"126/5/9"],[5,10,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/5/10"],[5,11,2,141,0,"3 غرف",6.0,23987.8,3382280,"126/5/11"],[5,12,2,141,0,"3 غرف",4.0,23535.2,3318463,"126/5/12"],[5,13,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/5/13"],[5,14,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/5/14"],[5,15,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/5/15"],[5,16,3,141,0,"3 غرف",4.0,23535.2,3318463,"126/5/16"],[5,17,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/5/17"],[5,18,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/5/18"],[5,19,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/5/19"],[5,20,4,141,0,"3 غرف",4.0,23535.2,3318463,"126/5/20"],[5,21,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/5/21"],[5,22,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/5/22"],[5,23,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/5/23"],[5,24,6,141,0,"3 غرف",2.0,23082.6,3254647,"126/5/24"],[6,1,0,140,0,"3 غرف",6.0,23987.8,3358292,"126/6/1"],[6,2,0,139,0,"3 غرف",6.0,23987.8,3334304,"126/6/2"],[6,3,0,139,0,"3 غرف",4.0,23535.2,3271393,"126/6/3"],[6,4,0,95,0,"غرفتان",2.0,23082.6,2192847,"126/6/4"],[6,5,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/6/5"],[6,6,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/6/6"],[6,7,1,134,0,"3 غرف",6.0,23987.8,3214365,"126/6/7"],[6,8,1,134,0,"3 غرف",4.0,23535.2,3153717,"126/6/8"],[6,9,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/6/9"],[6,10,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/6/10"],[6,11,2,141,0,"3 غرف",6.0,23987.8,3382280,"126/6/11"],[6,12,2,141,0,"3 غرف",4.0,23535.2,3318463,"126/6/12"],[6,13,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/6/13"],[6,14,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/6/14"],[6,15,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/6/15"],[6,16,3,141,0,"3 غرف",4.0,23535.2,3318463,"126/6/16"],[6,17,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/6/17"],[6,18,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/6/18"],[6,19,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/6/19"],[6,20,4,141,0,"3 غرف",4.0,23535.2,3318463,"126/6/20"],[6,21,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/6/21"],[6,22,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/6/22"],[6,23,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/6/23"],[6,24,6,141,0,"3 غرف",2.0,23082.6,3254647,"126/6/24"],[8,1,0,140,0,"3 غرف",6.0,23987.8,3358292,"126/8/1"],[8,2,0,139,0,"3 غرف",6.0,23987.8,3334304,"126/8/2"],[8,3,0,139,0,"3 غرف",6.0,23987.8,3334304,"126/8/3"],[8,4,0,95,0,"غرفتان",4.0,23535.2,2235844,"126/8/4"],[8,5,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/8/5"],[8,16,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/8/16"],[8,17,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/8/17"],[8,18,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/8/18"],[8,19,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/8/19"],[8,20,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/8/20"],[8,21,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/8/21"],[8,22,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/8/22"],[8,23,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/8/23"],[8,24,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/8/24"],[11,1,0,140,0,"3 غرف",4.0,23535.2,3294928,"126/11/1"],[11,2,0,139,0,"3 غرف",6.0,23987.8,3334304,"126/11/2"],[11,3,0,139,0,"3 غرف",6.0,23987.8,3334304,"126/11/3"],[11,4,0,95,0,"غرفتان",6.0,23987.8,2278841,"126/11/4"],[11,5,1,134,0,"3 غرف",6.0,23987.8,3214365,"126/11/5"],[11,6,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/11/6"],[11,7,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/11/7"],[11,8,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/11/8"],[11,9,2,141,0,"3 غرف",6.0,23987.8,3382280,"126/11/9"],[11,10,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/11/10"],[11,11,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/11/11"],[11,12,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/11/12"],[11,13,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/11/13"],[11,14,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/11/14"],[11,15,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/11/15"],[11,16,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/11/16"],[11,17,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/11/17"],[11,18,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/11/18"],[11,19,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/11/19"],[11,20,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/11/20"],[11,21,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/11/21"],[11,22,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/11/22"],[11,23,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/11/23"],[11,24,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/11/24"],[15,1,0,140,0,"3 غرف",4.0,23535.2,3294928,"126/15/1"],[15,2,0,139,0,"3 غرف",6.0,23987.8,3334304,"126/15/2"],[15,3,0,139,0,"3 غرف",4.0,23535.2,3271393,"126/15/3"],[15,4,0,95,0,"غرفتان",2.0,23082.6,2192847,"126/15/4"],[15,5,1,134,0,"3 غرف",6.0,23987.8,3214365,"126/15/5"],[15,6,1,134,0,"3 غرف",8.0,24440.4,3275014,"126/15/6"],[15,7,1,134,0,"3 غرف",6.0,23987.8,3214365,"126/15/7"],[15,8,1,134,0,"3 غرف",4.0,23535.2,3153717,"126/15/8"],[15,9,2,141,0,"3 غرف",6.0,23987.8,3382280,"126/15/9"],[15,10,2,141,0,"3 غرف",8.0,24440.4,3446096,"126/15/10"],[15,11,2,141,0,"3 غرف",6.0,23987.8,3382280,"126/15/11"],[15,12,2,141,0,"3 غرف",4.0,23535.2,3318463,"126/15/12"],[15,13,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/15/13"],[15,14,3,141,0,"3 غرف",8.0,24440.4,3446096,"126/15/14"],[15,15,3,141,0,"3 غرف",6.0,23987.8,3382280,"126/15/15"],[15,16,3,141,0,"3 غرف",4.0,23535.2,3318463,"126/15/16"],[15,17,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/15/17"],[15,18,4,141,0,"3 غرف",8.0,24440.4,3446096,"126/15/18"],[15,19,4,141,0,"3 غرف",6.0,23987.8,3382280,"126/15/19"],[15,20,4,141,0,"3 غرف",4.0,23535.2,3318463,"126/15/20"],[15,21,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/15/21"],[15,22,6,141,0,"3 غرف",6.0,23987.8,3382280,"126/15/22"],[15,23,6,141,0,"3 غرف",4.0,23535.2,3318463,"126/15/23"],[15,24,6,141,0,"3 غرف",2.0,23082.6,3254647,"126/15/24"]],"zilal-october":[[42,1,0,114,0,"غرفتان",4.0,37336.0,4256304,"126A/42/1"],[42,2,0,154,0,"3 غرف",6.0,38054.0,5860316,"126A/42/2"],[42,3,0,139,0,"3 غرف",4.0,37336.0,5189704,"126A/42/3"],[42,4,0,138,0,"3 غرف",2.0,36618.0,5053284,"126A/42/4"],[42,5,1,160,0,"3 غرف",6.0,38054.0,6088640,"126A/42/5"],[42,6,1,160,0,"3 غرف",8.0,38772.0,6203520,"126A/42/6"],[42,7,1,149,0,"3 غرف",6.0,38054.0,5670046,"126A/42/7"],[42,8,1,149,0,"3 غرف",4.0,37336.0,5563064,"126A/42/8"],[42,9,2,160,0,"3 غرف",6.0,38054.0,6088640,"126A/42/9"],[42,10,2,160,0,"3 غرف",8.0,38772.0,6203520,"126A/42/10"],[42,11,2,147,0,"3 غرف",6.0,38054.0,5593938,"126A/42/11"],[42,12,2,147,0,"3 غرف",4.0,37336.0,5488392,"126A/42/12"],[42,13,3,161,0,"3 غرف",6.0,38054.0,6126694,"126A/42/13"],[42,14,3,161,0,"3 غرف",8.0,38772.0,6242292,"126A/42/14"],[42,15,3,150,0,"3 غرف",6.0,38054.0,5708100,"126A/42/15"],[42,16,3,150,0,"3 غرف",4.0,37336.0,5600400,"126A/42/16"],[42,17,4,161,0,"3 غرف",6.0,38054.0,6126694,"126A/42/17"],[42,18,4,161,0,"3 غرف",8.0,38772.0,6242292,"126A/42/18"],[42,19,4,152,0,"3 غرف",6.0,38054.0,5784208,"126A/42/19"],[42,20,4,152,0,"3 غرف",4.0,37336.0,5675072,"126A/42/20"],[42,21,5,163,0,"3 غرف",6.0,38054.0,6202802,"126A/42/21"],[42,22,5,163,0,"3 غرف",8.0,38772.0,6319836,"126A/42/22"],[42,23,5,149,0,"3 غرف",6.0,38054.0,5670046,"126A/42/23"],[42,24,5,149,0,"3 غرف",4.0,37336.0,5563064,"126A/42/24"],[42,25,7,223,101,"3 غرف نوم + معيشة",6.0,38054.0,10407769,"126A/42/25"],[42,26,7,227,101,"3 غرف نوم + معيشة",4.0,37336.0,10360740,"126A/42/26"],[43,1,0,114,0,"غرفتان",6.0,38054.0,4338156,"126A/43/1"],[43,2,0,154,0,"3 غرف",8.0,38772.0,5970888,"126A/43/2"],[43,3,0,139,0,"3 غرف",6.0,38054.0,5289506,"126A/43/3"],[43,4,0,138,0,"3 غرف",2.0,36618.0,5053284,"126A/43/4"],[43,5,1,160,0,"3 غرف",8.0,38772.0,6203520,"126A/43/5"],[43,6,1,160,0,"3 غرف",10.0,39490.0,6318400,"126A/43/6"],[43,7,1,149,0,"3 غرف",8.0,38772.0,5777028,"126A/43/7"],[43,8,1,149,0,"3 غرف",4.0,37336.0,5563064,"126A/43/8"],[43,9,2,160,0,"3 غرف",8.0,38772.0,6203520,"126A/43/9"],[43,10,2,160,0,"3 غرف",10.0,39490.0,6318400,"126A/43/10"],[43,11,2,147,0,"3 غرف",8.0,38772.0,5699484,"126A/43/11"],[43,12,2,147,0,"3 غرف",4.0,37336.0,5488392,"126A/43/12"],[43,13,3,161,0,"3 غرف",8.0,38772.0,6242292,"126A/43/13"],[43,14,3,161,0,"3 غرف",10.0,39490.0,6357890,"126A/43/14"],[43,15,3,150,0,"3 غرف",8.0,38772.0,5815800,"126A/43/15"],[43,16,3,150,0,"3 غرف",4.0,37336.0,5600400,"126A/43/16"],[43,17,4,161,0,"3 غرف",8.0,38772.0,6242292,"126A/43/17"],[43,18,4,161,0,"3 غرف",10.0,39490.0,6357890,"126A/43/18"],[43,19,4,152,0,"3 غرف",8.0,38772.0,5893344,"126A/43/19"],[43,20,4,152,0,"3 غرف",4.0,37336.0,5675072,"126A/43/20"],[43,21,5,163,0,"3 غرف",8.0,38772.0,6319836,"126A/43/21"],[43,22,5,163,0,"3 غرف",10.0,39490.0,6436870,"126A/43/22"],[43,23,5,149,0,"3 غرف",8.0,38772.0,5777028,"126A/43/23"],[43,24,5,149,0,"3 غرف",4.0,37336.0,5563064,"126A/43/24"],[43,25,7,223,101,"3 غرف نوم + معيشة",8.0,38772.0,10604142,"126A/43/25"],[43,26,7,227,101,"3 غرف نوم + معيشة",6.0,38054.0,10559985,"126A/43/26"],[44,1,0,114,0,"غرفتان",4.0,37336.0,4256304,"126A/44/1"],[44,2,0,154,0,"3 غرف",8.0,38772.0,5970888,"126A/44/2"],[44,3,0,139,0,"3 غرف",6.0,38054.0,5289506,"126A/44/3"],[44,4,0,138,0,"3 غرف",2.0,36618.0,5053284,"126A/44/4"],[44,5,1,160,0,"3 غرف",6.0,38054.0,6088640,"126A/44/5"],[44,6,1,160,0,"3 غرف",10.0,39490.0,6318400,"126A/44/6"],[44,7,1,149,0,"3 غرف",8.0,38772.0,5777028,"126A/44/7"],[44,8,1,149,0,"3 غرف",4.0,37336.0,5563064,"126A/44/8"],[44,9,2,160,0,"3 غرف",6.0,38054.0,6088640,"126A/44/9"],[44,10,2,160,0,"3 غرف",10.0,39490.0,6318400,"126A/44/10"],[44,11,2,147,0,"3 غرف",8.0,38772.0,5699484,"126A/44/11"],[44,12,2,147,0,"3 غرف",4.0,37336.0,5488392,"126A/44/12"],[44,13,3,161,0,"3 غرف",6.0,38054.0,6126694,"126A/44/13"],[44,14,3,161,0,"3 غرف",10.0,39490.0,6357890,"126A/44/14"],[44,15,3,150,0,"3 غرف",8.0,38772.0,5815800,"126A/44/15"],[44,16,3,150,0,"3 غرف",4.0,37336.0,5600400,"126A/44/16"],[44,17,4,161,0,"3 غرف",6.0,38054.0,6126694,"126A/44/17"],[44,18,4,161,0,"3 غرف",10.0,39490.0,6357890,"126A/44/18"],[44,19,4,152,0,"3 غرف",8.0,38772.0,5893344,"126A/44/19"],[44,20,4,152,0,"3 غرف",4.0,37336.0,5675072,"126A/44/20"],[44,21,5,163,0,"3 غرف",6.0,38054.0,6202802,"126A/44/21"],[44,22,5,163,0,"3 غرف",10.0,39490.0,6436870,"126A/44/22"],[44,23,5,149,0,"3 غرف",8.0,38772.0,5777028,"126A/44/23"],[44,24,5,149,0,"3 غرف",4.0,37336.0,5563064,"126A/44/24"],[44,25,7,223,101,"3 غرف نوم + معيشة",8.0,38772.0,10604142,"126A/44/25"],[44,26,7,227,101,"3 غرف نوم + معيشة",6.0,38054.0,10559985,"126A/44/26"],[45,1,0,114,0,"غرفتان",6.0,38054.0,4338156,"126A/45/1"],[45,2,0,154,0,"3 غرف",8.0,38772.0,5970888,"126A/45/2"],[45,3,0,139,0,"3 غرف",6.0,38054.0,5289506,"126A/45/3"],[45,4,0,138,0,"3 غرف",2.0,36618.0,5053284,"126A/45/4"],[45,5,1,160,0,"3 غرف",8.0,38772.0,6203520,"126A/45/5"],[45,6,1,160,0,"3 غرف",10.0,39490.0,6318400,"126A/45/6"],[45,7,1,149,0,"3 غرف",8.0,38772.0,5777028,"126A/45/7"],[45,8,1,149,0,"3 غرف",4.0,37336.0,5563064,"126A/45/8"],[45,9,2,160,0,"3 غرف",8.0,38772.0,6203520,"126A/45/9"],[45,10,2,160,0,"3 غرف",10.0,39490.0,6318400,"126A/45/10"],[45,11,2,147,0,"3 غرف",8.0,38772.0,5699484,"126A/45/11"],[45,12,2,147,0,"3 غرف",4.0,37336.0,5488392,"126A/45/12"],[45,13,3,161,0,"3 غرف",8.0,38772.0,6242292,"126A/45/13"],[45,14,3,161,0,"3 غرف",10.0,39490.0,6357890,"126A/45/14"],[45,15,3,150,0,"3 غرف",8.0,38772.0,5815800,"126A/45/15"],[45,16,3,150,0,"3 غرف",4.0,37336.0,5600400,"126A/45/16"],[45,17,4,161,0,"3 غرف",8.0,38772.0,6242292,"126A/45/17"],[45,18,4,161,0,"3 غرف",10.0,39490.0,6357890,"126A/45/18"],[45,19,4,152,0,"3 غرف",8.0,38772.0,5893344,"126A/45/19"],[45,20,4,152,0,"3 غرف",4.0,37336.0,5675072,"126A/45/20"],[45,21,5,163,0,"3 غرف",8.0,38772.0,6319836,"126A/45/21"],[45,22,5,163,0,"3 غرف",10.0,39490.0,6436870,"126A/45/22"],[45,23,5,149,0,"3 غرف",8.0,38772.0,5777028,"126A/45/23"],[45,24,5,149,0,"3 غرف",4.0,37336.0,5563064,"126A/45/24"],[45,25,7,223,101,"3 غرف نوم + معيشة",8.0,38772.0,10604142,"126A/45/25"],[45,26,7,227,101,"3 غرف نوم + معيشة",6.0,38054.0,10559985,"126A/45/26"],[46,1,0,114,0,"غرفتان",4.0,37336.0,4256304,"126A/46/1"],[46,2,0,154,0,"3 غرف",8.0,38772.0,5970888,"126A/46/2"],[46,3,0,139,0,"3 غرف",6.0,38054.0,5289506,"126A/46/3"],[46,4,0,138,0,"3 غرف",2.0,36618.0,5053284,"126A/46/4"],[46,5,1,160,0,"3 غرف",6.0,38054.0,6088640,"126A/46/5"],[46,6,1,160,0,"3 غرف",10.0,39490.0,6318400,"126A/46/6"],[46,7,1,149,0,"3 غرف",8.0,38772.0,5777028,"126A/46/7"],[46,8,1,149,0,"3 غرف",4.0,37336.0,5563064,"126A/46/8"],[46,9,2,160,0,"3 غرف",6.0,38054.0,6088640,"126A/46/9"],[46,10,2,160,0,"3 غرف",10.0,39490.0,6318400,"126A/46/10"],[46,11,2,147,0,"3 غرف",8.0,38772.0,5699484,"126A/46/11"],[46,12,2,147,0,"3 غرف",4.0,37336.0,5488392,"126A/46/12"],[46,13,3,161,0,"3 غرف",6.0,38054.0,6126694,"126A/46/13"],[46,14,3,161,0,"3 غرف",10.0,39490.0,6357890,"126A/46/14"],[46,15,3,150,0,"3 غرف",8.0,38772.0,5815800,"126A/46/15"],[46,16,3,150,0,"3 غرف",4.0,37336.0,5600400,"126A/46/16"],[46,17,4,161,0,"3 غرف",6.0,38054.0,6126694,"126A/46/17"],[46,18,4,161,0,"3 غرف",10.0,39490.0,6357890,"126A/46/18"],[46,19,4,152,0,"3 غرف",8.0,38772.0,5893344,"126A/46/19"],[46,20,4,152,0,"3 غرف",4.0,37336.0,5675072,"126A/46/20"],[46,21,5,163,0,"3 غرف",6.0,38054.0,6202802,"126A/46/21"],[46,22,5,163,0,"3 غرف",10.0,39490.0,6436870,"126A/46/22"],[46,23,5,149,0,"3 غرف",8.0,38772.0,5777028,"126A/46/23"],[46,24,5,149,0,"3 غرف",4.0,37336.0,5563064,"126A/46/24"]],"diyarna-damietta":[[35,1,0,117,0,"3 غرف",4.0,24960.0,2920320,"112A/35/1"],[35,2,0,129,0,"3 غرف",2.0,24480.0,3157920,"112A/35/2"],[35,3,0,129,0,"3 غرف",4.0,24960.0,3219840,"112A/35/3"],[35,4,0,117,0,"3 غرف",4.0,24960.0,2920320,"112A/35/4"],[35,5,1,123,0,"3 غرف",6.0,25440.0,3129120,"112A/35/5"],[35,6,1,129,0,"3 غرف",4.0,24960.0,3219840,"112A/35/6"],[35,7,1,129,0,"3 غرف",6.0,25440.0,3281760,"112A/35/7"],[35,8,1,123,0,"3 غرف",6.0,25440.0,3129120,"112A/35/8"],[35,9,2,123,0,"3 غرف",6.0,25440.0,3129120,"112A/35/9"],[35,10,2,129,0,"3 غرف",4.0,24960.0,3219840,"112A/35/10"],[35,11,2,129,0,"3 غرف",6.0,25440.0,3281760,"112A/35/11"],[35,12,2,123,0,"3 غرف",6.0,25440.0,3129120,"112A/35/12"],[35,13,3,125,0,"3 غرف",6.0,25440.0,3180000,"112A/35/13"],[35,14,3,131,0,"3 غرف",4.0,24960.0,3269760,"112A/35/14"],[35,15,3,131,0,"3 غرف",6.0,25440.0,3332640,"112A/35/15"],[35,16,3,127,0,"3 غرف",6.0,25440.0,3230880,"112A/35/16"],[35,17,4,125,0,"3 غرف",6.0,25440.0,3180000,"112A/35/17"],[35,18,4,131,0,"3 غرف",4.0,24960.0,3269760,"112A/35/18"],[35,19,4,131,0,"3 غرف",6.0,25440.0,3332640,"112A/35/19"],[35,20,4,127,0,"3 غرف",6.0,25440.0,3230880,"112A/35/20"],[35,21,5,126,0,"3 غرف",4.0,24960.0,3144960,"112A/35/21"],[35,22,5,132,0,"3 غرف",4.0,24960.0,3294720,"112A/35/22"],[35,23,5,132,0,"3 غرف",6.0,25440.0,3358080,"112A/35/23"],[35,24,5,128,0,"3 غرف",4.0,24960.0,3194880,"112A/35/24"],[35,25,7,153,104,"3 غرف",2.0,24480.0,5018400,"112A/35/25"],[35,26,7,153,111,"3 غرف",4.0,24960.0,5204160,"112A/35/26"],[36,1,0,117,0,"3 غرف",2.0,24480.0,2864160,"112A/36/1"],[36,2,0,129,0,"3 غرف",4.0,24960.0,3219840,"112A/36/2"],[36,3,0,129,0,"3 غرف",4.0,24960.0,3219840,"112A/36/3"],[36,4,0,117,0,"3 غرف",2.0,24480.0,2864160,"112A/36/4"],[36,5,1,123,0,"3 غرف",4.0,24960.0,3070080,"112A/36/5"],[36,6,1,129,0,"3 غرف",6.0,25440.0,3281760,"112A/36/6"],[36,7,1,129,0,"3 غرف",6.0,25440.0,3281760,"112A/36/7"],[36,8,1,123,0,"3 غرف",4.0,24960.0,3070080,"112A/36/8"],[36,9,2,123,0,"3 غرف",4.0,24960.0,3070080,"112A/36/9"],[36,10,2,129,0,"3 غرف",6.0,25440.0,3281760,"112A/36/10"],[36,11,2,129,0,"3 غرف",6.0,25440.0,3281760,"112A/36/11"],[36,12,2,123,0,"3 غرف",4.0,24960.0,3070080,"112A/36/12"],[36,13,3,125,0,"3 غرف",4.0,24960.0,3120000,"112A/36/13"],[36,14,3,131,0,"3 غرف",6.0,25440.0,3332640,"112A/36/14"],[36,15,3,131,0,"3 غرف",6.0,25440.0,3332640,"112A/36/15"],[36,16,3,127,0,"3 غرف",4.0,24960.0,3169920,"112A/36/16"],[36,17,4,125,0,"3 غرف",4.0,24960.0,3120000,"112A/36/17"],[36,18,4,131,0,"3 غرف",6.0,25440.0,3332640,"112A/36/18"],[36,19,4,131,0,"3 غرف",6.0,25440.0,3332640,"112A/36/19"],[36,20,4,127,0,"3 غرف",4.0,24960.0,3169920,"112A/36/20"],[36,21,5,126,0,"3 غرف",2.0,24480.0,3084480,"112A/36/21"],[36,22,5,132,0,"3 غرف",6.0,25440.0,3358080,"112A/36/22"],[36,23,5,132,0,"3 غرف",6.0,25440.0,3358080,"112A/36/23"],[36,24,5,128,0,"3 غرف",2.0,24480.0,3133440,"112A/36/24"],[36,25,7,153,104,"3 غرف",4.0,24960.0,5116800,"112A/36/25"],[36,26,7,153,111,"3 غرف",4.0,24960.0,5204160,"112A/36/26"],[37,1,0,117,0,"3 غرف",4.0,24960.0,2920320,"112A/37/1"],[37,2,0,129,0,"3 غرف",4.0,24960.0,3219840,"112A/37/2"],[37,3,0,129,0,"3 غرف",2.0,24480.0,3157920,"112A/37/3"],[37,4,0,117,0,"3 غرف",4.0,24960.0,2920320,"112A/37/4"],[37,5,1,123,0,"3 غرف",6.0,25440.0,3129120,"112A/37/5"],[37,6,1,129,0,"3 غرف",6.0,25440.0,3281760,"112A/37/6"],[37,7,1,129,0,"3 غرف",4.0,24960.0,3219840,"112A/37/7"],[37,8,1,123,0,"3 غرف",6.0,25440.0,3129120,"112A/37/8"],[37,9,2,123,0,"3 غرف",6.0,25440.0,3129120,"112A/37/9"],[37,10,2,129,0,"3 غرف",6.0,25440.0,3281760,"112A/37/10"],[37,11,2,129,0,"3 غرف",4.0,24960.0,3219840,"112A/37/11"],[37,12,2,123,0,"3 غرف",6.0,25440.0,3129120,"112A/37/12"],[37,13,3,125,0,"3 غرف",6.0,25440.0,3180000,"112A/37/13"],[37,14,3,131,0,"3 غرف",6.0,25440.0,3332640,"112A/37/14"],[37,15,3,131,0,"3 غرف",4.0,24960.0,3269760,"112A/37/15"],[37,16,3,127,0,"3 غرف",6.0,25440.0,3230880,"112A/37/16"],[37,17,4,125,0,"3 غرف",6.0,25440.0,3180000,"112A/37/17"],[37,18,4,131,0,"3 غرف",6.0,25440.0,3332640,"112A/37/18"],[37,19,4,131,0,"3 غرف",4.0,24960.0,3269760,"112A/37/19"],[37,20,4,127,0,"3 غرف",6.0,25440.0,3230880,"112A/37/20"],[37,21,5,126,0,"3 غرف",4.0,24960.0,3144960,"112A/37/21"],[37,22,5,132,0,"3 غرف",6.0,25440.0,3358080,"112A/37/22"],[37,23,5,132,0,"3 غرف",4.0,24960.0,3294720,"112A/37/23"],[37,24,5,128,0,"3 غرف",4.0,24960.0,3194880,"112A/37/24"],[37,25,7,153,104,"3 غرف",4.0,24960.0,5116800,"112A/37/25"],[37,26,7,153,111,"3 غرف",2.0,24480.0,5104080,"112A/37/26"]],"jannah-zayed":[[117,12,2,130,0,"3 غرف",2.0,35292.0,4587960,"102A/117/12"],[117,17,4,130,0,"3 غرف",10.0,38060.0,4947800,"102A/117/17"],[117,18,4,130,0,"3 غرف",10.0,38060.0,4947800,"102A/117/18"],[118,8,1,130,0,"3 غرف",6.0,36676.0,4767880,"102A/118/8"],[118,17,4,130,0,"3 غرف",6.0,36676.0,4767880,"102A/118/17"],[118,19,4,130,0,"3 غرف",10.0,38060.0,4947800,"102A/118/19"],[118,23,6,130,0,"3 غرف",8.0,37368.0,4857840,"102A/118/23"],[119,1,0,115,0,"غرفتان",6.0,36676.0,4217740,"102A/119/1"],[119,5,1,130,0,"3 غرف",8.0,37368.0,4857840,"102A/119/5"],[119,12,2,130,0,"3 غرف",2.0,35292.0,4587960,"102A/119/12"],[119,13,3,130,0,"3 غرف",8.0,37368.0,4857840,"102A/119/13"],[119,20,4,130,0,"3 غرف",2.0,35292.0,4587960,"102A/119/20"],[119,21,6,130,0,"3 غرف",6.0,36676.0,4767880,"102A/119/21"],[120,5,1,130,0,"3 غرف",6.0,36676.0,4767880,"102A/120/5"],[120,9,2,130,0,"3 غرف",6.0,36676.0,4767880,"102A/120/9"],[120,21,6,130,0,"3 غرف",6.0,36676.0,4767880,"102A/120/21"],[121,14,3,130,0,"3 غرف",6.0,36676.0,4767880,"102A/121/14"],[121,24,6,130,0,"3 غرف",4.0,35984.0,4677920,"102A/121/24"],[135,13,3,130,0,"3 غرف",8.0,37368.0,4857840,"102A/135/13"],[135,19,4,130,0,"3 غرف",6.0,36676.0,4767880,"102A/135/19"],[135,21,6,130,0,"3 غرف",8.0,37368.0,4857840,"102A/135/21"],[135,22,6,130,0,"3 غرف",8.0,37368.0,4857840,"102A/135/22"],[135,24,6,130,0,"3 غرف",6.0,36676.0,4767880,"102A/135/24"],[136,13,3,130,0,"3 غرف",6.0,36676.0,4767880,"102A/136/13"],[136,15,3,130,0,"3 غرف",6.0,36676.0,4767880,"102A/136/15"]]};
+var FAV_PROJECT_IDS = ['zilal-october','saba-october','jannah-zayed','diyarna-damietta','west-view-zayed'];
+var FAV_FLOORS = ['الأرضي','الأول','الثاني','الثالث','الرابع','الخامس','الأخير','بنتهاوس'];
+var FAV_GARDEN_LABEL = {'west-view-zayed':'حديقة','zilal-october':'رووف','diyarna-damietta':'رووف'};
+var FAV_SERIOUS_EGP = 534900;
+var fav = {
+  project: 'zilal-october',
+  tier: 100,
+  name: '',
+  items: [],               /* [{pid, code}] مرتبة بالأولوية */
+  bldg: '', floor: '', area: '', q: '', sort: 'unit'
+};
+var favIndex = {};
+FAV_PROJECT_IDS.forEach(function(pid){
+  favIndex[pid] = {};
+  FAV_UNITS[pid].forEach(function(r){ favIndex[pid][r[9]] = r; });
+});
+function favUnit(pid, code){
+  var r = favIndex[pid] && favIndex[pid][code];
+  if (!r) return null;
+  return {pid:pid, bldg:r[0], unit:r[1], floor:r[2], area:r[3], garden:r[4],
+          rooms:r[5], dist:r[6], incl:r[7], cash:r[8], code:r[9],
+          project:projectById(pid)};
+}
+function favDue(u, tier){
+  var f = tier === 100 ? 0.9 : tier === 50 ? 0.5 : 0.25;
+  return Math.max(0, u.cash * f - FAV_SERIOUS_EGP);
+}
+function favAdmin(u){ return u.cash * 0.015; }
+function favKey(pid, code){ return pid + '|' + code; }
+function favPicked(pid, code){
+  return fav.items.some(function(it){ return it.pid === pid && it.code === code; });
+}
+function favAreaText(u){
+  var t = fmtArea(u.area) + ' م²';
+  if (u.garden) t += ' + ' + (FAV_GARDEN_LABEL[u.pid] || 'حديقة/رووف') + ' ' + fmtArea(u.garden) + ' م²';
+  return t;
+}
+function favTitle(u){
+  return 'عمارة ' + u.bldg + ' · وحدة ' + u.unit + ' · الدور ' + FAV_FLOORS[u.floor];
+}
+function flashFav(msg, ok){
+  var el = document.getElementById('favMsg');
+  el.textContent = msg; el.className = 'save-msg no-print ' + (ok ? 'ok' : 'err');
+}
+function renderFavBadge(){
+  var badge = document.getElementById('favTabBadge');
+  badge.hidden = fav.items.length === 0;
+  badge.textContent = fav.items.length;
+}
+function renderFavProjects(){
+  document.getElementById('favProjects').innerHTML = FAV_PROJECT_IDS.map(function(pid){
+    var p = projectById(pid);
+    var picked = fav.items.filter(function(it){ return it.pid === pid; }).length;
+    return '<button type="button" class="fav-proj" data-fav-proj="' + pid + '" aria-pressed="' + (pid === fav.project) + '">' +
+      '<span class="fp-name">' + esc(p.name) + '</span>' +
+      '<span class="fp-meta">' + fmt(FAV_UNITS[pid].length) + ' وحدة في القائمة المنشورة · تسليم ' + esc(p.delivery) + '</span>' +
+      (picked ? '<span class="fp-picked">★ مختار ' + picked + ' من المشروع ده</span> ' : '') +
+      (projectChanceWarn(p) ? '<span class="warn-badge">' + esc(projectChanceWarn(p)) + '</span>' : '') +
+      '</button>';
+  }).join('');
+}
+function renderFavTier(){
+  var p = projectById(fav.project);
+  document.getElementById('favTierSeg').innerHTML = [100, 50, 25].map(function(t){
+    var chance = p.chances[t];
+    return '<button type="button" data-fav-tier="' + t + '" aria-pressed="' + (t === fav.tier) + '"' +
+      (isNoChance(p, t) ? ' class="no-chance"' : '') + '>' + t + '%' +
+      (chance ? '<span class="chance ' + chanceClass(chance) + '">' + esc(chance) + '</span>' : '') +
+      '</button>';
+  }).join('');
+  var note = document.getElementById('favTierNote');
+  if (isNoChance(p, fav.tier)){
+    note.textContent = tierWarnText(p, fav.tier);
+    note.className = 'ctl-note danger';
+  } else {
+    note.textContent = 'المبالغ اللي تحت دي على شريحة استكمال ' + fav.tier + '% — الاستكمال المطلوب خلال شهر من تاريخ التخصيص، بعد خصم جدية الحجز، والمصاريف 1.5% منفصلة عنه.';
+    note.className = 'ctl-note';
+  }
+}
+function favFilterGroup(label, key, values){
+  return '<div class="fav-filter"><span>' + label + '</span><div class="compare-chips">' +
+    '<button type="button" class="chip" data-fav-filter="' + key + '" data-value="" aria-pressed="' + (fav[key] === '') + '">الكل</button>' +
+    values.map(function(v){
+      return '<button type="button" class="chip" data-fav-filter="' + key + '" data-value="' + v.value +
+        '" aria-pressed="' + (String(fav[key]) === String(v.value)) + '">' + esc(v.label) + '</button>';
+    }).join('') + '</div></div>';
+}
+function renderFavFilters(){
+  var rows = FAV_UNITS[fav.project];
+  function uniq(idx){ return Array.from(new Set(rows.map(function(r){ return r[idx]; }))).sort(function(a,b){ return a-b; }); }
+  document.getElementById('favFilters').innerHTML =
+    favFilterGroup('العمارة', 'bldg', uniq(0).map(function(v){ return {value:v, label:'عمارة ' + v}; })) +
+    favFilterGroup('الدور', 'floor', uniq(2).map(function(v){ return {value:v, label:FAV_FLOORS[v]}; })) +
+    favFilterGroup('المساحة', 'area', uniq(3).map(function(v){ return {value:v, label:fmtArea(v) + ' م²'}; }));
+}
+function favVisibleUnits(){
+  var q = fav.q.trim().toLowerCase();
+  var list = FAV_UNITS[fav.project].map(function(r){ return favUnit(fav.project, r[9]); })
+    .filter(function(u){
+      if (fav.bldg !== '' && u.bldg !== Number(fav.bldg)) return false;
+      if (fav.floor !== '' && u.floor !== Number(fav.floor)) return false;
+      if (fav.area !== '' && u.area !== Number(fav.area)) return false;
+      if (q && u.code.toLowerCase().indexOf(q) === -1 &&
+          String(u.unit) !== q && String(u.bldg) !== q) return false;
+      return true;
+    });
+  if (fav.sort === 'due') list.sort(function(a,b){ return a.cash - b.cash; });
+  else if (fav.sort === 'dist') list.sort(function(a,b){ return a.dist - b.dist || a.cash - b.cash; });
+  else if (fav.sort === 'area') list.sort(function(a,b){ return a.area - b.area || a.cash - b.cash; });
+  else list.sort(function(a,b){ return a.bldg - b.bldg || a.unit - b.unit; });
+  return list;
+}
+function renderFavUnits(){
+  var p = projectById(fav.project);
+  var list = favVisibleUnits();
+  var pickedHere = fav.items.filter(function(it){ return it.pid === fav.project; }).length;
+  document.getElementById('favCount').innerHTML =
+    esc(p.name) + ' — ' + fmt(FAV_UNITS[fav.project].length) + ' وحدة في القائمة الرسمية' +
+    ' <small>· معروض ' + fmt(list.length) + ' بعد الفلاتر · مختار ' + pickedHere +
+    ' من المشروع ده · إجمالي قائمتك ' + fav.items.length + ' وحدة</small>';
+  var box = document.getElementById('favUnits');
+  if (!list.length){
+    box.innerHTML = '<div class="fav-empty">مفيش وحدات مطابقة للفلاتر دي — جرّب توسّع الاختيار.</div>';
+    return;
+  }
+  box.innerHTML = list.map(function(u){
+    var picked = favPicked(u.pid, u.code);
+    var due = favDue(u, fav.tier);
+    return '<div class="fav-unit' + (picked ? ' picked' : '') + '">' +
+      '<button type="button" class="fav-star" data-fav-star="' + esc(u.code) + '" aria-pressed="' + picked +
+        '" aria-label="' + (picked ? 'شيل من المفضلة: ' : 'ضيف للمفضلة: ') + esc(p.name + ' ' + favTitle(u)) + '">★</button>' +
+      '<div class="fav-unit-main"><div class="fav-unit-title">' + favTitle(u) + '</div>' +
+      '<div class="fav-unit-sub">' + favAreaText(u) + ' · ' + esc(u.rooms) + ' · تميّز ' + u.dist + '%</div>' +
+      '<div class="fav-unit-code">' + esc(u.code) + '</div></div>' +
+      '<div class="fav-unit-amt"><span class="due">' + fmt(due) + ' <small>EGP استكمال ' + fav.tier + '%</small></span>' +
+      (fx(due) ? '<span class="sub">≈ ' + fx(due) + '</span>' : '') +
+      '<span class="sub">إجمالي الوحدة ' + fmt(u.cash) + ' EGP</span>' +
+      '<span class="sub">مصاريف 1.5%: ' + fmt(favAdmin(u)) + ' EGP</span>' +
+      (isNoChance(p, fav.tier) ? '<span class="warn">⚠️ الشريحة دي ملهاش فرصة في المشروع ده</span>' : '') +
+      '</div></div>';
+  }).join('');
+}
+function favItemsDetailed(){
+  return fav.items.map(function(it){ return favUnit(it.pid, it.code); }).filter(Boolean);
+}
+function renderFavList(){
+  var box = document.getElementById('favList');
+  var items = favItemsDetailed();
+  document.getElementById('favClearBtn').hidden = items.length === 0;
+  if (!items.length){
+    box.innerHTML = '<div class="fav-empty">لسه ما اخترتش وحدات — علّم بالنجمة ★ على الوحدات اللي عايزها من فوق، وهتظهر هنا مرتبة بالأولوية.</div>';
+    return;
+  }
+  box.innerHTML = items.map(function(u, i){
+    return '<div class="fav-item"><span class="fav-prio">' + (i + 1) + '</span>' +
+      '<div class="fav-unit-main"><div class="fav-unit-title">' + esc(u.project.name) + ' — ' + favTitle(u) + '</div>' +
+      '<div class="fav-unit-sub">' + favAreaText(u) + ' · تميّز ' + u.dist + '% · استكمال ' + fav.tier + '%: ' +
+        fmt(favDue(u, fav.tier)) + ' EGP' + (fx(favDue(u, fav.tier)) ? ' (≈ ' + fx(favDue(u, fav.tier)) + ')' : '') +
+        ' · إجمالي الوحدة ' + fmt(u.cash) + ' EGP</div>' +
+      '<div class="fav-unit-code">' + esc(u.code) + '</div></div>' +
+      '<div class="fav-item-btns">' +
+      '<button type="button" class="fav-mini" data-fav-move="-1" data-idx="' + i + '"' + (i === 0 ? ' disabled' : '') +
+        ' aria-label="قدّم أولوية ' + esc(u.code) + '">▲</button>' +
+      '<button type="button" class="fav-mini" data-fav-move="1" data-idx="' + i + '"' + (i === items.length - 1 ? ' disabled' : '') +
+        ' aria-label="أخّر أولوية ' + esc(u.code) + '">▼</button>' +
+      '<button type="button" class="fav-mini remove" data-fav-remove="' + i +
+        '" aria-label="شيل ' + esc(u.code) + ' من المفضلة">✕</button>' +
+      '</div></div>';
+  }).join('');
+}
+function favDateLabel(){
+  var d = new Date();
+  return d.getDate() + ' ' + FX_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+}
+function favMaintNote(items){
+  var estimated = items.some(function(u){ return !maintDocumented(u.project); });
+  return 'وديعة الصيانة 10% من إجمالي الوحدة عند الاستلام' +
+    (estimated ? ' (تقديرية في ويست فيو زايد وصبا أكتوبر — تُؤكَّد من الشركة المطوّرة)' : '') + '.';
+}
+function renderFavSheet(){
+  var items = favItemsDetailed();
+  var h = '<div class="fav-sheet-head"><div class="fs-brand">مسارك <span class="orange">إلى الإسكان</span> — MASARAK TO HOUSING</div>' +
+    '<h3>قائمة الوحدات المفضلة — بيتك في مصر، المرحلة الثالثة</h3>' +
+    '<div class="fs-meta">' + (fav.name.trim() ? 'صاحب القائمة: ' + esc(fav.name.trim()) + ' · ' : '') +
+    'شريحة استكمال ' + fav.tier + '% · ' + favDateLabel() + ' · مرتبة بالأولوية (1 = أول اختيار)</div></div>';
+  h += '<table class="fav-table"><thead><tr><th>الأولوية</th><th>المشروع والوحدة</th>' +
+    '<th>الدور والمساحة</th><th>التميّز</th><th>إجمالي الوحدة EGP</th>' +
+    '<th>الاستكمال المطلوب EGP</th></tr></thead><tbody>';
+  if (!items.length){
+    h += '<tr><td colspan="6" style="text-align:center;color:var(--muted);font-weight:700;padding:22px 10px">' +
+      'علّم بالنجمة على وحداتك من فوق وهتظهر هنا في الجدول مرتبة بالأولوية.</td></tr>';
+  } else {
+    h += items.map(function(u, i){
+      var due = favDue(u, fav.tier);
+      return '<tr><td class="c-prio">' + (i + 1) + '</td>' +
+        '<td class="c-unit">' + esc(u.project.name) + '<br>عمارة ' + u.bldg + ' · وحدة ' + u.unit +
+        '<small>' + esc(u.code) + '</small></td>' +
+        '<td>' + FAV_FLOORS[u.floor] + '<br>' + favAreaText(u) + '<br>' + esc(u.rooms) + '</td>' +
+        '<td>' + u.dist + '%</td>' +
+        '<td class="c-num">' + fmt(u.cash) + (fx(u.cash) ? '<small>≈ ' + fx(u.cash) + '</small>' : '') + '</td>' +
+        '<td class="c-num c-due">' + fmt(due) + (fx(due) ? '<small>≈ ' + fx(due) + '</small>' : '') +
+        (isNoChance(u.project, fav.tier) ? '<span class="c-warn">⚠️ شريحة ' + fav.tier + '% ملهاش فرصة في المشروع ده</span>' : '') +
+        '</td></tr>';
+    }).join('');
+  }
+  h += '</tbody></table>';
+  h += '<div class="fav-sheet-foot"><strong>المصدر:</strong> قوائم الوحدات التفصيلية الرسمية المنشورة على موقع بيتك في مصر (ديسمبر 2026). ' +
+    'الاستكمال المطلوب خلال شهر من تاريخ التخصيص، بعد خصم جدية الحجز 10,000 USD (534,900 EGP في القوائم)' +
+    (fav.tier === 100 ? ' وبعد خصم 10% لشريحة استكمال 100%' : '') + '. ' +
+    'مصاريف 1.5% من إجمالي الوحدة خلال شهر من تاريخ التخصيص، منفصلة عن الاستكمال. ' +
+    (items.length ? favMaintNote(items) + ' ' : '') +
+    'العبرة بالكتيبات التفصيلية والملحق السعري.<br>' +
+    '<strong>مسارك إلى الإسكان</strong> — واتساب: <span dir="ltr">+20 110 783 3770</span></div>';
+  document.getElementById('favSheet').innerHTML = h;
+}
+function favMessage(){
+  var items = favItemsDetailed();
+  var lines = ['السلام عليكم، دي قائمة الوحدات المفضلة بتاعتي في بيتك في مصر (المرحلة الثالثة) — مرتبة بالأولوية، وعايز استشارة مجانية وحجز على شريحة استكمال ' + fav.tier + '%.'];
+  if (fav.name.trim()) lines.push('صاحب القائمة: ' + fav.name.trim() + '.');
+  lines.push('عملة العرض: ' + currencyByCode(state.currency).name + ' (' + state.currency + ').', '');
+  items.forEach(function(u, i){
+    lines.push((i + 1) + ') ' + u.project.name + ' — ' + favTitle(u) + ' — كود الوحدة: ' + u.code + '.');
+    lines.push(favAreaText(u) + ' · ' + u.rooms + ' · تميّز ' + u.dist + '% · سعر المتر شامل التميّز: ' +
+      fmtArea(u.incl) + ' EGP/م².');
+    lines.push('إجمالي الوحدة: ' + moneyText(u.cash) + '.');
+    lines.push('الاستكمال المطلوب خلال شهر من تاريخ التخصيص (شريحة ' + fav.tier + '%): ' +
+      moneyText(favDue(u, fav.tier)) + '.' +
+      (isNoChance(u.project, fav.tier) ? ' ⚠️ الشريحة دي ملهاش فرصة في المشروع ده.' : ''));
+    lines.push('مصاريف 1.5%: ' + moneyText(favAdmin(u)) + ' — منفصلة عن الاستكمال.', '');
+  });
+  lines.push('الأرقام من قوائم الوحدات التفصيلية الرسمية المنشورة على موقع بيتك في مصر (ديسمبر 2026)، والاستكمال بعد خصم جدية الحجز 10,000 USD' +
+    (fav.tier === 100 ? ' وبعد خصم 10% لشريحة 100%' : '') + '.');
+  lines.push(favMaintNote(items));
+  return lines.join('\n');
+}
+function renderFavActions(){
+  var has = fav.items.length > 0;
+  var wa = document.getElementById('favWaBtn');
+  wa.href = has ? waLink(favMessage()) : '#';
+  wa.classList.toggle('disabled', !has);
+  wa.setAttribute('aria-disabled', String(!has));
+  ['favSaveBtn','favCsvBtn','favCopyLinkBtn','favCopyTextBtn'].forEach(function(id){
+    document.getElementById(id).disabled = !has;
+  });
+}
+function renderFavorites(){
+  renderFavProjects();
+  renderFavTier();
+  renderFavFilters();
+  renderFavUnits();
+  renderFavList();
+  renderFavSheet();
+  renderFavActions();
+  renderFavBadge();
+}
+function favAfterChange(){
+  renderFavProjects();
+  renderFavUnits();
+  renderFavList();
+  renderFavSheet();
+  renderFavActions();
+  renderFavBadge();
+}
+/* لينك شايل القائمة: fav=مشروع:كود;مشروع:كود بالترتيب + favtier + favname */
+function buildFavLink(){
+  var url = new URL(PUBLIC_CALC_URL);
+  var params = url.searchParams;
+  ['project','variant','area','dist','tier','currency'].forEach(function(k){ params.delete(k); });
+  params.set('fav', fav.items.map(function(it){ return it.pid + ':' + it.code; }).join(';'));
+  params.set('favtier', String(fav.tier));
+  if (fav.name.trim()) params.set('favname', fav.name.trim());
+  else params.delete('favname');
+  params.set('src', 'share');
+  return url.toString();
+}
+function applyFavLinkParams(){
+  var params;
+  try { params = new URLSearchParams(window.location.search); } catch (e) { return false; }
+  if (!params.has('fav')) return false;
+  var items = [];
+  String(params.get('fav') || '').split(';').forEach(function(seg){
+    seg.split(',').forEach(function(part){
+      var bits = part.split(':');
+      if (bits.length !== 2) return;
+      var pid = bits[0].trim(), code = bits[1].trim();
+      if (!FAV_UNITS[pid] || !favIndex[pid][code]) return;
+      if (items.some(function(it){ return it.pid === pid && it.code === code; })) return;
+      if (items.length < 60) items.push({pid:pid, code:code});
+    });
+  });
+  if (!items.length) return false;
+  fav.items = items;
+  fav.project = items[0].pid;
+  var t = Number(params.get('favtier'));
+  fav.tier = [100,50,25].indexOf(t) !== -1 ? t : 100;
+  fav.name = String(params.get('favname') || '').slice(0, 60);
+  var nameInput = document.getElementById('favName');
+  if (nameInput) nameInput.value = fav.name;
+  return true;
+}
+function copyTextWithFallback(text, done, manual){
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    if (ok) done(); else manual();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+}
+var favCopyResetTimer = null;
+function copyFavLink(){
+  if (!fav.items.length) return;
+  trackEvent('fav-copy-link', 'نسخ لينك المفضلة');
+  var link = buildFavLink();
+  var label = document.getElementById('favCopyLinkLabel');
+  var field = document.getElementById('favCopyField');
+  copyTextWithFallback(link, function(){
+    field.hidden = true;
+    label.textContent = 'اتنسخ اللينك ✓';
+    flashFav('اتنسخ لينك قائمتك — ابعته للي هيحجزلك أو احفظه عندك، وهيفتح على نفس القائمة بالضبط.', true);
+    clearTimeout(favCopyResetTimer);
+    favCopyResetTimer = setTimeout(function(){ label.textContent = 'انسخ لينك القائمة'; }, 3000);
+  }, function(){
+    field.value = link;
+    field.hidden = false;
+    field.focus();
+    field.select();
+    try { field.setSelectionRange(0, link.length); } catch (e) { /* التحديد العادي كفاية */ }
+    flashFav('النسخ التلقائي مش متاح هنا — اللينك ظهر تحت الأزرار متحدد، انسخه يدوياً.', false);
+  });
+}
+function copyFavText(){
+  if (!fav.items.length) return;
+  trackEvent('fav-copy-text', 'نسخ المفضلة كنص');
+  copyTextWithFallback(favMessage(), function(){
+    flashFav('اتنسخت القائمة كنص — الصقها في أي مكان تبعته للي هيحجزلك.', true);
+  }, function(){
+    flashFav('النسخ التلقائي مش متاح هنا — استخدم زرار الواتساب أو حفظ الجدول كصورة.', false);
+  });
+}
+function favCsvCell(v){
+  v = String(v == null ? '' : v);
+  return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+function downloadFavCsv(){
+  if (!fav.items.length) return;
+  trackEvent('fav-csv', 'تنزيل شيت المفضلة');
+  var rows = [['الأولوية','المشروع','العمارة','رقم الوحدة','كود الوحدة','الدور',
+    'مساحة المباني (م²)','حديقة/رووف (م²)','الغرف','نسبة التميّز %',
+    'سعر المتر شامل التميّز (EGP)','إجمالي الوحدة (EGP)','شريحة الاستكمال %',
+    'الاستكمال المطلوب (EGP)','مصاريف 1.5% (EGP)','فرصة الشريحة']];
+  favItemsDetailed().forEach(function(u, i){
+    rows.push([i + 1, u.project.name, u.bldg, u.unit, u.code, FAV_FLOORS[u.floor],
+      u.area, u.garden || '', u.rooms, u.dist, u.incl, u.cash, fav.tier,
+      Math.round(favDue(u, fav.tier) * 100) / 100,
+      Math.round(favAdmin(u) * 100) / 100,
+      u.project.chances[fav.tier] || '']);
+  });
+  var csv = '﻿' + rows.map(function(r){ return r.map(favCsvCell).join(','); }).join('\r\n');
+  var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'masarak-favorites.csv';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  flashFav('الشيت بينزّل دلوقتي — بيفتح في Excel على طول. ما نزلش؟ احفظ الجدول كصورة أو ابعته واتساب.', true);
+}
+/* صورة جدول المفضلة — نفس طريق حفظ صورة النتيجة المضمون على الموبايل */
+var favImage = {blob:null, url:null, file:null, name:'', sig:'', title:'قائمة الوحدات المفضلة — مسارك إلى الإسكان'};
+function favSig(){
+  var c = currencyByCode(state.currency);
+  return [fav.items.map(function(it){ return it.pid + ':' + it.code; }).join(';'),
+          fav.tier, fav.name, state.currency, c.rate, fxMeta.date].join('|');
+}
+function prepareFavImage(){
+  var sig = favSig();
+  if (favImage.sig === sig && favImage.blob) return Promise.resolve(favImage);
+  return loadHtml2Canvas().then(function(){
+    var sheet = document.getElementById('favSheet');
+    var w = sheet.offsetWidth || 380, h = sheet.offsetHeight || 600;
+    var scale = Math.max(1, Math.min(2, 1080 / w, 6000 / h));
+    var shot = html2canvas(sheet, {scale:scale, backgroundColor:'#ffffff', useCORS:true, logging:false});
+    return Promise.race([shot, new Promise(function(resolve, reject){
+      setTimeout(function(){ reject(new Error('timeout')); }, 25000);
+    })]).then(canvasToBlob);
+  }).then(function(blob){
+    if (!blob) throw new Error('blob');
+    if (favImage.url) URL.revokeObjectURL(favImage.url);
+    favImage.blob = blob;
+    favImage.sig = sig;
+    favImage.name = 'masarak-favorites.jpg';
+    favImage.url = URL.createObjectURL(blob);
+    try { favImage.file = new File([blob], favImage.name, {type:'image/jpeg'}); }
+    catch (e) { favImage.file = null; }
+    return favImage;
+  });
+}
+function saveFavImage(){
+  if (!fav.items.length) return;
+  var btn = document.getElementById('favSaveBtn');
+  if (btn.disabled) return;
+  trackEvent('fav-save-image', 'حفظ جدول المفضلة كصورة');
+  var original = btn.innerHTML;
+  btn.disabled = true; btn.textContent = 'جاري تجهيز الصورة…';
+  flashFav('', true);
+  prepareFavImage().then(function(){
+    btn.disabled = false; btn.innerHTML = original;
+    overlayImage = favImage;
+    if (saveEnv.touch) openImgOverlay('صورة جدول المفضلة جاهزة');
+    else {
+      var a = document.createElement('a');
+      a.href = favImage.url;
+      a.download = favImage.name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ a.remove(); }, 4000);
+      flashFav('صورة الجدول بتنزّل دلوقتي.', true);
+    }
+  }).catch(function(){
+    btn.disabled = false; btn.innerHTML = original;
+    flashFav('حصلت مشكلة في تجهيز الصورة — جرّب تاني، أو ابعت القائمة واتساب.', false);
+  });
+}
+/* أحداث شاشة المفضلة */
+document.getElementById('favProjects').addEventListener('click', function(e){
+  var btn = e.target.closest('[data-fav-proj]');
+  if (!btn) return;
+  fav.project = btn.getAttribute('data-fav-proj');
+  fav.bldg = ''; fav.floor = ''; fav.area = '';
+  renderFavProjects(); renderFavTier(); renderFavFilters(); renderFavUnits();
+});
+document.getElementById('favTierSeg').addEventListener('click', function(e){
+  var btn = e.target.closest('[data-fav-tier]');
+  if (!btn) return;
+  fav.tier = Number(btn.getAttribute('data-fav-tier'));
+  renderFavTier(); renderFavUnits(); renderFavList(); renderFavSheet(); renderFavActions();
+});
+document.getElementById('favFilters').addEventListener('click', function(e){
+  var btn = e.target.closest('[data-fav-filter]');
+  if (!btn) return;
+  fav[btn.getAttribute('data-fav-filter')] = btn.getAttribute('data-value');
+  renderFavFilters(); renderFavUnits();
+});
+document.getElementById('favSearch').addEventListener('input', function(){
+  fav.q = this.value;
+  renderFavUnits();
+});
+document.getElementById('favSort').addEventListener('change', function(){
+  fav.sort = this.value;
+  renderFavUnits();
+});
+document.getElementById('favUnits').addEventListener('click', function(e){
+  var btn = e.target.closest('[data-fav-star]');
+  if (!btn) return;
+  var code = btn.getAttribute('data-fav-star');
+  if (favPicked(fav.project, code)){
+    fav.items = fav.items.filter(function(it){
+      return !(it.pid === fav.project && it.code === code);
+    });
+  } else {
+    fav.items.push({pid:fav.project, code:code});
+    trackEventOnce('fav-add', 'إضافة وحدة للمفضلة');
+  }
+  favAfterChange();
+});
+document.getElementById('favList').addEventListener('click', function(e){
+  var move = e.target.closest('[data-fav-move]');
+  var remove = e.target.closest('[data-fav-remove]');
+  if (move){
+    var i = Number(move.getAttribute('data-idx'));
+    var j = i + Number(move.getAttribute('data-fav-move'));
+    if (j < 0 || j >= fav.items.length) return;
+    var tmp = fav.items[i]; fav.items[i] = fav.items[j]; fav.items[j] = tmp;
+    favAfterChange();
+  } else if (remove){
+    fav.items.splice(Number(remove.getAttribute('data-fav-remove')), 1);
+    favAfterChange();
+  }
+});
+var favClearArmed = false, favClearTimer = null;
+document.getElementById('favClearBtn').addEventListener('click', function(){
+  if (!favClearArmed){
+    favClearArmed = true;
+    this.textContent = 'متأكد؟ دوس تاني عشان تمسح القائمة كلها';
+    clearTimeout(favClearTimer);
+    var btn = this;
+    favClearTimer = setTimeout(function(){
+      favClearArmed = false;
+      btn.textContent = 'امسح القائمة كلها';
+    }, 3500);
+    return;
+  }
+  favClearArmed = false;
+  this.textContent = 'امسح القائمة كلها';
+  fav.items = [];
+  favAfterChange();
+  flashFav('اتمسحت القائمة — تقدر تبدأ من جديد بالنجمة على أي وحدة.', true);
+});
+document.getElementById('favName').addEventListener('input', function(){
+  fav.name = this.value;
+  renderFavSheet(); renderFavActions();
+});
+document.getElementById('favSaveBtn').addEventListener('click', saveFavImage);
+document.getElementById('favCsvBtn').addEventListener('click', downloadFavCsv);
+document.getElementById('favCopyLinkBtn').addEventListener('click', copyFavLink);
+document.getElementById('favCopyTextBtn').addEventListener('click', copyFavText);
+document.getElementById('homeFavBtn').addEventListener('click', function(){ goTab('favorites', true); });
+document.getElementById('favJumpBtn').addEventListener('click', function(){
+  if (FAV_UNITS[state.projectId]){
+    fav.project = state.projectId;
+    fav.tier = state.tier;
+    fav.bldg = ''; fav.floor = ''; fav.area = '';
+    renderFavorites();
+  }
+  goTab('favorites', true);
+});
+
+
 /* ===== اقتراحات تطوير (تصويت على واتساب) ===== */
 var VOTE_OPTIONS = [
   {title:'تفاصيل المشاريع', desc:'ملف كامل لكل مشروع: الوحدات، المساحات، التشطيب، التسليم، والدفع.'},
@@ -3081,6 +3831,7 @@ function update(scope){
     renderTiers();                    /* مبالغ الشرائح بالعملة الجديدة */
     renderResult();
     renderCompareGrid();
+    renderFavorites();                /* مبالغ المفضلة بالعملة الجديدة */
     renderConsultState();             /* سطر العملة في رسالة الاستشارة */
   } else if (scope === 'tier'){
     syncPressed(document.getElementById('tierSeg'), 'data-tier', state.tier);
@@ -3112,7 +3863,7 @@ function update(scope){
     renderCompareGrid();
   } else {                            /* أول تحميل */
     renderControls(); renderCurrency(); renderResult();
-    renderCompare(); renderConsult(); renderVote();
+    renderCompare(); renderConsult(); renderVote(); renderFavorites();
   }
   /* الرابط الحالي شايل الحسبة: يتحدّث مع أي تغيير وانت في الحاسبة،
      أو من أول فتح لو الدخول كان بلينك حسبة (فتتظبط القيم غير الصالحة) */
@@ -3292,9 +4043,11 @@ var saveEnv = (function(){
     navigator.maxTouchPoints > 0;
   return { ios:ios, inApp:inApp, touch:touch };
 })();
+/* نافذة الصورة بتخدم نتيجة الحسبة وجدول المفضلة — overlayImage هي الصورة المعروضة */
+var overlayImage = null;
 function canShareImage(){
-  return !!(savedImage.file && navigator.canShare &&
-    navigator.canShare({files:[savedImage.file]}));
+  return !!(overlayImage && overlayImage.file && navigator.canShare &&
+    navigator.canShare({files:[overlayImage.file]}));
 }
 function closeImgOverlay(){
   document.getElementById('imgOverlay').hidden = true;
@@ -3302,16 +4055,18 @@ function closeImgOverlay(){
 }
 /* النافذة هي طريق الحفظ المضمون على الموبايل: الصورة قدامك، تحفظها
    بضغطة مطولة، أو بزرار الحفظ/المشاركة، أو بتنزيل بتضغطه بنفسك */
-function openImgOverlay(){
-  document.getElementById('imgPreview').src = savedImage.url;
+function openImgOverlay(title){
+  if (!overlayImage) overlayImage = savedImage;
+  document.getElementById('imgTitle').textContent = title || 'صورة نتيجتك جاهزة';
+  document.getElementById('imgPreview').src = overlayImage.url;
   document.getElementById('imgMsg').textContent = '';
   document.getElementById('imgHint').textContent = saveEnv.inApp
     ? 'انت فاتح اللينك من جوه تطبيق، والتنزيل التلقائي ممكن ما يشتغلش هنا — اضغط مطولاً على الصورة واختر «حفظ الصورة» عشان تنزل في معرض الصور عندك، أو استخدم الأزرار دي.'
     : 'اضغط مطولاً على الصورة واختر «حفظ الصورة» عشان تنزل في معرض الصور عندك، أو استخدم الأزرار دي.';
   document.getElementById('imgShareBtn').style.display = canShareImage() ? '' : 'none';
   var dl = document.getElementById('imgDownloadBtn');
-  dl.href = savedImage.url;
-  dl.setAttribute('download', savedImage.name);
+  dl.href = overlayImage.url;
+  dl.setAttribute('download', overlayImage.name);
   var overlay = document.getElementById('imgOverlay');
   overlay.hidden = false;
   overlay.scrollTop = 0;
@@ -3326,7 +4081,8 @@ document.addEventListener('keydown', function(e){
   if (e.key === 'Escape' && !document.getElementById('imgOverlay').hidden) closeImgOverlay();
 });
 function shareResultImage(onFail){
-  navigator.share({ files:[savedImage.file], title:'نتيجة حاسبة بيتك في مصر — مسارك إلى الإسكان' })
+  navigator.share({ files:[overlayImage.file],
+    title:(overlayImage && overlayImage.title) || 'نتيجة حاسبة بيتك في مصر — مسارك إلى الإسكان' })
     .then(function(){ flashSave('تمام — اخترت الحفظ أو الإرسال من القائمة.', true); })
     .catch(function(err){
       if (err && err.name === 'AbortError') return; /* قفل القائمة بنفسه — بلا رسالة خطأ */
@@ -3365,6 +4121,7 @@ function downloadDirect(){
 /* readyNow: الصورة كانت مجهّزة قبل الضغطة، فالمشاركة تحصل في نفس ضغطة
    المستخدم (شرط آيفون) — لو لسه متجهّزة بعد انتظار، النافذة أضمن */
 function saveResultImage(readyNow){
+  overlayImage = savedImage;
   if (saveEnv.ios && !saveEnv.inApp && readyNow && canShareImage()){
     shareResultImage(openImgOverlay);
     return;
@@ -3595,6 +4352,7 @@ document.addEventListener('keydown', function(e){
 var TABS = {
   home:    ['screen-home'],
   calc:    ['screen-1', 'screen-2', 'screen-3', 'screen-4'],
+  favorites: ['screen-7'],
   compare: ['screen-5'],
   consult: ['screen-6']
 };
@@ -3602,7 +4360,7 @@ var currentTab = 'home', calcStep = 0;
 /* إخفاء زر الواتساب العائم في الشاشات اللي فيها زر واتساب واضح أصلاً:
    النتيجة والمقارنة والاستشارة — عشان ما يزاحمش المحتوى أسفل الموبايل */
 function syncWaFloat(){
-  var hide = currentTab === 'compare' || currentTab === 'consult' ||
+  var hide = currentTab === 'compare' || currentTab === 'consult' || currentTab === 'favorites' ||
              (currentTab === 'calc' && calcStep === 3);
   document.body.classList.toggle('wa-cta-screen', hide);
 }
@@ -3620,8 +4378,10 @@ function goTab(name, userAction){
      المستخدم بس — مش من فتح الصفحة على نتيجة لينك حسبة جاهز */
   if (userAction && name === 'calc') trackEventOnce('calc-start', 'بدء الحسبة');
   if (userAction && name === 'compare') trackEventOnce('compare', 'عمل مقارنة');
+  if (userAction && name === 'favorites') trackEventOnce('fav-open', 'فتح قائمة المفضلة');
   closeCurrencyDropdowns();
   currentTab = name;
+  document.body.setAttribute('data-tab', name);
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(tab){
     tab.setAttribute('aria-current', tab.getAttribute('data-tab') === name ? 'true' : 'false');
   });
@@ -3717,13 +4477,15 @@ function goCalcStep(i){
 
 loadFxCache();          /* آخر أسعار محفوظة تظهر فوراً لو موجودة */
 var openedFromCalcLink = applyCalcLinkParams();   /* لينك شايل حسبة؟ تتظبط قيمه وتتفتح نتيجته */
+var openedFromFavLink = applyFavLinkParams();     /* لينك شايل قائمة مفضلة؟ تتفتح قائمته */
 if (!openedFromCalcLink)
   state.dist = defaultDistFor(effProject(projectById(state.projectId), state.variant));
 update();
-if (openedFromCalcLink){ calcStep = 3; goTab('calc'); }   /* نفس الحسبة، على شاشة النتيجة مباشرة */
+if (openedFromFavLink){ renderFavorites(); goTab('favorites'); }   /* نفس القائمة، على شاشة المفضلة مباشرة */
+else if (openedFromCalcLink){ calcStep = 3; goTab('calc'); }   /* نفس الحسبة، على شاشة النتيجة مباشرة */
 else goTab('home');
 trackPageOpen();   /* فتح الصفحة بمصدر الدخول — مرة واحدة في الزيارة */
-if (!window.__masarakIntroSeen && !openedFromCalcLink) openIntro();   /* الانترو أول مرة فقط — وإعادة المشاهدة من الرئيسية */
+if (!window.__masarakIntroSeen && !openedFromCalcLink && !openedFromFavLink) openIntro();   /* الانترو أول مرة فقط — وإعادة المشاهدة من الرئيسية */
 refreshFxRates();       /* تحديث يومي تلقائي عند فتح الحاسبة */
 </script>
 </body>
