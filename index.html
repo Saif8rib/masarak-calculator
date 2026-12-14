@@ -224,7 +224,6 @@ footer.copyright .fx-credit a{color:inherit;text-decoration:underline;text-under
   .search{margin-top:10px}
   .search input{min-height:44px;padding:10px 42px 10px 13px;font-size:15px;border-radius:14px}
   .search svg{width:18px;height:18px;inset-inline-start:13px}
-  .terms{margin-top:10px}
   .filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
   .fchip{padding:6px 4px;font-size:11.5px;line-height:1.45;min-height:44px;border-radius:14px}
   .citysel{margin-top:8px}
@@ -824,17 +823,7 @@ nav.tabs button .cnt{display:inline-block}
 .rangespecs .dist{color:var(--orange-d);border-color:var(--orange-line)}
 @media (prefers-color-scheme: dark){.rangespecs .dist{color:#ffb26b}}
 .rangeties{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.75;margin-top:9px}
-/* شرح المصطلحات عند أول ظهور + مفتاح ألوان فرصة الاستكمال */
-.terms{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
-  padding:4px 16px;margin-top:12px}
-.terms .tt{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;text-align:right;
-  font-weight:900;font-size:14.5px;color:var(--head);padding:9px 0;min-height:44px}
-.terms .tt .thint{margin-inline-start:auto;color:var(--muted);font-size:12px;font-weight:800;white-space:nowrap}
-.terms .tt .tchev{color:var(--orange-d);font-size:13px;transition:transform .2s ease}
-@media (prefers-color-scheme: dark){.terms .tt .tchev{color:#ffb26b}}
-.terms .tt[aria-expanded="true"] .tchev{transform:rotate(180deg)}
-.terms .tbody{padding-bottom:11px}
-.terms .tclose{margin-top:10px;width:100%}
+/* مفتاح ألوان فرصة الاستكمال */
 .chancekeybar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:14px;
   background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
   padding:9px 14px;font-size:12.5px;font-weight:800;color:var(--muted);line-height:1.7}
@@ -856,11 +845,6 @@ nav.tabs button .cnt{display:inline-block}
 .sendsteps .btn.tertiary{min-height:42px;padding:8px 12px;font-size:13.5px}
 .savednote{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.8;margin:10px 0 0}
 .savednote b{color:var(--head)}
-.terms .trow{display:flex;gap:9px;padding:5px 0;border-top:1px solid var(--line);
-  font-size:13.5px;line-height:1.75;color:var(--muted);font-weight:600}
-.terms .trow b{flex:none;color:var(--orange-d);font-weight:900;min-width:104px}
-@media (prefers-color-scheme: dark){.terms .trow b{color:#ffb26b}}
-@media(max-width:520px){.terms .trow{flex-direction:column;gap:0}.terms .trow b{min-width:0}}
 .chancekey{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;
   font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.6}
 .chancekey span{display:inline-flex;align-items:center;gap:5px}
@@ -900,7 +884,6 @@ nav.tabs button .cnt{display:inline-block}
 @media (prefers-color-scheme: dark){.allinbox b i{color:#ffb26b}}
 .allinbox span{display:block;color:var(--muted);font-size:12px;font-weight:700;line-height:1.6}
 @media(max-width:640px){
-  .terms{margin-top:10px}
   .filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
   .fchip{padding:6px 4px;font-size:11.5px;line-height:1.45;min-height:44px;border-radius:14px}
   .citysel{margin-top:8px}
@@ -1182,7 +1165,7 @@ var FLOOR_NAMES={0:'الدور الأرضي',1:'الدور الأول',2:'الد
 var state={view:'home',backTo:'home',tier:100,city:'all',status:'all',query:'',
   projId:null,area:null,dist:null,bldg:null,bldgProj:null,calcProj:null,calcPick:null,favDist:'all',favs:{},favFocus:null,
   favMode:'cal',favClearConfirm:false,sortProj:null,sortBy:'total',sortArea:'all',sortDist:'all',sortFloor:'all',sortBldg:'all',sortBudget:null,sortShow:30,sortFiltersOpen:false,
-  consultTopic:'مش فاهم وعايز أفهم من الأول',consultTarget:'',termsOpen:true};
+  consultTopic:'مش فاهم وعايز أفهم من الأول',consultTarget:''};
 /* المفضلة وشريحة الاستكمال بيتحفظوا على جهاز العميل نفسه،
    فلو قفل الأبليكيشن وفتحه يلاقي اختياراته زي ما سابها. */
 var PERSIST_KEY='masarak-beitak-favs-v1';
@@ -1385,7 +1368,7 @@ if(REDUCED_MQ&&REDUCED_MQ.addEventListener)REDUCED_MQ.addEventListener('change',
     var app=$('#app');if(app)app.classList.remove('page-fwd','page-back');
   }else if('IntersectionObserver' in window)document.documentElement.classList.add('anim');
 });
-var REVEAL_SEL='.topbar,.terms,.filters,.citysel,.chancekeybar,.cityhead,.pcard,.empty,'
+var REVEAL_SEL='.topbar,.filters,.citysel,.chancekeybar,.cityhead,.pcard,.empty,'
   +'h2.page,#app>p.lead,.card,.result,.pathopt,.rangeunit,.projhero,.projtop,.unitcard,'
   +'.bldghead,.tl-hero,.tl-station,.tl-item,.favnotice,.favactions,.maincard,.kindcard,#app>footer';
 var revealIO=null,enterDir=null;
@@ -1766,26 +1749,6 @@ function homeList(){
     return true;
   });
 }
-function setTermsOpen(open){
-  state.termsOpen=open;
-  var btn=document.getElementById('termsToggle'),body=document.getElementById('termsBody');
-  if(btn){
-    btn.setAttribute('aria-expanded',String(open));
-    var hint=btn.querySelector('.thint');
-    if(hint)hint.textContent=open?'اقفل الشرح':'دوس للشرح';
-  }
-  if(body)body.hidden=!open;
-}
-function bindTerms(){
-  var btn=document.getElementById('termsToggle');
-  if(btn)btn.onclick=function(){setTermsOpen(!state.termsOpen)};
-  var close=document.getElementById('termsClose');
-  if(close)close.onclick=function(){
-    setTermsOpen(false);
-    var first=document.getElementById('mainCards');
-    if(first)first.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});
-  };
-}
 /* ---------- الأساسية: الهيدر و4 كروت، والبحث للي عارف مشروعه ---------- */
 function mainCardHTML(view,cls,title,desc,go){
   return '<button class="maincard '+cls+'" data-main="'+view+'">'
@@ -1853,16 +1816,6 @@ function renderHome(){
   +chanceKeyBarHTML()+'<div id="searchCards"></div>'
   +'<div class="empty" id="noResult" style="display:none">مفيش مشروع بالاسم ده.</div>'
   +'</div>'
-  +'<div class="terms"><button class="tt" id="termsToggle" aria-expanded="'+state.termsOpen+'" aria-controls="termsBody">'
-  +'قبل ما تبدأ: ٣ مصطلحات هتقابلك'
-  +'<span class="thint">'+(state.termsOpen?'اقفل الشرح':'دوس للشرح')+'</span>'
-  +'<span class="tchev" aria-hidden="true">▾</span></button>'
-  +'<div class="tbody" id="termsBody"'+(state.termsOpen?'':' hidden')+'>'
-  +'<div class="trow"><b>ملحق الأسعار</b><span>القائمة الرسمية اللي فيها كل شقة بسعرها. المشروع اللي نزل ملحقه تشوف شققه الفعلية وتختار مفضلتك، واللي لسه ما نزلش تحسب شقتك تقديريًا لحد ما ينزل.</span></div>'
-  +'<div class="trow"><b>التميّز</b><span>نسبة زيادة على سعر المتر حسب موقع الشقة ودورها، وبتتضاف على تمن الشقة.</span></div>'
-  +'<div class="trow"><b>شريحة الاستكمال</b><span>النسبة اللي هتدفعها من تمن الشقة خلال شهر من التخصيص: 100% أو 50% أو 25%، وكل ما علت علت أولويتك في اختيار الشقة.</span></div>'
-  +'<button class="btn ghost tclose" id="termsClose">فهمت، اقفل الشرح وابدأ</button>'
-  +'</div></div>'
 
   +'<footer>مسارك إلى الإسكان — الأرقام من كراسة الشروط وملحقات الأسعار الرسمية.<br>'+rateNote()+'</footer>';
 
@@ -1870,7 +1823,6 @@ function renderHome(){
     b.onclick=function(){go(b.getAttribute('data-main'))};
   });
   $('#q').addEventListener('input',function(){state.query=this.value;applyQuery()});
-  bindTerms();
   applyQuery();
   startCountdown();
   animateHero();
