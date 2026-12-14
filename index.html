@@ -43,7 +43,7 @@ button{font-family:inherit;cursor:pointer;min-height:40px;color:inherit}
    فالخلفية بتتغير معاك من صفحة لصفحة من غير ما تشتت ولا تصعّب القراءة.
    الحركة كلها transform وopacity بس، وبتقف مع تقليل الحركة. */
 .bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:layout paint}
-.bg-shift{position:absolute;inset:0;transition:transform 1.8s cubic-bezier(.22,.8,.32,1)}
+.bg-shift{position:absolute;inset:0}
 body[data-view="project"] .bg-shift{transform:scaleX(-1.08) scaleY(1.08)}
 body[data-view="calc"] .bg-shift{transform:translateX(-2.5%) rotate(-1deg) scale(1.12)}
 body[data-view="fav"] .bg-shift{transform:translateX(2.5%) scale(1.13)}
@@ -51,14 +51,9 @@ body[data-view="delivery"] .bg-shift{transform:translateY(-2%) scale(1.11,1.15)}
 body[data-view="consult"] .bg-shift{transform:scaleX(-1) rotate(.8deg) scale(1.08)}
 .bg-wash{position:absolute;width:72vmax;height:72vmax;border-radius:50%}
 .bg-wash.w1{top:-30vmax;inset-inline-start:-24vmax;
-  background:radial-gradient(closest-side,rgba(245,130,32,.21),rgba(245,130,32,0) 70%);
-  animation:bg-drift 36s ease-in-out infinite alternate}
+  background:radial-gradient(closest-side,rgba(245,130,32,.21),rgba(245,130,32,0) 70%)}
 .bg-wash.w2{bottom:-32vmax;inset-inline-end:-22vmax;
-  background:radial-gradient(closest-side,rgba(16,46,87,.23),rgba(16,46,87,0) 70%);
-  animation:bg-drift2 44s ease-in-out infinite alternate}
-@keyframes bg-drift{from{transform:translate3d(-2.6%,-1.8%,0) scale(1)}
-  to{transform:translate3d(2.6%,2%,0) scale(1.07)}}
-@keyframes bg-drift2{from{transform:translate3d(2.4%,1.6%,0) scale(1.06)}
+  background:radial-gradient(closest-side,rgba(16,46,87,.23),rgba(16,46,87,0) 70%)}
   to{transform:translate3d(-2.4%,-1.9%,0) scale(1)}}
 /* شبابيك العمارات: نقط كحلي وبرتقالي بتطلع لفوق ببطء */
 .bg-dots{position:absolute;inset:-30px;opacity:.65;
@@ -66,42 +61,29 @@ body[data-view="consult"] .bg-shift{transform:scaleX(-1) rotate(.8deg) scale(1.0
     radial-gradient(rgba(232,112,15,.15) 1.6px,transparent 1.8px);
   background-size:28px 28px,28px 28px;background-position:0 0,14px 14px;
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);
-          mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);
-  animation:dots-rise 18s linear infinite}
-@keyframes dots-rise{to{transform:translateY(-28px)}}
+          mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent)}
 /* مسار مسارك: خط منقط برتقالي ماشي، وخط كحلي عكسه، وعقد بتنبض */
 .bg-route{position:absolute;inset:0;width:100%;height:100%}
 .bg-route path{fill:none;stroke-linecap:round}
 .bg-route .rp-main{stroke:#e8700f;stroke-width:3.4;opacity:.5;
-  stroke-dasharray:.1 11;animation:route-march 2.8s steps(11) infinite}
+  stroke-dasharray:.1 11}
 .bg-route .rp-navy{stroke:#1a4479;stroke-width:2.6;opacity:.3;
-  stroke-dasharray:.1 13;animation:route-march-rev 3.6s steps(13) infinite}
-@keyframes route-march{to{stroke-dashoffset:-11.1}}
-@keyframes route-march-rev{to{stroke-dashoffset:13.1}}
+  stroke-dasharray:.1 13}
 .bg-route .node{fill:#fff;stroke:#e8700f;stroke-width:2.6}
 .bg-route .node-ring{fill:none;stroke:rgba(232,112,15,.55);stroke-width:2;
-  transform-box:fill-box;transform-origin:center;animation:node-pulse 5.6s ease-out infinite}
-.bg-route .node-ring.d2{animation-delay:2.8s}
-@keyframes node-pulse{0%{transform:scale(.55);opacity:.9}70%{opacity:.25}100%{transform:scale(1.9);opacity:0}}
+  transform-box:fill-box;transform-origin:center;opacity:.55}
 /* عمارات مرسومة على الجناب، شبابيكها بتنور وتطفي بهدوء */
-.bg-bldg{position:absolute;pointer-events:none;animation:bldg-bob 17s ease-in-out infinite alternate}
+.bg-bldg{position:absolute;pointer-events:none}
 .bg-bldg.b1{bottom:58px;inset-inline-start:-30px;width:196px;opacity:.9}
 .bg-bldg .shell{fill:rgba(16,46,87,.05);stroke:rgba(16,46,87,.17);stroke-width:1.6}
-.bg-bldg .win{fill:rgba(245,130,32,.5);animation:win-blink 9s steps(6,end) infinite alternate}
-.bg-bldg .win.navy{fill:rgba(26,68,121,.4);animation-duration:11s}
-.bg-bldg .win.d1{animation-delay:-1.4s}.bg-bldg .win.d2{animation-delay:-2.8s}
-.bg-bldg .win.d3{animation-delay:-3.9s}
-@keyframes bldg-bob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
-@keyframes win-blink{from{opacity:.25}to{opacity:.95}}
+.bg-bldg .win{fill:rgba(245,130,32,.5)}
+.bg-bldg .win.navy{fill:rgba(26,68,121,.4)}
 /* أشكال هندسية صغيرة طافية لفوق */
 .bg-float{position:absolute;border:2px solid rgba(232,112,15,.45);border-radius:50%;
-  opacity:0;animation:float-rise 28s linear infinite}
-.bg-float.dia{border-color:rgba(26,68,121,.4);border-radius:3px;animation-name:float-rise-dia}
+  opacity:.5}
+.bg-float.dia{border-color:rgba(26,68,121,.4);border-radius:3px}
 .bg-float.f1{left:5%;top:62%;width:15px;height:15px}
-.bg-float.f2{left:89%;top:36%;width:11px;height:11px;animation-delay:-9s;animation-duration:34s}
-@keyframes float-rise{0%{transform:translateY(26px);opacity:0}
-  18%{opacity:.85}82%{opacity:.85}100%{transform:translateY(-52px);opacity:0}}
-@keyframes float-rise-dia{0%{transform:translateY(26px) rotate(45deg);opacity:0}
+.bg-float.f2{left:89%;top:36%;width:11px;height:11px}
   18%{opacity:.85}82%{opacity:.85}100%{transform:translateY(-52px) rotate(45deg);opacity:0}}
 @media (prefers-color-scheme: dark){
   .bg-wash.w1{background:radial-gradient(closest-side,rgba(245,130,32,.17),rgba(245,130,32,0) 70%)}
@@ -136,10 +118,9 @@ footer.copyright .fx-credit a{color:inherit;text-decoration:underline;text-under
           mask-image:linear-gradient(to bottom,#000 0%,transparent 72%)}
 .route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .route .path{fill:none;stroke:#f58220;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 9;
-  animation:route-move 52s steps(130) infinite}
+}
 .route-node{position:absolute;width:13px;height:13px;border-radius:999px;background:#0f2e5a;
   border:2.5px solid #ffb26b;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
-@keyframes route-move{to{stroke-dashoffset:-400}}
 .skyline{position:absolute;bottom:0;inset-inline-end:0;width:min(430px,78%);height:118px;
   pointer-events:none;opacity:.5}
 .topbar-in{position:relative;z-index:2}
@@ -174,8 +155,7 @@ footer.copyright .fx-credit a{color:inherit;text-decoration:underline;text-under
 .cd-live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:#ffd9b3;
   background:rgba(245,130,32,.18);border:1px solid rgba(255,178,107,.5);border-radius:999px;padding:3px 11px;white-space:nowrap}
 .cd-live::before{content:"";width:7px;height:7px;border-radius:99px;background:#f58220;
-  animation:live-blink 2.8s ease-in-out infinite}
-@keyframes live-blink{0%,100%{opacity:1}50%{opacity:.25}}
+}
 .cd-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .cd-tile{position:relative;background:linear-gradient(180deg,#ffffff 0%,#e8effb 100%);border-radius:14px;
   padding:10px 2px 8px;text-align:center;box-shadow:0 6px 16px rgba(4,14,32,.3);overflow:hidden}
@@ -236,10 +216,8 @@ footer.copyright .fx-credit a{color:inherit;text-decoration:underline;text-under
   .cover{height:140px}
   .route-node{opacity:.55}
   .bg-float{display:none}
-  .bg-dots{animation-duration:26s}
   .bg-bldg.b1{opacity:.55}
 }
-@media (prefers-reduced-motion: reduce){.route .path,.cd-live::before{animation:none!important}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .fchip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
   padding:8px 16px;font-size:14px;font-weight:800;min-height:42px}
@@ -376,29 +354,8 @@ select{width:100%;font-family:inherit;font-size:16px;font-weight:700;padding:12p
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .btnrow .btn{flex:1}
 
-/* ===== المفضلة: اختيار الشقق بالعمارة وعلامة الاختيار ===== */
-.bldghead{margin-top:20px;font-size:16.5px;font-weight:900;background:var(--chip);color:var(--head);
-  border:1px solid var(--line);border-radius:12px;padding:9px 14px}
-.floor{margin-top:16px;content-visibility:auto;contain-intrinsic-size:auto 300px}
-.floor>h4{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--head)}
-.floor>h4 span{color:var(--muted);font-weight:600;font-size:12.5px}
-.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 12px;margin-top:6px}
-.cell{position:relative;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:14px;padding:16px 6px 9px;text-align:center;min-height:88px;user-select:none;cursor:default;
-  -webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-.cell .no{font-size:24px;font-weight:900;line-height:1.1}
-.cell .dt{font-size:12px;color:var(--muted);line-height:1.55;margin-top:2px;font-weight:600}
-.cell .dt b{color:var(--orange-d)}
-@media (prefers-color-scheme: dark){.cell .dt b{color:#ffb26b}}
-.cell .check{position:absolute;top:-9px;inset-inline-end:-7px;width:27px;height:27px;border-radius:999px;
-  background:#fff;color:var(--green);font-weight:900;font-size:16px;line-height:27px;
-  box-shadow:var(--shadow);border:2px solid var(--green)}
-.cell.fav{background:var(--green);border-color:var(--green);color:#fff}
-.cell.fav .dt{color:#d9f4e4}.cell.fav .dt b{color:#fff}
-.cell .prio{position:absolute;top:-11px;inset-inline-start:-8px;background:var(--orange);color:#fff;
-  font-weight:900;font-size:14px;min-width:28px;height:28px;z-index:3;border-radius:999px;display:flex;
-  align-items:center;justify-content:center;padding:0 6px;box-shadow:var(--shadow)}
-/* الشريط الثابت اللي بيعد المختار */
+/* ===== المفضلة: عمارة ثم دور، واختيار يدوي بالقلب ===== */
+
 .tray{position:sticky;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:var(--card);color:var(--ink);border-radius:18px;padding:12px 16px;margin-top:18px;
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:var(--shadow-lg);z-index:6;border:1.5px solid var(--line)}
@@ -409,8 +366,6 @@ select{width:100%;font-family:inherit;font-size:16px;font-weight:700;padding:12p
 .tray .btn{margin-inline-start:auto;padding:10px 16px;min-height:46px;white-space:nowrap}
 .favitem{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .favitem:last-child{border-bottom:0}
-.favitem .rank{background:var(--green);color:#fff;font-weight:900;width:30px;height:30px;border-radius:999px;
-  display:flex;align-items:center;justify-content:center;flex:none}
 .favitem .inf{flex:1;line-height:1.6;font-size:14.5px}
 .favitem .inf small{color:var(--muted);display:block;font-size:12.5px}
 .mini{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:10px;
@@ -469,15 +424,13 @@ nav.tabs button .cnt{display:inline-block}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
 /* دخول الصفحة: الأقسام والكروت تظهر تدريجيًا، ومع النزول تكمل بنفس الهدوء.
    rv بتتضاف بالجافاسكربت بس، فمن غير حركة أو من غير جافاسكربت كل حاجة باينة */
-.anim .rv{opacity:.22;transform:translateY(18px);
-  transition:opacity .5s ease var(--d,0ms),transform .55s cubic-bezier(.22,.8,.32,1) var(--d,0ms),box-shadow .15s ease,background-color .25s ease,border-color .25s ease,color .25s ease}
+.anim .rv{opacity:.35;transform:translateY(8px);
+  transition:opacity .18s ease,transform .18s ease,box-shadow .15s ease,background-color .2s ease,border-color .2s ease,color .2s ease}
 .anim .rv.rv-fwd{transform:translateX(-10px) translateY(6px)}
 .anim .rv.rv-back{transform:translateX(10px) translateY(6px)}
 .anim .rv.in{opacity:1;transform:none}
 @media(hover:hover){.anim .pcard.rv.in:hover{transform:translateY(-3px)}}
 .anim .pcard.rv.in:active{transform:scale(.985)}
-.cover img,.heroimgwrap img{animation:img-settle .6s ease both}
-@keyframes img-settle{from{opacity:.55;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
 /* العداد يعد */
 .cd-tile b.tick{animation:digit-in .38s cubic-bezier(.22,.8,.32,1)}
 @keyframes digit-in{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
@@ -487,21 +440,14 @@ nav.tabs button .cnt{display:inline-block}
 .anim .countdown.cd-intro .cd-tile:nth-child(4){animation-delay:.18s}
 @keyframes tile-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* اختيار الشقة بالعمارة */
-.cell{transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .18s ease,box-shadow .25s ease}
-.cell.fav{box-shadow:0 4px 14px rgba(20,122,74,.30)}
-.cell.just-picked{animation:cell-pop .34s cubic-bezier(.34,1.4,.64,1)}
-.cell.just-unpicked{animation:cell-settle .28s ease}
 @keyframes cell-pop{0%{transform:scale(.94)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
 @keyframes cell-settle{0%{transform:scale(1.03)}100%{transform:scale(1)}}
-.cell.just-picked .check,.cell.just-picked .prio{animation:badge-pop .34s cubic-bezier(.34,1.56,.64,1) both}
-.cell.just-picked .prio{animation-delay:.05s}
-@keyframes badge-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 .favitem.just-added{animation:fav-in .35s ease both}
 @keyframes fav-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
 /* التنقل بين التبويبات وصفحة المشروع: انزلاق ناعم في اتجاه الحركة
    (لقدام في العربي يعني من الشمال، والرجوع من اليمين) */
-#app.page-fwd{animation:page-fwd .42s cubic-bezier(.22,.8,.32,1) both}
-#app.page-back{animation:page-back .42s cubic-bezier(.22,.8,.32,1) both}
+#app.page-fwd{animation:page-fwd .18s ease both}
+#app.page-back{animation:page-back .18s ease both}
 @keyframes page-fwd{from{opacity:.25;transform:translateX(-10px)}to{opacity:1;transform:none}}
 @keyframes page-back{from{opacity:.25;transform:translateX(10px)}to{opacity:1;transform:none}}
 /* ===== صفحة التسليم: خط زمني متحرك، محطات بالسنين وعقد بالتواريخ ===== */
@@ -514,12 +460,10 @@ nav.tabs button .cnt{display:inline-block}
 .tl-hero-route{position:relative;height:34px;margin:14px 6px 4px;container-type:inline-size}
 .tl-hero-route::before{content:"";position:absolute;top:50%;inset-inline:0;height:3px;border-radius:3px;
   background:repeating-linear-gradient(to left,rgba(255,178,107,.85) 0 7px,transparent 7px 15px);
-  animation:tl-dash 3s steps(15) infinite}
-@keyframes tl-dash{to{background-position-x:-15px}}
+}
 .tl-hero-dot{position:absolute;top:50%;width:15px;height:15px;border-radius:999px;background:#f58220;
   border:3px solid #fff;transform:translate(50%,-50%);box-shadow:0 0 0 6px rgba(245,130,32,.25);
-  animation:tl-travel 13s ease-in-out infinite alternate}
-@keyframes tl-travel{from{transform:translate(50%,-50%)}to{transform:translate(calc(50% - 94cqw),-50%)}}
+}
 .tl-hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
 .tl-hero-stats b{display:block;font-size:24px;font-weight:900;line-height:1.25}
 .tl-hero-stats b i{font-style:normal;color:#ffb26b;font-size:14px}
@@ -534,8 +478,7 @@ nav.tabs button .cnt{display:inline-block}
   background:var(--orange);border:3.5px solid var(--card);transform:translate(50%,-50%);
   box-shadow:0 2px 10px rgba(16,46,87,.35);transition:transform .12s linear}
 .tl-traveller::after{content:"";position:absolute;inset:-11px;border-radius:999px;
-  border:2px solid rgba(232,112,15,.55);animation:tl-ping 3.2s ease-out infinite}
-@keyframes tl-ping{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.25);opacity:0}}
+  border:2px solid rgba(232,112,15,.55)}
 .tl-station{position:relative;z-index:3;display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;
   align-items:center;margin:26px 0 16px}
 .tl-station:first-of-type{margin-top:2px}
@@ -582,7 +525,7 @@ nav.tabs button .cnt{display:inline-block}
 .tl-card .darrow{align-self:center;padding-inline-end:12px;color:var(--muted);font-size:18px;font-weight:900}
 .anim .tl-item.rv{opacity:1;transform:none;transition:none}
 .anim .tl-item .tl-card{opacity:.22;transform:translateY(18px);
-  transition:opacity .5s ease var(--d,0ms),transform .55s cubic-bezier(.22,.8,.32,1) var(--d,0ms),box-shadow .15s ease}
+  transition:opacity .18s ease,transform .18s ease,box-shadow .15s ease}
 .anim .tl-item.in .tl-card{opacity:1;transform:none}
 .anim .tl-item .tl-node{transform:scale(.7)}
 .anim .tl-item.in .tl-node{transform:scale(1)}
@@ -628,7 +571,6 @@ nav.tabs button .cnt{display:inline-block}
 .sendsteps small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
 .btn.ready{box-shadow:0 0 0 3px var(--orange-line);animation:ready-pulse 1.2s ease-in-out 3}
 .btn.locked{opacity:.42;filter:grayscale(.45);cursor:not-allowed}
-.sendsteps .unlock{display:block;margin:8px auto 0;background:none;border:0;color:var(--muted);
   font:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px}
 @keyframes ready-pulse{0%,100%{box-shadow:0 0 0 3px var(--orange-line)}50%{box-shadow:0 0 0 7px rgba(232,112,15,.25)}}
 .sheet .send-summary{margin-top:10px}
@@ -673,51 +615,7 @@ nav.tabs button .cnt{display:inline-block}
   padding:3px 11px;font-size:12.5px;font-weight:800;color:var(--head)}
 .extractcard{border:1.5px dashed var(--orange-line);background:var(--card)}
 .extractcard.ready{border-style:solid}
-/* ===== ترتيب وفلترة الشقق في المشروع الرسمي ===== */
-.modebar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--chip);
-  border:1px solid var(--line);border-radius:18px;padding:6px;margin-bottom:6px}
-.modebtn{border:0;background:transparent;border-radius:13px;padding:11px 8px;text-align:center;
-  font-weight:900;font-size:15.5px;color:var(--muted);line-height:1.4;min-height:56px;
-  transition:background-color .2s ease,color .2s ease,transform .15s ease}
-.modebtn small{display:block;font-size:12px;font-weight:700;margin-top:1px}
-.modebtn:active{transform:scale(.98)}
-.modebtn.on{background:var(--btn-navy);color:#fff;box-shadow:var(--shadow)}
-.modebtn.on.sort{background:#c25e06}
-.sortdesc{color:var(--muted);font-size:13.5px;line-height:1.85;font-weight:600;margin:10px 0 0}
-.sortdesc b{color:var(--head)}
-.flbl{font-weight:900;font-size:14.5px;margin:17px 0 8px;color:var(--head)}
-.flbl small{color:var(--muted);font-weight:600;font-size:12.5px}
-.chip .n{opacity:.65;font-size:12.5px;font-weight:700}
-.chip.zero{opacity:.55}
-.activefilters{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px;
-  background:var(--orange-tint);border:1px solid var(--orange-line);border-radius:14px;padding:10px 12px}
-.activefilters .af{font-size:13px;font-weight:900;color:var(--head);line-height:1.7}
-.activefilters .mini{background:var(--card)}
-.afchip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--orange-line);
-  background:var(--card);color:var(--head);border-radius:999px;padding:6px 13px;
-  font-size:13px;font-weight:900;min-height:40px;line-height:1.5}
-.afchip .x{color:var(--orange-d);font-weight:900}
-@media (prefers-color-scheme: dark){.afchip .x{color:#ffb26b}}
-.afchip:active{transform:scale(.97)}
-.flbl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.optbadge{font-size:11px;font-weight:900;color:var(--good);background:var(--good-bg);
-  border-radius:999px;padding:1px 9px;line-height:1.7}
-.flbl .clearone{margin-inline-start:auto;border:0;background:none;color:var(--orange-d);
-  font-size:12.5px;font-weight:900;padding:4px 6px;min-height:36px;text-decoration:underline;
-  text-underline-offset:3px}
-@media (prefers-color-scheme: dark){.flbl .clearone{color:#ffb26b}}
-.filterlive{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px;
-  background:var(--card);border:1.5px solid var(--orange-line);border-radius:14px;padding:10px 13px}
-.filterlive b{font-size:20px;font-weight:900;color:var(--head);line-height:1.25;white-space:nowrap}
-.filterlive span{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.65;flex:1;min-width:min(180px,100%)}
-.filterlive .mini{background:var(--chip)}
-.filterhint{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.85;margin:14px 0 0}
-.resultsbar{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  background:var(--card);border:1.5px solid var(--orange-line);border-radius:16px;
-  padding:10px 12px;margin-top:18px;box-shadow:var(--shadow-lg)}
-.resultsbar .rc{font-size:21px;font-weight:900;color:var(--head);line-height:1.2;white-space:nowrap}
-.resultsbar .rl{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.6}
-.resultsbar .btn{margin-inline-start:auto;padding:10px 15px;min-height:46px;font-size:14.5px}
+/* ===== شقق العمارة والدور المختارين ===== */
 .unitgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 @media(min-width:680px){.unitgrid{grid-template-columns:1fr 1fr}}
 .unitcard{position:relative;border:1.5px solid var(--line);border-radius:18px;padding:14px;
@@ -727,13 +625,8 @@ nav.tabs button .cnt{display:inline-block}
 .unitcard.just-picked{animation:cell-pop .34s cubic-bezier(.34,1.4,.64,1)}
 .unitcard.just-unpicked{animation:cell-settle .28s ease}
 .uc-top{display:flex;align-items:center;gap:9px}
-.uc-rank{background:var(--chip);color:var(--muted);font-weight:900;font-size:12.5px;
-  border-radius:999px;padding:2px 11px;white-space:nowrap}
-.unitcard.fav .uc-rank{background:rgba(255,255,255,.22);color:#fff}
 .uc-title{font-size:17.5px;font-weight:900;color:var(--head);line-height:1.4}
 .unitcard.fav .uc-title{color:#fff}
-.uc-prio{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;background:#f58220;
-  color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:3px 12px;white-space:nowrap}
 .uc-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .uc-badges span{background:var(--chip);border-radius:999px;padding:3px 11px;
   font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.7}
@@ -773,12 +666,6 @@ nav.tabs button .cnt{display:inline-block}
 .uc-actions .btn.details{flex:1}
 .btn.favtoggle{background:#177245;color:#fff}
 .unitcard.fav .btn.details{background:rgba(255,255,255,.18);color:#fff}
-.zerobox{margin-top:14px;background:var(--bad-bg);border-radius:16px;padding:16px}
-.zerobox h4{margin:0 0 6px;font-size:16.5px;font-weight:900;color:var(--bad)}
-.zerobox p{margin:0;color:var(--ink);font-size:14px;line-height:1.85;font-weight:600}
-.zerobox .unitgrid{margin-top:12px}
-.showmore{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.showmore .btn{flex:1}
 /* ===== احسب شقتك: تحديد المشروع الأول، وأقل وأكبر وحدة في المشروع الرسمي ===== */
 .picker{border:1.5px solid var(--orange-line);
   background:linear-gradient(180deg,var(--orange-tint),var(--card) 150px)}
@@ -853,26 +740,6 @@ nav.tabs button .cnt{display:inline-block}
 .chancekey .k-bad{background:var(--bad)} .chancekey .k-off{background:var(--muted)}
 .heronote{color:var(--muted);font-size:12.5px;line-height:1.8;font-weight:600;margin:12px 0 0}
 .heronote b{color:var(--head)}
-/* زرار الفلتر الواحد واللوحة اللي وراه */
-.filterbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-.filtertoggle{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--orange-line);
-  background:var(--orange-tint);color:var(--head);border-radius:999px;padding:10px 18px;
-  font-size:15px;font-weight:900;min-height:48px}
-.filtertoggle .fn{background:var(--orange);color:#fff;border-radius:999px;font-size:12px;
-  font-weight:900;padding:0 8px;line-height:1.7}
-.filtertoggle .chev{transition:transform .2s ease;font-size:13px}
-.filtertoggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.filterpanel{border:1.5px solid var(--line);border-radius:18px;padding:4px 14px 16px;margin-top:12px;
-  background:var(--chip)}
-.filterpanel .flbl:first-child{margin-top:13px}
-/* زرار تفاصيل صريح تحت كل شقة في وضع العمارة */
-.cellwrap{position:relative;display:block}
-.cellwrap .cell{width:100%;height:100%;padding-bottom:42px}
-.celldetails{position:absolute;bottom:7px;inset-inline:8px;min-height:32px;border-radius:999px;
-  border:1.5px solid var(--line);background:var(--chip);color:var(--head);
-  font-size:12.5px;font-weight:900;padding:3px 8px;line-height:1.4}
-.cellwrap.fav .celldetails{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5);color:#fff}
-.celldetails:active{transform:scale(.97)}
 /* الإجمالي الكلي جنب الإجمالي الكبير في الحسبة */
 .bigrow{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;margin-top:2px}
 .bigrow .bigmain{min-width:min(220px,100%)}
@@ -940,7 +807,7 @@ h2.page::after,.herobody h2::after{content:"";display:block;width:86px;height:4p
 .kindcard .kc-nums b{font-size:19px;color:var(--head)}
 .kindcard .kc-go{color:var(--orange-d);font-weight:900;font-size:15.5px}
 @media (prefers-color-scheme: dark){.kindcard .kc-go{color:#ffb26b}}
-/* القلب جنب كل شقة: دوسة تتفعل وتتضاف للمفضلة، ورقم الأولوية باين جنبه */
+/* القلب جنب كل شقة: دوسة تتفعل وتتضاف للمفضلة، ودوسة تانية تشيلها */
 .heartbtn{flex:none;width:44px;height:44px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);
   background:var(--card);display:inline-flex;align-items:center;justify-content:center;padding:0;
   transition:transform .15s ease,background-color .2s ease,border-color .2s ease}
@@ -948,12 +815,8 @@ h2.page::after,.herobody h2::after{content:"";display:block;width:86px;height:4p
 .heartbtn.on{border-color:#d81b60;background:#fde7f0}
 .heartbtn.on svg{fill:#d81b60;stroke:#d81b60}
 .heartbtn:active{transform:scale(.88)}
-.uc-heart{margin-inline-start:6px}
-.uc-heart.solo{margin-inline-start:auto}
+.uc-heart{margin-inline-start:auto}
 .unitcard.fav .heartbtn{background:#fff;border-color:#fff}
-.cellheart{position:absolute;top:-14px;inset-inline-end:-8px;z-index:3;width:44px;height:44px;min-height:44px;
-  box-shadow:var(--shadow)}
-.cellheart svg{width:24px;height:24px}
 .sheetfavrow{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:900;color:var(--head);font-size:15.5px;line-height:1.6}
 .consultfavcard{border:1.5px solid var(--green);background:linear-gradient(180deg,var(--green-bg),var(--card) 140px)}
 /* ===== الثيم الفاتح الكامل: بيظهر تلقائيًا لو جهاز العميل على الوايت ثيم =====
@@ -1034,6 +897,8 @@ h2.page::after,.herobody h2::after{content:"";display:block;width:86px;height:4p
   .tl-hero-stats span{color:var(--muted)}
   footer,footer.copyright{color:#3d4f6b;font-weight:700}
 }
+@media(max-width:820px){*{animation:none!important}
+  .anim .rv,.anim .tl-item .tl-card,.anim .tl-item .tl-node{opacity:1!important;transform:none!important;transition:none!important}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}
   .bg-scene *{animation:none!important}
   .anim .rv,.anim .tl-item .tl-card,.anim .tl-item .tl-node{opacity:1!important;transform:none!important}}
@@ -1163,8 +1028,8 @@ function initFx(){
 var CITY_ORDER=['أكتوبر','زايد','الشروق','العبور','القاهرة الجديدة','مدينتي','العاصمة الجديدة','العلمين','مارينا','دمياط الجديدة','المنصورة الجديدة'];
 var FLOOR_NAMES={0:'الدور الأرضي',1:'الدور الأول',2:'الدور الثاني',3:'الدور الثالث',4:'الدور الرابع',5:'الدور الخامس',6:'الدور الأخير',7:'بنتهاوس'};
 var state={view:'home',backTo:'home',tier:100,city:'all',status:'all',query:'',
-  projId:null,area:null,dist:null,bldg:null,bldgProj:null,calcProj:null,calcPick:null,favDist:'all',favs:{},favFocus:null,
-  favMode:'cal',favClearConfirm:false,sortProj:null,sortBy:'total',sortArea:'all',sortDist:'all',sortFloor:'all',sortBldg:'all',sortBudget:null,sortShow:30,sortFiltersOpen:false,
+  projId:null,area:null,dist:null,bldg:null,pickFloor:null,pickDist:'all',bldgProj:null,calcProj:null,favs:{},favFocus:null,
+  favClearConfirm:false,
   consultTopic:'مش فاهم وعايز أفهم من الأول',consultTarget:''};
 /* المفضلة وشريحة الاستكمال بيتحفظوا على جهاز العميل نفسه،
    فلو قفل الأبليكيشن وفتحه يلاقي اختياراته زي ما سابها. */
@@ -1340,9 +1205,9 @@ function discussFavMsg(p){
     +' قبل ما أحددها لوحدي. عايز أفهم أختار إزاي وفرصتي إيه قبل ما أقرر.';
 }
 /* المختار أخضر برقم أولويته هو المفضلة، والشيت بيطلع من نقطة استخراج المفضلة بس */
-var FAV_NOT_BOOKING='المفضلة ترتيب لاختياراتك قبل الحجز، مش حجز ولا ضمان لوحدة، والحجز الفعلي بيتم في مواعيد اختيار الوحدات حسب نسبة استكمالك';
+var FAV_NOT_BOOKING='المفضلة اختياراتك قبل الحجز، مش حجز ولا ضمان لوحدة، والحجز الفعلي بيتم في مواعيد اختيار الوحدات حسب نسبة استكمالك';
 function favNoticeHTML(){return '<div class="favnotice" role="note"><b>تنبيه:</b> '+FAV_NOT_BOOKING+'</div>'}
-function favNoticeShortHTML(){return '<div class="favnotice" role="note"><b>تنبيه:</b> المفضلة ترتيب لاختياراتك قبل الحجز، مش حجز ولا ضمان لوحدة.</div>'}
+function favNoticeShortHTML(){return '<div class="favnotice" role="note"><b>تنبيه:</b> المفضلة اختياراتك قبل الحجز، مش حجز ولا ضمان لوحدة.</div>'}
 function favProjects(){return official().filter(function(p){return favList(p.id).length})}
 function egpApprox(egpRef){return '≈ '+fmt(Math.abs(egpRef)/FX_REF*FX_TODAY)+' ج تقريبًا بسعر يوم '+FX_DATE}
 function amtHTML(amt){var a=Math.abs(amt);return (amt<0?'−':'')+usd(a)+' $<small>'+egpApprox(a)+'</small>'}
@@ -1358,10 +1223,14 @@ function distRange(p){return p.dist[0]+'%–'+p.dist[p.dist.length-1]+'%'}
    اللي باين أصلًا وقت إعادة رسم جوه نفس الصفحة (فلتر أو اختيار) بيظهر فورًا
    من غير ما يعيد الحركة، فالعميل ما يحسش ببطء ولا وميض. */
 var REDUCED_MQ=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
-var REDUCED=!!(REDUCED_MQ&&REDUCED_MQ.matches);
+/* على التليفون الأنيميشن متشال خالص: المحتوى يظهر على طول من غير حركة دخول
+   ولا عدّ ولا شغل مع السكرول، فالأبليكيشن يبقى خفيف وسريع على الموبايل.
+   الخلفية ثابتة في كل الشاشات، والحركة القصيرة الباقية للكمبيوتر بس. */
+var PHONE_MQ=window.matchMedia?window.matchMedia('(max-width: 820px)'):null;
+var REDUCED=!!((REDUCED_MQ&&REDUCED_MQ.matches)||(PHONE_MQ&&PHONE_MQ.matches));
 if(!REDUCED&&('IntersectionObserver' in window))document.documentElement.classList.add('anim');
 if(REDUCED_MQ&&REDUCED_MQ.addEventListener)REDUCED_MQ.addEventListener('change',function(e){
-  REDUCED=e.matches;
+  REDUCED=e.matches||!!(PHONE_MQ&&PHONE_MQ.matches);
   if(REDUCED){
     document.documentElement.classList.remove('anim');
     document.querySelectorAll('.rv').forEach(function(c){c.classList.add('in')});
@@ -1370,7 +1239,7 @@ if(REDUCED_MQ&&REDUCED_MQ.addEventListener)REDUCED_MQ.addEventListener('change',
 });
 var REVEAL_SEL='.topbar,.filters,.citysel,.chancekeybar,.cityhead,.pcard,.empty,'
   +'h2.page,#app>p.lead,.card,.result,.pathopt,.rangeunit,.projhero,.projtop,.unitcard,'
-  +'.bldghead,.tl-hero,.tl-station,.tl-item,.favnotice,.favactions,.maincard,.kindcard,#app>footer';
+  +'.tl-hero,.tl-station,.tl-item,.favnotice,.favactions,.maincard,.kindcard,#app>footer';
 var revealIO=null,enterDir=null;
 function observeReveals(root){
   var dir=enterDir;enterDir=null;
@@ -1381,10 +1250,10 @@ function observeReveals(root){
     entries.forEach(function(e){
       if(!e.isIntersecting)return;
       var c=e.target;
-      c.style.setProperty('--d',(Math.min(i++,5)*45)+'ms');
+      i++;
       c.classList.add('in');
       revealIO.unobserve(c);
-      setTimeout(function(){c.style.setProperty('--d','0ms')},820);
+  
     });
   },{threshold:0,rootMargin:'0px 0px 70px 0px'});
   var vh=window.innerHeight||800,seen=0,pending=[],instant=[];
@@ -1394,7 +1263,7 @@ function observeReveals(root){
     var r=c.getBoundingClientRect();
     if(r.bottom>0&&r.top<vh*0.96){
       if(dir){
-        c.style.setProperty('--d',(Math.min(seen++,6)*55)+'ms');
+        seen++;
         pending.push(c);
       }else{
         c.style.transition='none';
@@ -1413,7 +1282,7 @@ function observeReveals(root){
   if(pending.length)requestAnimationFrame(function(){requestAnimationFrame(function(){
     pending.forEach(function(c){
       c.classList.add('in');
-      setTimeout(function(){c.style.setProperty('--d','0ms')},900);
+
     });
   })});
 }
@@ -1425,7 +1294,7 @@ function animatePage(dir){
   void app.offsetWidth;
   app.classList.add(dir==='back'?'page-back':'page-fwd');
   clearTimeout(pageAnimTimer);
-  pageAnimTimer=setTimeout(function(){app.classList.remove('page-fwd','page-back')},480);
+  pageAnimTimer=setTimeout(function(){app.classList.remove('page-fwd','page-back')},220);
 }
 var heroCounted=false;
 function animateHero(){
@@ -1517,8 +1386,8 @@ function chanceRow(p){
       return '<span class="tdot '+chanceCls(c)+'" title="'+esc(c)+'">'+t+'%</span>';
     }).join('')+'</span>';
 }
-function projectCard(p){
-  var n=favList(p.id).length;
+function projectCard(p,from){
+  var n=(from==='calcOff'||from==='calcPend')?0:favList(p.id).length;
   return '<button class="pcard" data-open="'+p.id+'" data-search="'+esc(p.name+' '+p.city)+'">'
   +'<span class="cover" style="display:block">'+projImg(p)
   +'<span class="status'+(p.official?'':' pend')+'">'+(p.official?'نزل ملحقه الرسمي':'لسه ملحقه ما نزلش')+'</span>'
@@ -1527,17 +1396,17 @@ function projectCard(p){
   +'<span class="pbody" style="display:block"><span class="ptitle">'+esc(p.name)+'</span>'
   +'<span class="pmeta" style="display:block">'+esc(p.city)+' · <b>'+fmt(p.units)+(p.official?' وحدة في الملحق':' وحدة')+'</b> · التسليم '+esc(p.delivery)+'</span>'
   +chanceRow(p)
-  +'<span class="pfoot" style="display:flex"><span class="cta">'+(p.official?'شوف وحداته ←':'احسب شقتك ←')+'</span>'
+  +'<span class="pfoot" style="display:flex"><span class="cta">'+(from==='fav'&&p.official?'حدد وحداتك ←':'احسب شقتك ←')+'</span>'
   +'<span class="dist">تميّز '+distRange(p)+'</span></span></span></button>';
 }
-function groupedCards(list){
+function groupedCards(list,from){
   var cities=CITY_ORDER.filter(function(c){return list.some(function(p){return p.city===c})});
   list.forEach(function(p){if(cities.indexOf(p.city)<0)cities.push(p.city)});
   return cities.map(function(c){
     var items=list.filter(function(p){return p.city===c});
     return '<section class="citygroup" data-citygroup><div class="cityhead"><h2>'+esc(c)+'</h2><span>'
       +items.length+(items.length===1?' مشروع':' مشاريع')+'</span></div>'
-      +'<div class="grid">'+items.map(projectCard).join('')+'</div></section>';
+      +'<div class="grid">'+items.map(function(p){return projectCard(p,from)}).join('')+'</div></section>';
   }).join('');
 }
 function bindCards(root,from){
@@ -1622,18 +1491,22 @@ function openProject(id,from,skipHistory){
   if(!p){go('home');return}
   state.favClearConfirm=false;
   state.projId=id;state.backTo=from||'home';state.view='project';
-  if(p.official){
-    state.favDist='all';
-    if(state.sortProj!==id){state.sortProj=id;state.favMode='cal';resetSort()}
-    if(state.bldgProj!==id){
-      state.bldgProj=id;
-      var counts={};FAV_UNITS[id].forEach(function(u){counts[u[0]]=(counts[u[0]]||0)+1});
-      state.bldg=buildingsOf(p).sort(function(a,b){return counts[b]-counts[a]||a-b})[0];
-    }
-  }else if(state.calcProj!==id){
+  if(state.calcProj!==id){
     state.calcProj=id;
-    state.area=p.areas[0];
-    state.dist=p.dist[Math.min(1,p.dist.length-1)];
+    if(p.official){
+      /* الحسبة تبدأ بالمساحة والتميّز الأكثر تكرارًا في ملحق المشروع نفسه */
+      state.area=modeOf(FAV_UNITS[id].map(function(u){return u[3]}));
+      state.dist=modeOf(FAV_UNITS[id].map(function(u){return u[6]}));
+    }else{
+      state.area=p.areas[0];
+      state.dist=p.dist[Math.min(1,p.dist.length-1)];
+    }
+  }
+  if(p.official&&state.bldgProj!==id){
+    state.bldgProj=id;
+    state.bldg=buildingsOf(p)[0];
+    state.pickFloor=floorsOf(p,state.bldg)[0];
+    state.pickDist='all';
   }
   enterDir='fwd';window.scrollTo(0,0);render();
   if(skipHistory){
@@ -1642,14 +1515,18 @@ function openProject(id,from,skipHistory){
   trackEvent('open-project',id);
   animatePage('fwd');
 }
+function modeOf(vals){
+  var counts={},best=vals[0],bestN=0;
+  vals.forEach(function(v){counts[v]=(counts[v]||0)+1;
+    if(counts[v]>bestN){bestN=counts[v];best=v}});
+  return best;
+}
 function captureFocusSel(){
   var ae=document.activeElement,sel=null;
-  if(ae&&ae.id==='sortBldgSel')return '#sortBldgSel';
+  if(ae&&ae.id==='pickBldgSel')return '#pickBldgSel';
   if(ae&&ae.getAttribute){
-    ['data-unit','data-tier','data-area','data-dist','data-bldg','data-fdist','data-del',
-     'data-mode','data-sortby','data-sfilter','data-relax',
-     'data-clear-filters','data-clear-one','data-add-first5','data-show-more','data-show-all',
-     'data-filter-toggle','data-cell-details','data-heart','data-sort-heart'].forEach(function(a){
+    ['data-unit','data-tier','data-area','data-dist','data-bldg','data-floor','data-pdist','data-del',
+     'data-details','data-heart'].forEach(function(a){
       if(!sel&&ae.getAttribute(a)!==null)sel='['+a+'="'+ae.getAttribute(a)+'"]';
     });
   }
@@ -1675,10 +1552,8 @@ function bindTier(p){
     b.onclick=function(){
       setTier(+b.getAttribute('data-tier'));
       refreshTier(p);
-      /* الشريحة بتأثر على مبلغ الاستكمال في كروت الترتيب وحسبة المشروع
-         اللي لسه ما نزلش، وفي وضع العمارة على شريط المفضلة بس */
-      if(p.official&&state.favMode==='cal')refreshFavTail(p);
-      else refreshProjectBody(p);
+      /* الشريحة بتأثر على مبلغ الاستكمال في كروت الشقق وفي الحسبة */
+      refreshProjectBody(p);
       restoreFocusSel('[data-tier="'+state.tier+'"]');
     };
   });
@@ -1691,9 +1566,9 @@ function refreshTier(p){
 function refreshProjectBody(p){
   var b=document.getElementById('projBody');
   if(!b){renderProject(p);return}
-  b.innerHTML=p.official?favSectionHTML(p):calcSectionHTML(p);
+  b.innerHTML=isFavPicking(p)?favSectionHTML(p):calcSectionHTML(p);
   bindGoFav(p);
-  if(p.official)bindFavSection(p);else bindCalcSection(p);
+  if(isFavPicking(p))bindFavSection(p);else bindCalcSection(p);
 }
 function refreshBodyKeepFocus(p){
   var sel=captureFocusSel();
@@ -1805,8 +1680,8 @@ function renderHome(){
   +'<input id="q" type="search" placeholder="دوّر باسم المشروع أو المدينة" value="'+esc(state.query)+'" aria-label="بحث عن مشروع"></div>'
   +'</div></div>'
   +'<div class="maincards" id="mainCards">'
-  +mainCardHTML('calc','calc','احسب شقتك','المشاريع اللي تم الإعلان عن أسعارها بشققها الفعلية، والمشاريع التانية بحاسبة استرشادية.','ابدأ الحساب')
-  +mainCardHTML('fav','fav','المفضلة',favTotal()?'عندك '+favTotal()+' وحدة محددة. نزّل الشيت أو شايره أو ادخل استشارة المفضلة.':'الشقق اللي دوست على قلبها هتتجمع هنا بالأولوية، وتستخرج شيتها.','روح للمفضلة')
+  +mainCardHTML('calc','calc','احسب شقتك','حسبة كل مشروع: المساحة والتميّز وشريحة الاستكمال، وهتدفع كام وإمتى.','ابدأ الحساب')
+  +mainCardHTML('fav','fav','المفضلة',favTotal()?'عندك '+favTotal()+' وحدة محددة. نزّل الشيت أو شايره أو ادخل استشارة المفضلة.':'اختار العمارة والدور ودوس القلب جنب الشقق اللي تعجبك، واستخرج شيتها.','روح للمفضلة')
   +mainCardHTML('delivery','delivery','التسليم','مواعيد تسليم الـ21 مشروع مرتبة من الأقرب للأبعد في خط زمني واحد.','شوف المواعيد')
   +mainCardHTML('consult','consult','الاستشارة','مش فاهم، أو عايز تحدد مشروع، أو تناقش الماستر بلان وفرصة مشروع معين.','ابدأ الاستشارة')
   +'</div>'
@@ -1835,7 +1710,7 @@ function applyQuery(){
   if(sr)sr.style.display=q?'':'none';
   if(!q)return;
   var box=document.getElementById('searchCards');
-  if(box&&!box.firstChild){box.innerHTML=groupedCards(PROJECTS);bindCards(box,'home')}
+  if(box&&!box.firstChild){box.innerHTML=groupedCards(PROJECTS,'home');bindCards(box,'home')}
   $('#app').querySelectorAll('[data-open]').forEach(function(card){
     var hay=card.getAttribute('data-search-norm');
     if(!hay){hay=normAr(card.getAttribute('data-search'));card.setAttribute('data-search-norm',hay)}
@@ -1888,68 +1763,32 @@ function scrollToPicker(){
   var el=document.getElementById('favPicker');
   if(el)setTimeout(function(){el.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'})},60);
 }
-function projectPickerHTML(p){
-  var cities=CITY_ORDER.filter(function(c){return PROJECTS.some(function(x){return x.city===c})});
-  PROJECTS.forEach(function(x){if(cities.indexOf(x.city)<0)cities.push(x.city)});
-  return '<div class="card picker"><div class="lbl">١ · حدد مشروعك <small>— المشاريع الـ21 كلها، مرتبة بالمدينة</small></div>'
-  +'<select id="calcProjectSel" aria-label="تحديد المشروع">'
-  +'<option value=""'+(p?'':' selected')+'>اختار المشروع…</option>'
-  +cities.map(function(c){
-      var items=PROJECTS.filter(function(x){return x.city===c});
-      return '<optgroup label="'+esc(c)+' ('+items.length+')">'
-      +items.map(function(x){
-          return '<option value="'+x.id+'"'+(p&&p.id===x.id?' selected':'')+'>'
-          +esc(x.name)+(x.official?' — ✓ نزل ملحقه':' — ○ لسه ما نزلش')+'</option>';
-        }).join('')+'</optgroup>';
-    }).join('')+'</select>'
-  +'<div class="picklegend"><span><i class="dot-on"></i>✓ نزل ملحق أسعاره ('+official().length+' مشاريع)</span>'
-  +'<span><i class="dot-off"></i>○ لسه ملحقه ما نزلش ('+pending().length+' مشروع)</span></div>'
-  +'<p class="note">ملحق الأسعار هو القائمة الرسمية بأسعار كل شقة، والتميّز نسبة زيادة على سعر المتر حسب موقع الشقة ودورها.</p>'
-  +(p?'<div class="picksummary"><div class="pname">'+esc(p.name)
-    +'<span class="statusbadge'+(p.official?'':' pend')+'">'
-    +(p.official?'✓ نزل ملحق أسعاره':'○ لسه ملحقه ما نزلش')+'</span></div>'
-    +'<div class="pwhere">'+esc(p.city)+' · بيتك في مصر — المرحلة الثالثة</div>'
-    +'<div class="statrow">'
-    +'<div class="stat"><small>سعر المتر قبل التميّز</small><b>'+fmt(p.price)+' ج</b></div>'
-    +'<div class="stat"><small>'+(p.official?'وحدات في الملحق':'عدد الوحدات')+'</small><b>'+fmt(p.units)+' وحدة</b></div>'
-    +'<div class="stat"><small>التسليم</small><b>'+esc(p.delivery)+'</b></div>'
-    +'<div class="stat"><small>تميّز الوحدات</small><b>'+distRange(p)+'</b></div>'
-    +'</div></div>':'')
-  +'</div>';
-}
 /* ---------- احسب شقتك: كارتين، المعلنة أسعارها والتانية ---------- */
 function renderCalcList(){
   var off=official(),pend=pending();
   var offUnits=off.reduce(function(n,p){return n+p.units},0);
   $('#app').innerHTML='<button class="back" id="calcBack">→ الأساسية</button>'
   +'<h2 class="page" style="margin-top:0">احسب شقتك</h2>'
-  +'<p class="lead">اختار نوع مشروعك الأول، عشان ما تخلطش بين شقة فعلية من ملحق الأسعار وحسبة استرشادية.</p>'
+  +'<p class="lead">اختار نوع مشروعك الأول، وشوف حسبتك على طول: المساحة والتميّز وشريحة الاستكمال، وهتدفع كام وإمتى.</p>'
   +'<div class="kindcards">'
   +'<button class="kindcard official" data-kind="calcOff">'
   +'<span class="kc-tag">✓ تم الإعلان عن أسعارها</span>'
   +'<b>المشاريع اللي تم الإعلان عن أسعارها</b>'
-  +'<p>نزل ملحق أسعارها الرسمي، فهتشوف تفاصيل الشقق الفعلية وسعر كل شقة شامل التميّز. جنب كل شقة قلب صغير: دوس عليه تتفعل وتتضاف لمفضلتك برقم أولويتها.</p>'
-  +'<span class="kc-nums"><span><b>'+off.length+'</b> مشاريع</span><span><b>'+fmt(offUnits)+'</b> وحدة فعلية</span></span>'
-  +'<span class="kc-go">شوف المشاريع وشققها ←</span></button>'
+  +'<p>نزل ملحق أسعارها الرسمي، فحسبتك على سعر المتر الرسمي ونسب التميّز الفعلية في الملحق.</p>'
+  +'<span class="kc-nums"><span><b>'+off.length+'</b> مشاريع</span><span><b>'+fmt(offUnits)+'</b> وحدة في الملحقات</span></span>'
+  +'<span class="kc-go">احسب على الأسعار الرسمية ←</span></button>'
   +'<button class="kindcard pending" data-kind="calcPend">'
   +'<span class="kc-tag">○ لسه ما تمش الإعلان عن أسعارها</span>'
   +'<b>المشاريع التانية</b>'
-  +'<p>لسه ملحق أسعارها ما نزلش، فحسبتها استرشادية زي ما هي: اختار المساحة والتميّز المتوقع وشريحة الاستكمال، وشوف هتدفع كام وإمتى لحد ما الملحق ينزل.</p>'
+  +'<p>لسه ملحق أسعارها ما نزلش، فحسبتها استرشادية: اختار المساحة والتميّز المتوقع وشريحة الاستكمال لحد ما الملحق ينزل.</p>'
   +'<span class="kc-nums"><span><b>'+pend.length+'</b> مشروع</span><span>حاسبة <b>استرشادية</b></span></span>'
   +'<span class="kc-go">احسب شقتك استرشاديًا ←</span></button>'
   +'</div>'
-  +(favTotal()
-    ?'<div class="tray"><div class="tn">♥ '+favTotal()+'</div>'
-      +'<div class="tl"><b>وحدة في مفضلتك</b><br>كمّل اختيارك، أو روح لصفحة المفضلة تنزّل الشيت وتشايره وتدخل استشارتها.</div>'
-      +'<button class="btn orange" id="calcGoFav">روح لصفحة المفضلة ←</button></div>'
-    :'')
   +'<p class="note" style="margin-top:16px">ملحق الأسعار هو القائمة الرسمية بأسعار كل شقة، والتميّز نسبة زيادة على سعر المتر حسب موقع الشقة ودورها. عارف مشروعك؟ دوّر عليه من بحث الأساسية على طول.</p>';
   document.getElementById('calcBack').onclick=function(){go('home')};
   $('#app').querySelectorAll('[data-kind]').forEach(function(b){
     b.onclick=function(){go(b.getAttribute('data-kind'))};
   });
-  var gf=document.getElementById('calcGoFav');
-  if(gf)gf.onclick=function(){go('fav')};
   observeReveals($('#app'));
 }
 function renderCalcKind(isOfficial){
@@ -1959,20 +1798,13 @@ function renderCalcKind(isOfficial){
   +(isOfficial?'المشاريع اللي تم الإعلان عن أسعارها':'المشاريع التانية')+'</h2>'
   +'<p class="lead">'
   +(isOfficial
-    ?list.length+' مشاريع نزل ملحق أسعارها الرسمي. افتح مشروعك وشوف تفاصيل شققه، ودوس القلب جنب أي شقة تعجبك فتتضاف لمفضلتك برقم أولويتها. وبعد ما تحدد، زرار المفضلة هيوديك لصفحة مفضلتك.'
+    ?list.length+' مشاريع نزل ملحق أسعارها الرسمي. افتح مشروعك واحسب شقتك على سعر المتر الرسمي ونسب التميّز الفعلية.'
     :list.length+' مشروع لسه ملحق أسعارها ما نزلش. افتح مشروعك واحسب شقتك حسبة استرشادية بالمساحة والتميّز المتوقع وشريحة الاستكمال، لحد ما الملحق ينزل.')
   +'</p>'
   +chanceKeyBarHTML()
-  +groupedCards(list)
-  +(isOfficial&&favTotal()
-    ?'<div class="tray"><div class="tn">♥ '+favTotal()+'</div>'
-      +'<div class="tl"><b>وحدة في مفضلتك</b><br>زوّد براحتك، أو روح لصفحة المفضلة.</div>'
-      +'<button class="btn orange" id="kindGoFav">روح لصفحة المفضلة ←</button></div>'
-    :'');
+  +groupedCards(list,isOfficial?'calcOff':'calcPend');
   document.getElementById('kindBack').onclick=function(){go('calc')};
   bindCards($('#app'),isOfficial?'calcOff':'calcPend');
-  var gf=document.getElementById('kindGoFav');
-  if(gf)gf.onclick=function(){go('fav')};
   observeReveals($('#app'));
 }
 function pickChipsHTML(p){
@@ -2011,13 +1843,13 @@ function favSheetCardHTML(){
 function favConsultCardHTML(){
   if(!favTotal()){
     return '<div class="card consultfavcard" id="favExtract"><div class="lbl">لسه ما حددتش مفضلة</div>'
-    +'<p class="lead">دوس القلب جنب الشقق اللي تعجبك، وهتظهر هنا بالأولوية ومعاها الشيت.</p>'
+    +'<p class="lead">اختار مشروع من تحت، وبعده العمارة والدور، ودوس القلب جنب الشقق اللي تعجبك، وهتظهر هنا ومعاها الشيت.</p>'
     +favNoticeShortHTML()
-    +'<div class="btnrow"><button class="btn orange" data-go-calcoff>حدد مفضلتي بالقلب ←</button>'
+    +'<div class="btnrow"><button class="btn orange" data-scroll-favlist>شوف المشاريع وحدد بالقلب ↓</button>'
     +'<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(discussFavMsg())+'">أتناقش فيها معاكم قبل ما أحددها</a></div></div>';
   }
   return '<div class="card consultfavcard"><div class="lbl">استشارة المفضلة — ابعتلنا مفضلتك ونتناقش فيها</div>'
-  +'<p class="lead">مفضلتك '+favTotal()+' وحدة بالأولوية. ادخل الاستشارة تبعتهالنا في خطوتين بالشيت وأهم تفاصيلها، ونراجعها معاك ونتكلم في الماستر بلان وفرصتك وخدمة أسبقية الحجز.</p>'
+  +'<p class="lead">مفضلتك '+favTotal()+' وحدة. ادخل الاستشارة تبعتهالنا في خطوتين بالشيت وأهم تفاصيلها، ونراجعها معاك ونتكلم في الماستر بلان وفرصتك وخدمة أسبقية الحجز.</p>'
   +sendSummaryHTML(favProjects())
   +'<div class="btnrow"><button class="btn wa send-primary" data-go-consult-fav>ادخل استشارة المفضلة — الإرسال في خطوتين ←</button></div></div>';
 }
@@ -2054,25 +1886,28 @@ function renderFavList(){
   var hasFav=favTotal()>0;
   $('#app').innerHTML='<h2 class="page">وحداتك المفضلة</h2>'
   +(hasFav
-    ?'<p class="lead">حدد مفضلتك من المشاريع اللي نزل ملحق أسعارها — القائمة الرسمية بأسعار كل شقة — ('+official().length+' مشاريع). مفيش حد أدنى ولا أقصى، واستخرج الشيت من «استخراج المفضلة» على طول. أو اتناقش معانا الأول.</p>'
+    ?'<p class="lead">دي اختياراتك من المشاريع اللي نزل ملحق أسعارها ('+official().length+' مشاريع). مفيش حد أدنى ولا أقصى، واستخرج الشيت من «استخراج المفضلة» على طول. أو اتناقش معانا الأول.</p>'
      +favNoticeHTML()
-    :'<p class="lead">حدد وحداتك بالقلب من المشاريع اللي نزل ملحق أسعارها ('+official().length+' مشاريع). مفيش حد أدنى ولا أقصى.</p>')
+    :'<p class="lead">افتح مشروع، اختار العمارة والدور براحتك، ودوس القلب جنب الشقق اللي تعجبك. المشاريع اللي نزل ملحق أسعارها ('+official().length+' مشاريع)، ومفيش حد أدنى ولا أقصى.</p>')
   +favActionsHTML()
   +favProjects().map(favProjectCardHTML).join('')
   +favSheetCardHTML()
   +favConsultCardHTML()
-  +'<h2 class="page" style="margin-top:26px">زوّد مفضلتك من المشاريع دي</h2>'
-  +'<p class="lead">افتح مشروع ودوس القلب جنب الشقق اللي تعجبك، بالعمارة أو من «رتّب وفلتر الشقق»، وارجع هنا استخرج الشيت على طول.</p>'
+  +'<h2 class="page" id="favProjectsHead" style="margin-top:26px">زوّد مفضلتك من المشاريع دي</h2>'
+  +'<p class="lead">افتح مشروع، اختار العمارة والدور، ودوس القلب جنب الشقق اللي تعجبك، وارجع هنا استخرج الشيت على طول.</p>'
   +chanceKeyBarHTML()
-  +groupedCards(official())
+  +groupedCards(official(),'fav')
   +'<p class="note" style="margin-top:18px">باقي المشاريع لسه ملحق أسعارها ما نزلش، والمفضلة هتتفتح لكل مشروع لما ملحقه ينزل. حسبتها دلوقتي في «احسب شقتك».</p>';
   bindCards($('#app'),'fav');
   bindExportButtons($('#app'));
   $('#app').querySelectorAll('[data-go-consult-fav]').forEach(function(b){
     b.onclick=function(){go('consultFav')};
   });
-  $('#app').querySelectorAll('[data-go-calcoff]').forEach(function(b){
-    b.onclick=function(){go('calcOff')};
+  $('#app').querySelectorAll('[data-scroll-favlist]').forEach(function(b){
+    b.onclick=function(){
+      var el=document.getElementById('favProjectsHead');
+      if(el)el.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});
+    };
   });
   function rerenderFav(){var y=window.scrollY;renderTabs();renderFavList();window.scrollTo(0,y)}
   var editAll=document.getElementById('favEditAll');
@@ -2175,9 +2010,14 @@ function bindSeeUnits(p){
     seeUnitsIO.observe(picker);
   }
 }
+/* تحديد المفضلة من شاشة المفضلة بس: المشروع اللي يتفتح منها يظهر اختيار
+   الشقق بالعمارة والدور، وأي مدخل تاني (احسب شقتك، الأساسية، التسليم،
+   لينك مباشر) يظهر الحسبة فقط لا غير. */
+function isFavPicking(p){return !!(p&&p.official&&state.backTo==='fav')}
 function renderProject(p){
   cleanupSeeUnits();
   if(!p){go('home');return}
+  var picking=isFavPicking(p);
   var backLabel=state.backTo==='calc'?'→ احسب شقتك'
     :state.backTo==='calcOff'?'→ المشاريع اللي تم الإعلان عن أسعارها'
     :state.backTo==='calcPend'?'→ المشاريع التانية'
@@ -2194,33 +2034,42 @@ function renderProject(p){
   +'<div class="stat"><small>التسليم</small><b>'+esc(p.delivery)+'</b></div>'
   +'<div class="stat"><small>تميّز الوحدات</small><b>'+distRange(p)+'</b></div>'
   +'</div>'
-  +(p.official
-    ?'<p class="heronote"><b>ملحق الأسعار</b> هو القائمة الرسمية بأسعار كل شقة، و<b>التميّز</b> نسبة زيادة على سعر المتر حسب موقع الشقة ودورها.</p>'
-    :'<p class="heronote">لسه <b>ملحق الأسعار</b> ما نزلش — وهو القائمة الرسمية بأسعار كل شقة — و<b>التميّز</b> نسبة زيادة على سعر المتر حسب موقع الشقة ودورها، فحسبتك تحت تقديرية لحد ما الملحق ينزل.</p>')
+  +(picking
+    ?'<p class="heronote"><b>ملحق الأسعار</b> هو القائمة الرسمية بأسعار كل شقة، و<b>التميّز</b> نسبة زيادة على سعر المتر حسب موقع الشقة ودورها. اختار العمارة والدور تحت، ودوس القلب جنب الشقق اللي تعجبك.</p>'
+    :p.official
+      ?'<p class="heronote"><b>ملحق الأسعار</b> نزل رسميًا، وسعر المتر ونسب التميّز تحت من الملحق نفسه. <b>التميّز</b> نسبة زيادة على سعر المتر حسب موقع الشقة ودورها.</p>'
+      :'<p class="heronote">لسه <b>ملحق الأسعار</b> ما نزلش — وهو القائمة الرسمية بأسعار كل شقة — و<b>التميّز</b> نسبة زيادة على سعر المتر حسب موقع الشقة ودورها، فحسبتك تحت تقديرية لحد ما الملحق ينزل.</p>')
   +'</div></div>'
-  +(p.official?officialRangeHTML(p):'')
+  +(picking?officialRangeHTML(p):'')
   +'<div id="tierWrap">'+tierSection(p)+'</div>'
-  +'<div id="projBody">'+(p.official?favSectionHTML(p):calcSectionHTML(p))+'</div>'
-  +(p.official?'<button class="seeunits" id="seeUnitsBtn" type="button">شوف الشقق ↓</button>':'');
+  +'<div id="projBody">'+(picking?favSectionHTML(p):calcSectionHTML(p))+'</div>'
+  +(picking?'<button class="seeunits" id="seeUnitsBtn" type="button">شوف الشقق ↓</button>':'');
   $('#backBtn').onclick=function(){go(state.backTo)};
   bindSeeUnits(p);
   var shareBtn=document.getElementById('shareProjectBtn');
   if(shareBtn)shareBtn.onclick=function(){shareProject(p,shareBtn)};
   bindTier(p);
   bindGoFav(p);
-  if(p.official)bindFavSection(p);else bindCalcSection(p);
+  if(picking)bindFavSection(p);else bindCalcSection(p);
   observeReveals($('#app'));
 }
 
-/* ---------- حسبة المشروع اللي لسه ملحقه ما نزلش ---------- */
+/* ---------- حسبة المشروع: رسمي بأسعار ملحقه، أو استرشادية لحد ما ملحقه ينزل ---------- */
 function calcSectionHTML(p){
+  var areas=p.official?areasOf(p):p.areas;
+  var dists=p.official?distsOf(p):p.dist;
+  if(areas.indexOf(state.area)<0)state.area=areas[0];
+  if(dists.indexOf(state.dist)<0)state.dist=dists[0];
   var c=calcFromTotal(state.area*p.price*(1+state.dist/100),state.tier);
-  return '<div class="card"><div class="lbl">مساحة الشقة</div>'
-  +'<div class="chips">'+p.areas.map(function(a){
+  return '<div class="card"><div class="lbl">مساحة الشقة'
+  +(p.official?' <small>— المساحات الموجودة فعلًا في ملحق الأسعار</small>':'')+'</div>'
+  +'<div class="chips">'+areas.map(function(a){
       return '<button class="chip'+(state.area===a?' on':'')+'" aria-pressed="'+(state.area===a)+'" data-area="'+a+'">'+a+' م²</button>';
     }).join('')+'</div>'
-  +'<div class="lbl">التميّز المتوقع <small>— تقديري لحد نزول الملحق</small></div>'
-  +'<div class="chips">'+p.dist.map(function(d){
+  +'<div class="lbl">التميّز '+(p.official
+      ?'<small>— نسب التميّز الفعلية في ملحق الأسعار</small>'
+      :'<small>— تقديري لحد نزول الملحق</small>')+'</div>'
+  +'<div class="chips">'+dists.map(function(d){
       return '<button class="chip'+(state.dist===d?' on':'')+'" aria-pressed="'+(state.dist===d)+'" data-dist="'+d+'">'+d+'%</button>';
     }).join('')+'</div></div>'
 
@@ -2236,7 +2085,11 @@ function calcSectionHTML(p){
   +'<div class="da">'+usd(c.due)+' $<small>'+egpApprox(c.due)+'</small></div></div>'
   +'<details><summary>هتدفع كام وإمتى — كل المراحل بالتفصيل</summary>'
   +linesHTML(p,state.tier,c)
-  +'<p class="note">'+rateNote()+' التميّز تقديري.</p></details>'
+  +'<p class="note">'+rateNote()+' '
+  +(p.official
+    ?'الحسبة على سعر المتر الرسمي والمساحة والتميّز اللي اخترتهم، وعلى مساحة الشقة بس من غير قيمة حديقة أو روف لو موجودين.'
+    :'التميّز تقديري.')
+  +'</p></details>'
   +'<p class="note">مهتم؟ ابعت اهتمامك وهنشرحلك.</p>'
   +'<div class="btnrow"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(interestMsg(p))+'">أنا مهتم بالمشروع ده — كلمني واتساب</a></div></div>';
 }
@@ -2262,35 +2115,109 @@ function distsOf(p){
   var seen={};FAV_UNITS[p.id].forEach(function(u){seen[u[6]]=1});
   return Object.keys(seen).map(Number).sort(function(a,b){return a-b});
 }
-function calendarSectionHTML(p){
-  var units=FAV_UNITS[p.id],favs=favList(p.id),bldgs=buildingsOf(p);
-  var shown=units.filter(function(u){
-    return (state.bldg==='all'||u[0]===state.bldg)&&(state.favDist==='all'||u[6]===state.favDist);
-  });
-  return '<div class="lbl">العمارة <small>— اختياري، أو سيبها «كل العمارات»</small></div><div class="chips">'
-  +'<button class="chip'+(state.bldg==='all'?' on':'')+'" aria-pressed="'+(state.bldg==='all')+'" data-bldg="all">كل العمارات</button>'
-  +bldgs.map(function(b){
-      var n=units.filter(function(u){return u[0]===b}).length;
-      var f=favs.filter(function(k){return +k.split('-')[0]===b}).length;
-      return '<button class="chip'+(state.bldg===b?' on':'')+'" aria-pressed="'+(state.bldg===b)+'" data-bldg="'+b+'">عمارة '+b+' ('+n+')'+(f?' ★'+f:'')+'</button>';
-    }).join('')+'</div>'
-  +'<div class="lbl">التميّز <small>— اختياري، أو سيبه «كل التميّز»</small></div><div class="chips">'
-  +'<button class="chip'+(state.favDist==='all'?' on green':'')+'" aria-pressed="'+(state.favDist==='all')+'" data-fdist="all">كل التميّز</button>'
-  +distsOf(p).map(function(d){
-      var n=units.filter(function(u){return u[6]===d&&(state.bldg==='all'||u[0]===state.bldg)}).length;
-      return '<button class="chip'+(state.favDist===d?' on green':'')+'" aria-pressed="'+(state.favDist===d)+'" data-fdist="'+d+'">تميّز '+d+'% ('+n+')</button>';
-    }).join('')+'</div>'
-  +'<p class="hint" aria-live="polite">ظاهر <b>'+shown.length+' وحدة</b> من '+units.length+' في المشروع. دوس القلب جنب الشقة فتتضاف لمفضلتك برقم أولويتها، وزرار «التفاصيل» تحتها للحسبة والتفاصيل.</p>'
-  +calendarHTML(p,shown,favs);
+function areasOf(p){
+  var seen={};FAV_UNITS[p.id].forEach(function(u){seen[u[3]]=1});
+  return Object.keys(seen).map(Number).sort(function(a,b){return a-b});
 }
-/* مدخلان لاختيار الشقة: الاختيار بالعمارة للي عارف عمارته، والترتيب والفلترة للي بيدور على الأنسب */
-function favSectionHTML(p){
-  var favs=favList(p.id),sort=state.favMode==='sort';
-  return '<div class="card" id="favPicker"><div class="modebar" role="group" aria-label="طريقة اختيار الشقق">'
-  +'<button class="modebtn'+(sort?'':' on')+'" data-mode="cal" aria-pressed="'+(!sort)+'">اختار بالعمارة<small>عارف عمارتك؟ اختار منها</small></button>'
-  +'<button class="modebtn sort'+(sort?' on':'')+'" data-mode="sort" aria-pressed="'+sort+'">رتّب وفلتر الشقق<small>كل الشقق مرتبة، والفلتر اختياري</small></button>'
+function floorsOf(p,b){
+  var seen={};
+  FAV_UNITS[p.id].forEach(function(u){if(u[0]===b)seen[u[2]]=1});
+  return Object.keys(seen).map(Number).sort(function(a,b2){return a-b2});
+}
+function extraLabel(u){
+  return u[4]?(u[2]===7?'روف ':'حديقة ')+u[4]+' م²':'';
+}
+var HEART_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8C4 6.9 6.2 5 8.6 5c1.4 0 2.7.7 3.4 1.8C12.7 5.7 14 5 15.4 5 17.8 5 20 6.9 20 9.8c0 5.7-8 10.7-8 10.7z"/></svg>';
+function heartBtnHTML(key,on,label){
+  return '<button class="heartbtn uc-heart'+(on?' on':'')+'" data-heart="'+key+'" aria-pressed="'+!!on+'"'
+  +' aria-label="'+(label?label+'، ':'')+(on?'في مفضلتك، دوس القلب للإزالة':'دوس القلب تضيفها لمفضلتك')+'"'
+  +' title="'+(on?'في مفضلتك':'ضيفها لمفضلتي')+'">'+HEART_SVG+'</button>';
+}
+function unitCardHTML(p,u,favs){
+  var key=unitKey(u),on=favs.indexOf(key)>=0,calc=calcFromTotal(u[8],state.tier),due=calc.due;
+  return '<article class="unitcard'+(on?' fav':'')+'" data-unit="'+key+'">'
+  +'<div class="uc-top"><span class="uc-title">شقة '+aptNo(p,u)+'</span>'
+  +heartBtnHTML(key,on,'عمارة '+u[0]+' شقة '+aptNo(p,u)+' '+(FLOOR_NAMES[u[2]]||''))
   +'</div>'
-  +(sort?sortSectionHTML(p):calendarSectionHTML(p))
+  +'<div class="uc-badges"><span class="floor">'+(FLOOR_NAMES[u[2]]||('دور '+u[2]))+'</span>'
+  +'<span class="dist">تميّز '+u[6]+'%</span>'
+  +'<span>'+u[3]+' م²'+(u[4]?' + '+extraLabel(u):'')+'</span>'
+  +'<span>'+esc(u[5])+'</span>'
+  +'<span>سعر المتر بعد التميّز '+fmt(u[7])+' ج</span></div>'
+  +'<div class="uc-price"><div class="uc-total"><small>إجمالي الوحدة شامل التميّز'
+  +(u[4]?' و'+(u[2]===7?'الروف':'الحديقة'):'')+'</small>'
+  +'<b>'+usd(u[8])+' $</b><span>'+egpApprox(u[8])+'</span></div>'
+  +'<div class="uc-allin"><small>الإجمالي الكلي شامل المصاريف والصيانة</small>'
+  +'<b>'+usd(calc.allIn)+' $</b><span>'+egpApprox(calc.allIn)
+  +(state.tier===100?' · بعد خصم الكاش 10%':state.tier===25?' · قبل فوائد البنك المركزي':'')
+  +'</span></div></div>'
+  +'<div class="uc-due"><span>مبلغ الاستكمال خلال شهر<small>'
+  +(due>0?'شريحة '+state.tier+'% · بعد خصم جدية الحجز':'جدية الحجز غطت مبلغ الاستكمال')
+  +'</small></span><b>'+usd(due)+' $<small>'+egpApprox(due)+'</small></b></div>'
+  +'<div class="uc-actions"><button class="btn ghost details" data-details="'+key+'">التفاصيل والحسبة</button></div>'
+  +'</article>';
+}
+/* تحديد المفضلة بأسهل طريقة: اختار العمارة، وبعدها الدور، فتظهر شقق
+   العمارة في الدور ده كلها برقمها وتفاصيلها ونسبة تميّزها، وحدد يدوي
+   بالقلب براحتك. نسبة التميّز اختيارية: اللي عايز نسبة معينة يختارها،
+   واللي مش عايز يختار من غير ما يحط نسبة. مفيش ترتيبات ولا فلاتر تانية
+   ولا إعادة ترتيب أولويات. */
+function favSectionHTML(p){
+  var units=FAV_UNITS[p.id],favs=favList(p.id),bldgs=buildingsOf(p);
+  if(bldgs.indexOf(state.bldg)<0)state.bldg=bldgs[0];
+  var floors=floorsOf(p,state.bldg);
+  if(floors.indexOf(state.pickFloor)<0)state.pickFloor=floors[0];
+  function chosenIn(test){return favs.filter(function(k){
+    var u=unitByKey(p,k);return u&&test(u)}).length}
+  var bldgHTML;
+  if(bldgs.length>12){
+    bldgHTML='<select id="pickBldgSel" aria-label="اختار العمارة">'
+    +bldgs.map(function(b){
+        var n=units.filter(function(u){return u[0]===b}).length;
+        var f=chosenIn(function(u){return u[0]===b});
+        return '<option value="'+b+'"'+(state.bldg===b?' selected':'')+'>عمارة '+b+' ('+n+' شقة)'+(f?' ★'+f:'')+'</option>';
+      }).join('')+'</select>';
+  }else{
+    bldgHTML='<div class="chips">'+bldgs.map(function(b){
+        var n=units.filter(function(u){return u[0]===b}).length;
+        var f=chosenIn(function(u){return u[0]===b});
+        return '<button class="chip'+(state.bldg===b?' on':'')+'" aria-pressed="'+(state.bldg===b)
+          +'" data-bldg="'+b+'">عمارة '+b+' ('+n+')'+(f?' ★'+f:'')+'</button>';
+      }).join('')+'</div>';
+  }
+  var floorHTML='<div class="chips">'+floors.map(function(f){
+      var n=units.filter(function(u){return u[0]===state.bldg&&u[2]===f}).length;
+      var c=chosenIn(function(u){return u[0]===state.bldg&&u[2]===f});
+      return '<button class="chip'+(state.pickFloor===f?' on green':'')+'" aria-pressed="'+(state.pickFloor===f)
+        +'" data-floor="'+f+'">'+(FLOOR_NAMES[f]||('دور '+f))+' ('+n+')'+(c?' ★'+c:'')+'</button>';
+    }).join('')+'</div>';
+  var inFloor=units.filter(function(u){return u[0]===state.bldg&&u[2]===state.pickFloor});
+  var distSeen={};inFloor.forEach(function(u){distSeen[u[6]]=1});
+  var dists=Object.keys(distSeen).map(Number).sort(function(a,b){return a-b});
+  if(state.pickDist!=='all'&&dists.indexOf(state.pickDist)<0)state.pickDist='all';
+  var distHTML='<div class="chips">'
+  +'<button class="chip'+(state.pickDist==='all'?' on green':'')+'" aria-pressed="'+(state.pickDist==='all')
+    +'" data-pdist="all">من غير نسبة تميّز — الكل ('+inFloor.length+')</button>'
+  +dists.map(function(d){
+      var n=inFloor.filter(function(u){return u[6]===d}).length;
+      var c=chosenIn(function(u){return u[0]===state.bldg&&u[2]===state.pickFloor&&u[6]===d});
+      return '<button class="chip'+(state.pickDist===d?' on green':'')+'" aria-pressed="'+(state.pickDist===d)
+        +'" data-pdist="'+d+'">تميّز '+d+'% ('+n+')'+(c?' ★'+c:'')+'</button>';
+    }).join('')+'</div>';
+  var shown=inFloor.filter(function(u){return state.pickDist==='all'||u[6]===state.pickDist})
+    .sort(function(a,b){return a[1]-b[1]});
+  return '<div class="card" id="favPicker">'
+  +'<div class="lbl">١ · اختار العمارة</div>'+bldgHTML
+  +'<div class="lbl">٢ · اختار الدور</div>'+floorHTML
+  +'<div class="lbl">٣ · نسبة التميّز <small>— اختيارية، أو سيبها «من غير نسبة» وشوف الكل</small></div>'+distHTML
+  +'<p class="hint" aria-live="polite">شقق عمارة <b>'+state.bldg+'</b> · <b>'
+  +(FLOOR_NAMES[state.pickFloor]||('دور '+state.pickFloor))+'</b>'
+  +(state.pickDist==='all'?'':' · تميّز <b>'+state.pickDist+'%</b>')
+  +' — '+shown.length
+  +' شقة. دوس القلب جنب الشقة اللي تعجبك فتتضاف لمفضلتك، ودوسه تاني تشيلها.</p>'
+  +'<div class="unitgrid">'+shown.map(function(u){return unitCardHTML(p,u,favs)}).join('')+'</div>'
+  +'<p class="note">مبلغ الاستكمال خلال شهر بعد خصم جدية الحجز المدفوعة، وغير شامل المصاريف الإدارية 1.5% '
+  +'اللي بتتدفع في نفس الشهر، ولا وديعة الصيانة عند الاستلام. '+rateNote()+'</p>'
   +'</div>'
   +'<div id="favTail">'+favTailHTML(p)+'</div>';
 }
@@ -2312,480 +2239,93 @@ function refreshFavTail(p){
   bindFavSheet(p);bindGoFav(p);
 }
 function bindFavSection(p){
-  $('#app').querySelectorAll('[data-mode]').forEach(function(b){
-    b.onclick=function(){state.favMode=b.getAttribute('data-mode');refreshBodyKeepFocus(p)};
-  });
-  if(state.favMode==='sort'){bindSortSection(p)}
-  else{
-    $('#app').querySelectorAll('[data-bldg]').forEach(function(b){
-      b.onclick=function(){var v=b.getAttribute('data-bldg');state.bldg=(v==='all'?'all':+v);refreshBodyKeepFocus(p)};
-    });
-    $('#app').querySelectorAll('[data-fdist]').forEach(function(b){
-      b.onclick=function(){var v=b.getAttribute('data-fdist');state.favDist=(v==='all'?'all':+v);refreshBodyKeepFocus(p)};
-    });
-    bindCells(p);
-  }
-  bindFavSheet(p);
-}
-/* ---------- ترتيب وفلترة الشقق: ترتيبات جاهزة وفلاتر بأزرار، والأرقام من الملحق زي ما هي ---------- */
-var SORTS=[['total','الأرخص إجماليًا'],['distAsc','أقل تميّز'],
-  ['areaDesc','أكبر مساحة'],['distDesc','الأكتر تميّزًا']];
-function resetSort(){
-  state.sortBy='total';state.sortArea='all';state.sortDist='all';state.sortFloor='all';
-  state.sortBldg='all';state.sortBudget=null;state.sortShow=30;state.sortFiltersOpen=false;
-}
-function clearSortFilters(){
-  state.sortArea='all';state.sortDist='all';state.sortFloor='all';state.sortBldg='all';state.sortBudget=null;
-}
-function sortLabel(k){
-  for(var i=0;i<SORTS.length;i++)if(SORTS[i][0]===k)return SORTS[i][1];
-  return SORTS[0][1];
-}
-function floorCat(u){return u[2]===0?'ground':u[2]===6?'last':u[2]===7?'penthouse':'repeated'}
-function floorCatLabel(p,cat){
-  var list=FAV_UNITS[p.id].filter(function(u){return floorCat(u)===cat});
-  var allExtra=list.length&&list.every(function(u){return u[4]>0});
-  if(cat==='ground')return allExtra?'أرضي بحديقة':'الدور الأرضي';
-  if(cat==='repeated')return 'دور متكرر';
-  if(cat==='last')return 'الدور الأخير';
-  return allExtra?'بنتهاوس بروف':'بنتهاوس';
-}
-function areasOf(p){
-  var seen={};FAV_UNITS[p.id].forEach(function(u){seen[u[3]]=1});
-  return Object.keys(seen).map(Number).sort(function(a,b){return a-b});
-}
-/* سقوف ميزانية جاهزة بالدولار، متولدة من مدى إجماليات المشروع الفعلية */
-function budgetCaps(p){
-  var totals=FAV_UNITS[p.id].map(function(u){return u[8]/FX_REF});
-  var mn=Math.min.apply(null,totals),mx=Math.max.apply(null,totals),options=[];
-  [5000,10000,25000,50000].forEach(function(step){
-    var caps=[];
-    for(var c=Math.ceil((mn+1)/step)*step;c<mx;c+=step)caps.push(c);
-    if(caps.length)options.push(caps);
-  });
-  for(var i=0;i<options.length;i++)
-    if(options[i].length>=3&&options[i].length<=5)return options[i];
-  options.sort(function(a,b){return Math.abs(a.length-4)-Math.abs(b.length-4)});
-  return options[0]||[];
-}
-function curFilters(){
-  return {area:state.sortArea,dist:state.sortDist,floor:state.sortFloor,bldg:state.sortBldg,budget:state.sortBudget};
-}
-function dimMatch(u,dim,val){
-  if(val==='all'||val===null||val===undefined)return true;
-  if(dim==='area')return u[3]===val;
-  if(dim==='dist')return u[6]===val;
-  if(dim==='floor')return floorCat(u)===val;
-  if(dim==='bldg')return u[0]===val;
-  if(dim==='budget')return u[8]<=val*FX_REF;
-  return true;
-}
-function filteredUnits(p,f,except){
-  return FAV_UNITS[p.id].filter(function(u){
-    return ['area','dist','floor','bldg','budget'].every(function(dim){
-      return dim===except||dimMatch(u,dim,f[dim]);
-    });
-  });
-}
-function facetCount(p,f,dim,val){
-  return filteredUnits(p,f,dim).filter(function(u){return dimMatch(u,dim,val)}).length;
-}
-function activeFilterList(p,f){
-  var list=[];
-  if(f.area!=='all')list.push({dim:'area',label:'مساحة '+f.area+' م²'});
-  if(f.dist!=='all')list.push({dim:'dist',label:'تميّز '+f.dist+'%'});
-  if(f.floor!=='all')list.push({dim:'floor',label:floorCatLabel(p,f.floor)});
-  if(f.bldg!=='all')list.push({dim:'bldg',label:'عمارة '+f.bldg});
-  if(f.budget!==null)list.push({dim:'budget',label:'سقف '+(f.budget/1000)+' ألف $'});
-  return list;
-}
-function sortUnits(list){
-  var k=state.sortBy;
-  return list.slice().sort(function(a,b){
-    var d=0;
-    if(k==='total')d=a[8]-b[8];
-    else if(k==='distAsc')d=a[6]-b[6]||a[8]-b[8];
-    else if(k==='distDesc')d=b[6]-a[6]||a[8]-b[8];
-    else if(k==='areaDesc')d=b[3]-a[3]||b[4]-a[4]||a[8]-b[8];
-    return d||a[0]-b[0]||a[2]-b[2]||a[1]-b[1];
-  });
-}
-function extraLabel(u){
-  return u[4]?(u[2]===7?'روف ':'حديقة ')+u[4]+' م²':'';
-}
-var HEART_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8C4 6.9 6.2 5 8.6 5c1.4 0 2.7.7 3.4 1.8C12.7 5.7 14 5 15.4 5 17.8 5 20 6.9 20 9.8c0 5.7-8 10.7-8 10.7z"/></svg>';
-function heartBtnHTML(key,idx,attr,extraCls,label){
-  return '<button class="heartbtn '+(extraCls||'')+(idx>=0?' on':'')+'" '+attr+'="'+key+'" aria-pressed="'+(idx>=0)+'"'
-  +' aria-label="'+(label?label+'، ':'')+(idx>=0?'في مفضلتك أولوية '+(idx+1)+'، دوس القلب للإزالة':'دوس القلب تضيفها لمفضلتك')+'"'
-  +' title="'+(idx>=0?'في مفضلتك — أولوية '+(idx+1):'ضيفها لمفضلتي')+'">'+HEART_SVG+'</button>';
-}
-function unitCardHTML(p,u,rankLabel,favs){
-  var key=unitKey(u),idx=favs.indexOf(key),calc=calcFromTotal(u[8],state.tier),due=calc.due;
-  return '<article class="unitcard'+(idx>=0?' fav':'')+'" data-unit="'+key+'">'
-  +'<div class="uc-top"><span class="uc-rank">'+rankLabel+'</span>'
-  +'<span class="uc-title">عمارة '+u[0]+' · شقة '+aptNo(p,u)+'</span>'
-  +(idx>=0?'<span class="uc-prio">♥ أولوية '+(idx+1)+'</span>':'')
-  +heartBtnHTML(key,idx,'data-sort-heart','uc-heart'+(idx>=0?'':' solo'))
-  +'</div>'
-  +'<div class="uc-badges"><span class="floor">'+(FLOOR_NAMES[u[2]]||('دور '+u[2]))+'</span>'
-  +'<span class="dist">تميّز '+u[6]+'%</span>'
-  +'<span>'+u[3]+' م²'+(u[4]?' + '+extraLabel(u):'')+'</span>'
-  +'<span>'+esc(u[5])+'</span>'
-  +'<span>سعر المتر بعد التميّز '+fmt(u[7])+' ج</span></div>'
-  +'<div class="uc-price"><div class="uc-total"><small>إجمالي الوحدة شامل التميّز'
-  +(u[4]?' و'+(u[2]===7?'الروف':'الحديقة'):'')+'</small>'
-  +'<b>'+usd(u[8])+' $</b><span>'+egpApprox(u[8])+'</span></div>'
-  +'<div class="uc-allin"><small>الإجمالي الكلي شامل المصاريف والصيانة</small>'
-  +'<b>'+usd(calc.allIn)+' $</b><span>'+egpApprox(calc.allIn)
-  +(state.tier===100?' · بعد خصم الكاش 10%':state.tier===25?' · قبل فوائد البنك المركزي':'')
-  +'</span></div></div>'
-  +'<div class="uc-due"><span>مبلغ الاستكمال خلال شهر<small>'
-  +(due>0?'شريحة '+state.tier+'% · بعد خصم جدية الحجز':'جدية الحجز غطت مبلغ الاستكمال')
-  +'</small></span><b>'+usd(due)+' $<small>'+egpApprox(due)+'</small></b></div>'
-  +'<div class="uc-actions"><button class="btn ghost details" data-sort-details="'+key+'">التفاصيل والحسبة</button></div>'
-  +'</article>';
-}
-function filterGroupHTML(dim,title,note,activeDim,inner){
-  return '<div class="flbl">'+title+' <span class="optbadge">اختياري</span>'
-  +(note?'<small>'+note+'</small>':'')
-  +(activeDim?'<button class="clearone" data-clear-one="'+dim+'" aria-label="امسح فلتر '+title+'">امسح ✕</button>':'')
-  +'</div>'+inner;
-}
-function activeChipsHTML(active){
-  if(!active.length)return '';
-  return '<div class="activefilters"><span class="af">فلاترك شغالة:</span>'
-  +active.map(function(a){
-      return '<button class="afchip" data-clear-one="'+a.dim+'" aria-label="امسح فلتر '+a.label+'">'
-        +a.label+' <span class="x" aria-hidden="true">✕</span></button>';
-    }).join('')
-  +(active.length>1?'<button class="mini" data-clear-filters="1">امسح الكل ✕</button>':'')
-  +'</div>';
-}
-function sChip(dim,val,label,count,on){
-  return '<button class="chip'+(on?' on green':'')+(count===0&&!on?' zero':'')+'" aria-pressed="'+!!on
-    +'" data-sfilter="'+dim+':'+val+'">'+label+' <span class="n">('+count+')</span></button>';
-}
-function sortSectionHTML(p){
-  var units=FAV_UNITS[p.id],favs=favList(p.id),f=curFilters();
-  var results=sortUnits(filteredUnits(p,f)),active=activeFilterList(p,f);
-  var cats=['ground','repeated','last','penthouse'].filter(function(c){
-    return units.some(function(u){return floorCat(u)===c});
-  });
-  var bldgs=buildingsOf(p);
-  var bldgHTML;
-  if(bldgs.length>12){
-    bldgHTML='<select id="sortBldgSel" aria-label="فلتر العمارة">'
-    +'<option value="all"'+(f.bldg==='all'?' selected':'')+'>كل العمارات ('+facetCount(p,f,'bldg','all')+')</option>'
-    +bldgs.map(function(b){
-        return '<option value="'+b+'"'+(f.bldg===b?' selected':'')+'>عمارة '+b+' ('+facetCount(p,f,'bldg',b)+')</option>';
-      }).join('')+'</select>';
-  }else{
-    bldgHTML='<div class="chips">'+sChip('bldg','all','كل العمارات',facetCount(p,f,'bldg','all'),f.bldg==='all')
-    +bldgs.map(function(b){return sChip('bldg',b,'عمارة '+b,facetCount(p,f,'bldg',b),f.bldg===b)}).join('')+'</div>';
-  }
-  var first5=results.slice(0,5);
-  var already=first5.filter(function(u){return favs.indexOf(unitKey(u))>=0}).length;
-  var addBtn=!results.length?''
-    :already===first5.length
-      ?'<button class="btn favtoggle" id="addFirst5Btn" disabled>أول '+first5.length+' في مفضلتك ✓</button>'
-      :'<button class="btn favtoggle" id="addFirst5Btn" data-add-first5="1">'
-        +(first5.length===5?'ضيف أول 5 لمفضلتي':'ضيف الـ'+first5.length+' لمفضلتي')+'</button>';
-  var shown=Math.min(state.sortShow,results.length);
-  var filtersHTML='<div class="filterpanel" id="sortFilterPanel">'
-  +'<div class="filterlive" aria-live="polite"><b>'+results.length+' شقة</b>'
-  +'<span>'+(active.length?'مطابقة لفلاترك':'من غير أي فلتر — كل شقق المشروع')
-  +'، من '+units.length+' في المشروع. النتائج بتتحدث على طول وانت بتختار.</span>'
-  +(active.length?'<button class="mini" data-clear-filters="1">امسح الكل ✕</button>':'')+'</div>'
-  +filterGroupHTML('bldg','العمارة','',f.bldg!=='all',bldgHTML)
-  +filterGroupHTML('floor','الدور','',f.floor!=='all','<div class="chips">'
-    +sChip('floor','all','كل الأدوار',facetCount(p,f,'floor','all'),f.floor==='all')
-    +cats.map(function(c){return sChip('floor',c,floorCatLabel(p,c),facetCount(p,f,'floor',c),f.floor===c)}).join('')+'</div>')
-  +filterGroupHTML('dist','التميّز','',f.dist!=='all','<div class="chips">'
-    +sChip('dist','all','كل التميّز',facetCount(p,f,'dist','all'),f.dist==='all')
-    +distsOf(p).map(function(d){return sChip('dist',d,d+'%',facetCount(p,f,'dist',d),f.dist===d)}).join('')+'</div>')
-  +filterGroupHTML('area','المساحة','— الموجودة فعلًا في المشروع',f.area!=='all','<div class="chips">'
-    +sChip('area','all','كل المساحات',facetCount(p,f,'area','all'),f.area==='all')
-    +areasOf(p).map(function(a){return sChip('area',a,a+' م²',facetCount(p,f,'area',a),f.area===a)}).join('')+'</div>')
-  +filterGroupHTML('budget','سقف ميزانية الإجمالي','— بالدولار وقبل المصاريف والصيانة',f.budget!==null,'<div class="chips">'
-    +sChip('budget','all','من غير سقف',facetCount(p,f,'budget','all'),f.budget===null)
-    +budgetCaps(p).map(function(c){
-        return sChip('budget',c,'لحد '+(c/1000)+' ألف $',facetCount(p,f,'budget',c),f.budget===c);
-      }).join('')+'</div>')
-  +'<p class="filterhint">كل فلتر لوحده أو كذا فلتر مع بعض، زي ما تحب. «كل…» معناها من غير فلتر في الجزء ده، '
-  +'ودوس على نفس الاختيار تاني يلغيه، و«امسح» جنب أي فلتر بتشيله لوحده.</p>'
-  +'<div class="btnrow"><button class="btn navy" data-filter-toggle="1">اقفل الفلاتر وشوف النتائج ↓</button>'
-  +(active.length?'<button class="btn ghost" data-clear-filters="1">امسح كل الفلاتر ✕</button>':'')
-  +'</div></div>';
-  return '<p class="sortdesc">كل شقق <b>'+esc(p.name)+'</b> ('+units.length+' شقة من ملحق الأسعار) مرتبة زي ما تختار، '
-  +'واختار المناسب لمفضلتك براحتك. <b>الفلاتر كلها اختيارية:</b> حدد عمارة أو دور أو تميّز أو مساحة — واحد بس أو كذا واحد مع بعض — '
-  +'أو ما تحددش خالص وتشوف كل الشقق مرتبة. كل كارت فيه الإجمالي شامل التميّز، وجنبه الإجمالي الكلي شامل المصاريف والصيانة، '
-  +'ومبلغ الشهر على شريحة استكمال <b>'+state.tier+'%</b>. دوس القلب جنب أي شقة فتتضاف لمفضلتك برقم أولويتها، ودوسه تاني تشيلها.</p>'
-  +'<div class="flbl">رتّب حسب <small>— دوسة واحدة</small></div><div class="chips">'
-  +SORTS.map(function(s){
-      return '<button class="chip'+(state.sortBy===s[0]?' on':'')+'" aria-pressed="'+(state.sortBy===s[0])
-        +'" data-sortby="'+s[0]+'">'+s[1]+'</button>';
-    }).join('')+'</div>'
-  +'<div class="filterbar"><button class="filtertoggle" data-filter-toggle="1" aria-expanded="'
-  +state.sortFiltersOpen+'" aria-controls="sortFilterPanel">فلتر الشقق (اختياري)'
-  +(active.length?'<span class="fn">'+active.length+'</span>':'')
-  +'<span class="chev" aria-hidden="true">▾</span></button>'
-  +'<span class="rl" style="color:var(--muted);font-size:12.5px;font-weight:700">'
-  +(active.length?active.length+' فلتر شغال — شيل أي واحد بدوسة على ✕':'من غير فلتر هتشوف كل الشقق مرتبة')
-  +'<br>عمارة · دور · تميّز · مساحة · ميزانية</span></div>'
-  +activeChipsHTML(active)
-  +(state.sortFiltersOpen?filtersHTML:'')
-  +'<div class="resultsbar"><div><div class="rc" aria-live="polite">'+results.length+' شقة</div>'
-  +'<div class="rl">'+(active.length?'مطابقة لفلاترك':'من غير أي فلتر — كل شقق المشروع')
-  +' · مرتبة: '+sortLabel(state.sortBy)+' · من '+units.length+' في المشروع</div></div>'
-  +addBtn+'</div>'
-  +(results.length
-    ?'<div class="unitgrid">'+results.slice(0,shown).map(function(u,i){
-        return unitCardHTML(p,u,'#'+(i+1),favs);
-      }).join('')+'</div>'
-      +(shown<results.length
-        ?'<div class="showmore"><button class="btn navy" data-show-more="1">اعرض '
-          +Math.min(30,results.length-shown)+' كمان — فاضل '+(results.length-shown)+'</button>'
-          +'<button class="btn ghost" data-show-all="1">اعرض الكل ('+results.length+')</button></div>'
-        :(results.length>30?'<p class="note">دي كل النتائج ('+results.length+' شقة).</p>':''))
-    :zeroResultsHTML(p,f,favs))
-  +'<p class="note">مبلغ الاستكمال خلال شهر بعد خصم جدية الحجز المدفوعة، وغير شامل المصاريف الإدارية 1.5% '
-  +'اللي بتتدفع في نفس الشهر، ولا وديعة الصيانة عند الاستلام. '+rateNote()+'</p>';
-}
-function zeroResultsHTML(p,f,favs){
-  var active=activeFilterList(p,f),best=null;
-  active.forEach(function(a){
-    var res=sortUnits(filteredUnits(p,f,a.dim));
-    if(res.length&&(!best||res.length<best.res.length))best={dim:a.dim,label:a.label,res:res};
-  });
-  var head='<div class="zerobox"><h4>مفيش شقق مطابقة للفلاتر دي كلها مع بعض</h4>';
-  if(best){
-    var alt=best.res[0];
-    var why=best.dim==='budget'
-      ?'أقرب شقة لميزانيتك إجماليها <b>'+usd(alt[8])+' $</b>، أعلى من سقفك بـ <b>'
-        +usd(alt[8]-f.budget*FX_REF)+' $</b>. دي أولها حسب ترتيبك ('+sortLabel(state.sortBy)+'):'
-      :'لو شلت فلتر «'+best.label+'» هيظهر <b>'+best.res.length+' شقة</b>، وأولها حسب ترتيبك ('
-        +sortLabel(state.sortBy)+'):';
-    return head+'<p>'+why+'</p>'
-    +'<div class="unitgrid">'+unitCardHTML(p,alt,'أقرب بديل',favs)+'</div>'
-    +'<div class="btnrow"><button class="btn navy" data-relax="'+best.dim+'">شيل فلتر '+best.label+' بس</button>'
-    +'<button class="btn ghost" data-clear-filters="1">امسح كل الفلاتر</button></div></div>';
-  }
-  var cheapest=FAV_UNITS[p.id].slice().sort(function(a,b){return a[8]-b[8]})[0];
-  return head+'<p>الفلاتر دي متعارضة مع بعض، ومفيش شقة قريبة منها. أرخص شقة في المشروع عمومًا:</p>'
-  +'<div class="unitgrid">'+unitCardHTML(p,cheapest,'الأرخص عمومًا',favs)+'</div>'
-  +'<div class="btnrow"><button class="btn navy" data-clear-filters="1">امسح كل الفلاتر</button></div></div>';
-}
-function setSortFilter(dim,val){
-  if(dim==='area')state.sortArea=val;
-  else if(dim==='dist')state.sortDist=val;
-  else if(dim==='floor')state.sortFloor=val;
-  else if(dim==='bldg')state.sortBldg=val;
-  else if(dim==='budget')state.sortBudget=(val==='all'?null:val);
-  state.sortShow=30;
-}
-function addFirstFive(p){
-  var first5=sortUnits(filteredUnits(p,curFilters())).slice(0,5);
-  var favs=favList(p.id).slice(),added=0,already=0,addedKeys=[];
-  first5.forEach(function(u){
-    var key=unitKey(u);
-    if(favs.indexOf(key)>=0)already++;
-    else{favs.push(key);added++;addedKeys.push(key)}
-  });
-  if(!added){toast('أول '+first5.length+' في مفضلتك أصلًا.');return}
-  trackEvent('choose-favorite',p.id);
-  state.favs[p.id]=favs;savePersisted();
-  syncFavUI(p,addedKeys,true);
-  toast('ضفت '+added+(added===1?' شقة':' شقق')+' لمفضلتك'
-    +(already?'، و'+already+' كانوا فيها أصلًا':'')
-    +'. تقدر تعدل أولوياتها تحت.');
-}
-function bindSortSection(p){
-  $('#app').querySelectorAll('[data-filter-toggle]').forEach(function(b){
+  $('#app').querySelectorAll('[data-bldg]').forEach(function(b){
     b.onclick=function(){
-      state.sortFiltersOpen=!state.sortFiltersOpen;
+      state.bldg=+b.getAttribute('data-bldg');
+      state.pickFloor=floorsOf(p,state.bldg)[0];
       refreshBodyKeepFocus(p);
-      if(!state.sortFiltersOpen){
-        var rb=document.querySelector('.resultsbar');
-        if(rb)setTimeout(function(){rb.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'})},60);
-      }
     };
   });
-  $('#app').querySelectorAll('[data-sortby]').forEach(function(b){
+  var sel=document.getElementById('pickBldgSel');
+  if(sel)sel.onchange=function(){
+    state.bldg=+sel.value;
+    state.pickFloor=floorsOf(p,state.bldg)[0];
+    refreshBodyKeepFocus(p);
+  };
+  $('#app').querySelectorAll('[data-floor]').forEach(function(b){
+    b.onclick=function(){state.pickFloor=+b.getAttribute('data-floor');refreshBodyKeepFocus(p)};
+  });
+  $('#app').querySelectorAll('[data-pdist]').forEach(function(b){
     b.onclick=function(){
-      var next=b.getAttribute('data-sortby');
-      if(next==='total'&&state.sortBy!=='total')trackEvent('sort-cheapest',p.id);
-      state.sortBy=next;state.sortShow=30;refreshBodyKeepFocus(p)
+      var v=b.getAttribute('data-pdist');
+      state.pickDist=(v==='all'?'all':+v);
+      refreshBodyKeepFocus(p);
     };
   });
-  $('#app').querySelectorAll('[data-sfilter]').forEach(function(b){
-    b.onclick=function(){
-      var parts=b.getAttribute('data-sfilter').split(':'),dim=parts[0],raw=parts[1];
-      var val=raw==='all'?'all':(dim==='floor'?raw:+raw);
-      var f=curFilters();
-      if(f[dim]===val||(dim==='budget'&&f.budget===val))val='all';
-      setSortFilter(dim,val);refreshBodyKeepFocus(p);
-    };
-  });
-  var sel=document.getElementById('sortBldgSel');
-  if(sel)sel.onchange=function(){setSortFilter('bldg',sel.value==='all'?'all':+sel.value);refreshBodyKeepFocus(p)};
-  $('#app').querySelectorAll('[data-clear-filters]').forEach(function(b){
-    b.onclick=function(){clearSortFilters();state.sortShow=30;refreshBodyKeepFocus(p)};
-  });
-  $('#app').querySelectorAll('[data-clear-one]').forEach(function(b){
-    b.onclick=function(){setSortFilter(b.getAttribute('data-clear-one'),'all');refreshBodyKeepFocus(p)};
-  });
-  $('#app').querySelectorAll('[data-relax]').forEach(function(b){
-    b.onclick=function(){setSortFilter(b.getAttribute('data-relax'),'all');refreshBodyKeepFocus(p)};
-  });
-  var addBtn=$('#app').querySelector('[data-add-first5]');
-  if(addBtn)addBtn.onclick=function(){addFirstFive(p)};
-  var moreBtn=$('#app').querySelector('[data-show-more]');
-  if(moreBtn)moreBtn.onclick=function(){state.sortShow+=30;refreshBodyKeepFocus(p)};
-  var allBtn=$('#app').querySelector('[data-show-all]');
-  if(allBtn)allBtn.onclick=function(){state.sortShow=99999;refreshBodyKeepFocus(p)};
-  /* الإضافة والإزالة بالقلب فقط: دوسة الكارت نفسه ما بتعملش حاجة */
-  $('#app').querySelectorAll('[data-sort-heart]').forEach(function(b){
-    b.onclick=function(){toggleFav(p,b.getAttribute('data-sort-heart'))};
-  });
-  $('#app').querySelectorAll('[data-sort-details]').forEach(function(b){
-    b.onclick=function(){openUnitSheet(p,b.getAttribute('data-sort-details'))};
-  });
-}
-function calendarHTML(p,shown,favs){
-  if(!shown.length)return '<div class="warn">مفيش وحدات بالتميّز ده. جرّب نسبة تانية.</div>';
-  var CAP=180,note='';
-  var list=shown;
-  if(shown.length>CAP){list=shown.slice(0,CAP);note='<p class="note">ظاهر أول '+CAP+' وحدة من '+shown.length+' — فلتر بعمارة أو تميّز.</p>'}
-  var byBldg={};
-  list.forEach(function(u){(byBldg[u[0]]=byBldg[u[0]]||[]).push(u)});
-  return Object.keys(byBldg).map(Number).sort(function(a,b){return a-b}).map(function(b){
-    var byFloor={};
-    byBldg[b].forEach(function(u){(byFloor[u[2]]=byFloor[u[2]]||[]).push(u)});
-    var floors=Object.keys(byFloor).map(Number).sort(function(a,b2){return a-b2}).map(function(f){
-      var cells=byFloor[f].sort(function(a,b2){return a[1]-b2[1]}).map(function(u){
-        var idx=favs.indexOf(unitKey(u));
-        return '<span class="cellwrap'+(idx>=0?' fav':'')+'">'
-        +'<div class="cell'+(idx>=0?' fav':'')+'" data-unit="'+unitKey(u)+'">'
-        +(idx>=0?'<span class="prio" aria-hidden="true">'+(idx+1)+'</span>':'')
-        +'<span class="no" style="display:block">'+aptNo(p,u)+'</span>'
-        +'<span class="dt" style="display:block">تميّز <b>'+u[6]+'%</b> · '+u[3]+' م²<br>'+usd(u[8])+' $ إجمالي</span></div>'
-        +heartBtnHTML(unitKey(u),idx,'data-heart','cellheart','عمارة '+u[0]+' شقة '+aptNo(p,u)+' '+(FLOOR_NAMES[u[2]]||''))
-        +'<button class="celldetails" data-cell-details="'+unitKey(u)+'" aria-label="تفاصيل وحسبة عمارة '+u[0]+' شقة '+aptNo(p,u)+'">التفاصيل</button></span>';
-      }).join('');
-      return '<div class="floor"><h4>'+(FLOOR_NAMES[f]||('دور '+f))+' <span>· '+byFloor[f].length+' وحدة</span></h4><div class="cal">'+cells+'</div></div>';
-    }).join('');
-    return (state.bldg==='all'?'<div class="bldghead">عمارة '+b+'</div>':'')+floors;
-  }).join('')+note;
-}
-function bindCells(p){
-  /* الإضافة والإزالة بالقلب فقط: الخلية نفسها مش زرار، والتفاصيل من زرارها */
   $('#app').querySelectorAll('[data-heart]').forEach(function(b){
     b.onclick=function(){toggleFav(p,b.getAttribute('data-heart'))};
   });
-  $('#app').querySelectorAll('[data-cell-details]').forEach(function(b){
-    b.onclick=function(){openUnitSheet(p,b.getAttribute('data-cell-details'))};
+  $('#app').querySelectorAll('[data-details]').forEach(function(b){
+    b.onclick=function(){openUnitSheet(p,b.getAttribute('data-details'))};
   });
+  bindFavSheet(p);
 }
-/* دوسة القلب تحدث مكانها بس: القلب ورقم الأولوية وعدادات المفضلة
-   وشريطها، من غير إعادة رسم الصفحة ولا صورتها ولا كروتها */
-function syncHeartBtn(btn,p,u,idx){
-  var on=idx>=0;
-  btn.classList.toggle('on',on);
-  if(btn.hasAttribute('data-sort-heart'))btn.classList.toggle('solo',!on);
-  btn.setAttribute('aria-pressed',String(on));
-  var label=btn.hasAttribute('data-heart')
-    ?('عمارة '+u[0]+' شقة '+aptNo(p,u)+' '+(FLOOR_NAMES[u[2]]||'')):'';
-  btn.setAttribute('aria-label',(label?label+'، ':'')
-    +(on?'في مفضلتك أولوية '+(idx+1)+'، دوس القلب للإزالة':'دوس القلب تضيفها لمفضلتك'));
-  btn.setAttribute('title',on?'في مفضلتك — أولوية '+(idx+1):'ضيفها لمفضلتي');
-}
+/* دوسة القلب تحدث مكانها بس: القلب وعدادات المفضلة وشريطها،
+   من غير إعادة رسم الصفحة ولا صورتها ولا كروتها */
 function syncFavUnit(p,key){
-  var idx=favList(p.id).indexOf(key),u=unitByKey(p,key);
+  var on=favList(p.id).indexOf(key)>=0,u=unitByKey(p,key);
   if(!u)return;
-  document.querySelectorAll('[data-heart="'+key+'"],[data-sort-heart="'+key+'"]')
-    .forEach(function(b){syncHeartBtn(b,p,u,idx)});
-  var cell=document.querySelector('.cell[data-unit="'+key+'"]');
-  if(cell){
-    cell.classList.toggle('fav',idx>=0);
-    var wrap=cell.closest?cell.closest('.cellwrap'):null;
-    if(wrap)wrap.classList.toggle('fav',idx>=0);
-    var prio=cell.querySelector('.prio');
-    if(idx>=0){
-      if(!prio){
-        prio=document.createElement('span');prio.className='prio';
-        prio.setAttribute('aria-hidden','true');
-        cell.insertBefore(prio,cell.firstChild);
-      }
-      prio.textContent=idx+1;
-    }else if(prio)prio.remove();
-  }
+  document.querySelectorAll('[data-heart="'+key+'"]').forEach(function(btn){
+    btn.classList.toggle('on',on);
+    btn.setAttribute('aria-pressed',String(on));
+    btn.setAttribute('aria-label','عمارة '+u[0]+' شقة '+aptNo(p,u)+' '+(FLOOR_NAMES[u[2]]||'')
+      +'، '+(on?'في مفضلتك، دوس القلب للإزالة':'دوس القلب تضيفها لمفضلتك'));
+    btn.setAttribute('title',on?'في مفضلتك':'ضيفها لمفضلتي');
+  });
   var card=document.querySelector('.unitcard[data-unit="'+key+'"]');
-  if(card){
-    card.classList.toggle('fav',idx>=0);
-    var top=card.querySelector('.uc-top'),up=card.querySelector('.uc-prio');
-    if(idx>=0){
-      if(!up&&top){
-        up=document.createElement('span');up.className='uc-prio';
-        top.insertBefore(up,top.querySelector('[data-sort-heart]'));
-      }
-      if(up)up.textContent='♥ أولوية '+(idx+1);
-    }else if(up)up.remove();
-  }
+  if(card)card.classList.toggle('fav',on);
 }
-function syncBuildingChips(p){
+function syncPickChips(p){
   var units=FAV_UNITS[p.id],favs=favList(p.id);
+  function chosenIn(test){return favs.filter(function(k){
+    var u=unitByKey(p,k);return u&&test(u)}).length}
   document.querySelectorAll('[data-bldg]').forEach(function(b){
-    var v=b.getAttribute('data-bldg');
-    if(v==='all')return;
-    var bn=+v;
+    var bn=+b.getAttribute('data-bldg');
     var n=units.filter(function(u){return u[0]===bn}).length;
-    var f=favs.filter(function(k){return +k.split('-')[0]===bn}).length;
+    var f=chosenIn(function(u){return u[0]===bn});
     b.textContent='عمارة '+bn+' ('+n+')'+(f?' ★'+f:'');
   });
-}
-function syncAddFirst5(p){
-  var btn=document.getElementById('addFirst5Btn');
-  if(!btn)return;
-  var first5=sortUnits(filteredUnits(p,curFilters())).slice(0,5);
-  if(!first5.length){btn.remove();return}
-  var favs=favList(p.id);
-  var already=first5.filter(function(u){return favs.indexOf(unitKey(u))>=0}).length;
-  if(already===first5.length){
-    btn.disabled=true;btn.removeAttribute('data-add-first5');btn.onclick=null;
-    btn.textContent='أول '+first5.length+' في مفضلتك ✓';
-  }else{
-    btn.disabled=false;btn.setAttribute('data-add-first5','1');
-    btn.textContent=first5.length===5?'ضيف أول 5 لمفضلتي':'ضيف الـ'+first5.length+' لمفضلتي';
-    btn.onclick=function(){addFirstFive(p)};
-  }
-}
-function syncFavUI(p,changedKeys,added){
-  favList(p.id).forEach(function(key){syncFavUnit(p,key)});
-  (changedKeys||[]).forEach(function(key){syncFavUnit(p,key)});
-  syncBuildingChips(p);
-  syncAddFirst5(p);
-  refreshFavTail(p);
-  updateFavTabCount();
-  if(REDUCED)return;
-  (changedKeys||[]).forEach(function(key){
-    var el=document.querySelector('[data-unit="'+key+'"]');
-    if(el){
-      el.classList.remove('just-picked','just-unpicked');
-      void el.offsetWidth;
-      el.classList.add(added?'just-picked':'just-unpicked');
+  var sel=document.getElementById('pickBldgSel');
+  if(sel)Array.prototype.forEach.call(sel.options,function(o){
+    var bn=+o.value;
+    var n=units.filter(function(u){return u[0]===bn}).length;
+    var f=chosenIn(function(u){return u[0]===bn});
+    o.textContent='عمارة '+bn+' ('+n+' شقة)'+(f?' ★'+f:'');
+  });
+  document.querySelectorAll('[data-floor]').forEach(function(b){
+    var fl=+b.getAttribute('data-floor');
+    var n=units.filter(function(u){return u[0]===state.bldg&&u[2]===fl}).length;
+    var c=chosenIn(function(u){return u[0]===state.bldg&&u[2]===fl});
+    b.textContent=(FLOOR_NAMES[fl]||('دور '+fl))+' ('+n+')'+(c?' ★'+c:'');
+  });
+  document.querySelectorAll('[data-pdist]').forEach(function(b){
+    var v=b.getAttribute('data-pdist');
+    if(v==='all'){
+      var n=units.filter(function(u){return u[0]===state.bldg&&u[2]===state.pickFloor}).length;
+      b.textContent='من غير نسبة تميّز — الكل ('+n+')';
+    }else{
+      var d=+v;
+      var n2=units.filter(function(u){return u[0]===state.bldg&&u[2]===state.pickFloor&&u[6]===d}).length;
+      var c2=chosenIn(function(u){return u[0]===state.bldg&&u[2]===state.pickFloor&&u[6]===d});
+      b.textContent='تميّز '+d+'% ('+n2+')'+(c2?' ★'+c2:'');
     }
   });
-  var tn=document.querySelector('.tray .tn');
-  if(tn)tn.classList.add('bump');
-  var cnt=document.querySelector('#tabs .cnt');
-  if(cnt)cnt.classList.add('bump');
-  if(added&&(changedKeys||[]).length){
-    var favs=favList(p.id),items=document.querySelectorAll('.favitem');
-    changedKeys.forEach(function(key){
-      var it=items[favs.indexOf(key)];
-      if(it)it.classList.add('just-added');
-    });
-  }
+}
+function syncFavUI(p,changedKeys,added){
+  (changedKeys||[]).forEach(function(key){syncFavUnit(p,key)});
+  syncPickChips(p);
+  refreshFavTail(p);
+  updateFavTabCount();
 }
 function toggleFav(p,key){
   var favs=favList(p.id).slice(),i=favs.indexOf(key),added=i<0;
@@ -2797,7 +2337,7 @@ function toggleFav(p,key){
   state.favs[p.id]=favs;savePersisted();
   syncFavUI(p,[key],added);
   if(fromDel){
-    var h=document.querySelector('[data-heart="'+key+'"],[data-sort-heart="'+key+'"]');
+    var h=document.querySelector('[data-heart="'+key+'"]');
     if(h)h.focus({preventScroll:true});
   }
   if(added&&favs.length===1)
@@ -2812,17 +2352,15 @@ function unitTitle(p,u){
 function favSheetHTML(p){
   var favs=favList(p.id);
   if(!favs.length)return '';
-  return '<div class="card" id="favSheet"><div class="lbl">مفضلتك في '+esc(p.name)+' بالأولوية</div>'
-  +favs.map(function(key,i){
+  return '<div class="card" id="favSheet"><div class="lbl">مفضلتك في '+esc(p.name)+' — '+favs.length+' وحدة</div>'
+  +favs.map(function(key){
       var u=unitByKey(p,key);
-      return '<div class="favitem"><span class="rank">'+(i+1)+'</span>'
+      return '<div class="favitem">'
       +'<div class="inf"><b>عمارة '+u[0]+' · شقة '+aptNo(p,u)+'</b> · '+(FLOOR_NAMES[u[2]]||('دور '+u[2]))
       +'<small>'+u[3]+' م²'+(u[4]?' + حديقة '+u[4]+' م²':'')+' · '+esc(u[5])+' · تميّز '+u[6]+'% · إجمالي '+usd(u[8])+' $ ('+egpApprox(u[8])+')</small></div>'
-      +'<button class="mini" data-up="'+i+'" aria-label="قدّم في الأولوية"'+(i===0?' disabled':'')+'>↑</button>'
-      +'<button class="mini" data-down="'+i+'" aria-label="أخّر في الأولوية"'+(i===favs.length-1?' disabled':'')+'>↓</button>'
-      +'<button class="mini" data-del="'+key+'" aria-label="شيل من اختياراتك">✕</button></div>';
+      +'<button class="mini" data-del="'+key+'" aria-label="شيل عمارة '+u[0]+' شقة '+aptNo(p,u)+' من اختياراتك">✕</button></div>';
     }).join('')
-  +'<p class="note">الأولوية = ترتيب الاختيار يوم التخصيص. الاستخراج من «المفضلة» بس.</p>'
+  +'<p class="note">الاستخراج من «المفضلة» بس.</p>'
   +'<div class="btnrow"><button class="btn orange" data-go-fav>'
   +'روح لصفحة المفضلة ←'
   +'</button></div></div>';
@@ -2831,19 +2369,8 @@ function bindFavSheet(p){
   $('#app').querySelectorAll('[data-del]').forEach(function(b){
     b.onclick=function(){toggleFav(p,b.getAttribute('data-del'))};
   });
-  $('#app').querySelectorAll('[data-up],[data-down]').forEach(function(b){
-    b.onclick=function(){
-      var favs=favList(p.id).slice();
-      var i=+(b.getAttribute('data-up')!==null?b.getAttribute('data-up'):b.getAttribute('data-down'));
-      var j=b.getAttribute('data-up')!==null?i-1:i+1;
-      if(j<0||j>=favs.length)return;
-      var t=favs[i];favs[i]=favs[j];favs[j]=t;
-      state.favs[p.id]=favs;savePersisted();syncFavUI(p,[],false);
-      var moved=document.querySelector('[data-'+(b.getAttribute('data-up')!==null?'up':'down')+'="'+j+'"]');
-      if(moved&&!moved.disabled)moved.focus({preventScroll:true});
-    };
-  });
 }
+
 /* ---------- استخراج المفضلة شيت إكسيل (.xlsx) حقيقي، مش رسالة ---------- */
 /* ترويسة وتذييل الشيت بهوية مسارك ولينكات شغالة، ومقفلين بحماية الشيت
    عشان العميل ما يشيلهمش ولا يعدلهم في الاستخدام العادي، وبيانات
@@ -2893,7 +2420,7 @@ function colName(n){var s='';n++;while(n>0){var m=(n-1)%26;s=String.fromCharCode
 /* الشيت المحفوظ عند العميل: كل تفاصيل الوحدة + هيسدد إمتى وكام على شريحته */
 function xlsxColumns(){
   var cols=[
-    {h:'الأولوية',w:10},{h:'العمارة',w:11},{h:'الشقة',w:10},{h:'الدور',w:16},
+    {h:'م',w:7},{h:'العمارة',w:11},{h:'الشقة',w:10},{h:'الدور',w:16},
     {h:'المساحة (م²)',w:12},{h:'الحديقة (م²)',w:12},{h:'التقسيم',w:12},{h:'التميّز',w:10},
     {h:'سعر المتر قبل التميّز (ج)',w:18},{h:'سعر المتر بعد التميّز (ج)',w:18},
     {h:'إجمالي الوحدة (ج — مرجع الملحق)',w:20},{h:'إجمالي الوحدة ($)',w:16},
@@ -2953,8 +2480,8 @@ function favSheetXML(p){
   rows.push(linkRow());
   rows.push({h:34,cells:[{v:'بيتك في مصر — المرحلة الثالثة · '+p.city+' · شريحة الاستكمال '+state.tier
     +'% (فرصتها: '+(chanceOf(p,state.tier)||'متقاربة بين الشرائح')+') · سعر المتر قبل التميّز '+fmt(p.price)
-    +' ج · التسليم '+p.delivery+' · '+favs.length+' وحدة مفضلة بالأولوية · تاريخ الشيت '+today,s:2}]});
-  rows.push({h:66,cells:[{v:'الأولوية هي ترتيب الاختيار يوم التخصيص. '+payScheduleNote(p)
+    +' ج · التسليم '+p.delivery+' · '+favs.length+' وحدة مفضلة · تاريخ الشيت '+today,s:2}]});
+  rows.push({h:66,cells:[{v:payScheduleNote(p)
     +' الدفع بالدولار وهو الرقم الأساسي، وإجمالي الوحدة بالجنيه مرجع الملحق، والجنيه التقريبي بسعر '+fxRateText()
     +' ج يوم '+FX_DATE+'، والنهائي بسعر يوم السداد. تنبيه: '+FAV_NOT_BOOKING+'.',s:2}]});
   rows.push({h:52,cells:cols.map(function(c){return{v:c.h,s:3}})});
@@ -3133,10 +2660,15 @@ function favWorkbookBlob(list){
   });
   return new Blob([zipStore(files)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
+/* اسم الملف إنجليزي بسيط قصدًا: واتساب وبعض موبايلات أندرويد بتوقع
+   الملف أو ترفضه لو اسمه عربي أو فيه شرطات طويلة، وده كان بيخلي
+   الرسالة توصل والشيت ما يروحش. الهوية العربية جوه الشيت نفسه. */
+function favFileName(list){
+  return list.length===1?'Masarak-Favorites-'+list[0].id+'.xlsx'
+    :'Masarak-Favorites.xlsx';
+}
 function favFile(list){
-  var name=list.length===1?'شيت مفضلة '+list[0].name+' — مسارك إلى الإسكان.xlsx'
-    :'شيت المفضلة — مسارك إلى الإسكان.xlsx';
-  return new File([favWorkbookBlob(list)],name,
+  return new File([favWorkbookBlob(list)],favFileName(list),
     {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 function downloadFavSheet(list,silent){
@@ -3145,18 +2677,19 @@ function downloadFavSheet(list,silent){
   try{
     var blob,name;
     try{var f=favFile(list);blob=f;name=f.name}
-    catch(e){blob=favWorkbookBlob(list);
-      name=list.length===1?'شيت مفضلة '+list[0].name+' — مسارك إلى الإسكان.xlsx':'شيت المفضلة — مسارك إلى الإسكان.xlsx'}
+    catch(e){blob=favWorkbookBlob(list);name=favFileName(list)}
     var url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download=name;a.rel='noopener';
     document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    setTimeout(function(){URL.revokeObjectURL(url)},60000);
   }catch(e){
     toast('الشيت ما اتحفظش — جرّب تاني، ولو فضل كده افتح اللينك في متصفح الموبايل.');
     return false;
   }
   trackEvent('extract-sheet');
-  if(!silent)toast('اتحفظ الشيت — شايره أو ارفعه واتساب مسارك');
+  if(!silent)toast(inAppBrowser()
+    ?'اتحفظ الشيت باسم Masarak-Favorites — لو ما ظهرش في التنزيلات، افتح اللينك في متصفح الموبايل واحفظه من هناك.'
+    :'اتحفظ الشيت على موبايلك باسم Masarak-Favorites في التنزيلات.');
   return true;
 }
 function favTotalOf(list){return list.reduce(function(n,p){return n+favList(p.id).length},0)}
@@ -3266,7 +2799,7 @@ function favPatterns(p){
   return out;
 }
 function favPattern(p){return favPatterns(p).join('؛ ')}
-function favCoverText(list,attached){
+function favCoverText(list){
   return 'أهلًا مسارك إلى الإسكان، حددت وحداتي المفضلة وعايز أستشيركم فيها وفي خدمة أسبقية الحجز.\n'
     +(list.length===1?'اختياراتي في مشروع واحد.':'اختياراتي موزعة على '+list.length+' مشاريع.')
     +'\nشريحة الاستكمال بتاعتي: '+state.tier+'%'
@@ -3275,7 +2808,7 @@ function favCoverText(list,attached){
       return '• '+p.name+' — '+favList(p.id).length+' وحدة:\n'
         +favPatterns(p).map(function(t){return '  - '+t}).join('\n');
     }).join('\n')
-    +(attached?'\nالشيت الكامل بكل التفاصيل مرفق مع الرسالة ملف إكسيل.':'\nالشيت الكامل بكل التفاصيل ملف إكسيل مرفق هنا في نفس المحادثة.');
+    +'\nالشيت الكامل بكل التفاصيل ملف إكسيل منفصل هنا في نفس المحادثة.';
 }
 function canShareFiles(){
   try{
@@ -3304,12 +2837,12 @@ function shareFavSheet(list,withText,onDone){
   try{canShare=!!(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
   if(canShare){
     trackEvent('extract-sheet');
-    var payload={files:[f],title:'شيت مفضلتي — مسارك إلى الإسكان'};
-    /* نص الاستشارة بيروح بس في مسار الإرسال لينا، مش في المشاركة العامة */
-    if(withText===true)payload.text=favCoverText(list,true);
+    /* الملف لوحده وبس: واتساب على موبايلات كتير بياخد النص ويوقع الملف
+       لو اتبعتوا مع بعض في مشاركة واحدة، فالرسالة خطوة منفصلة بعد
+       ما الملف يتبعت ويوصل فعلًا. */
     shareSheetBusy=true;
     var sharePromise;
-    try{sharePromise=navigator.share(payload)}
+    try{sharePromise=navigator.share({files:[f]})}
     catch(e){shareSheetBusy=false;
       downloadedFallback('المشاركة ما اشتغلتش — حفظنا الشيت عندك، ارفعه مستند في واتساب من المشبك.');
       return;}
@@ -3350,31 +2883,30 @@ function openSendSheet(list){
      مقفول لحد ما خطوة الملف تتم، عشان ما يتبعتش كلام من غير ملف. */
   $('#sheet').innerHTML='<button class="mini x" id="sheetX" aria-label="اقفل">✕</button>'
   +'<h3>ابعت مفضلتك واتساب — الملف الأول</h3>'
-  +'<p class="lead">الشيت فيه كل التفاصيل على استكمال '+state.tier+'%، والرسالة أهم تفاصيل اختياراتك بس. ابدأ بالملف في الخطوة ١، وبعدها الرسالة في الخطوة ٢.</p>'
+  +'<p class="lead">الشيت فيه كل التفاصيل على استكمال '+state.tier+'%، والرسالة أهم تفاصيل اختياراتك بس. الملف بيتبعت لوحده الأول في الخطوة ١، وبعد ما يوصل تبعت الرسالة في الخطوة ٢ — عشان واتساب ما يوقعش الملف لو اتبعتوا مع بعض.</p>'
   +favNoticeHTML()
   +sendSummaryHTML(list)
   +'<div class="patternbox"><b>الرسالة اللي هتوصلنا:</b>\n'+esc(favCoverText(list))+'</div>'
   +(can
     ?'<ol class="sendsteps">'
-      +'<li id="sendStep1">ابعت الشيت <b>ملف مرفق</b> والرسالة معاه: هيفتحلك مشاركة الموبايل، اختار <b>واتساب</b> وبعدين <b>مسارك (01107833770)</b> ودوس إرسال.'
-      +'<button class="btn wa send-primary" id="sendShareBtn">١ · ابعت الشيت ملف والرسالة واتساب</button>'
-      +'<small>دي الطريقة الوحيدة اللي الملف بيترفع بيها فعلًا — لينك واتساب العادي بيبعت كلام بس.</small></li>'
-      +'<li id="sendStep2">لو الكلام ما وصلش مع الملف، ابعته لوحده من هنا بعد ما تبعت الملف.'
-      +'<a class="btn wa secondary locked" id="sendWaBtn" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" href="'+waLink(favCoverText(list))+'">٢ · ابعت الرسالة النصية بس</a>'
-      +'<button class="unlock" id="sendUnlock" type="button">بعت الشيت ملف خلاص؟ افتح الرسالة النصية</button></li>'
+      +'<li id="sendStep1">ابعت الشيت <b>ملف لوحده</b>: هيفتحلك مشاركة الموبايل، اختار <b>واتساب</b> وبعدين <b>مسارك (01107833770)</b> ودوس إرسال، وبعدين ارجع هنا.'
+      +'<button class="btn wa send-primary" id="sendShareBtn">١ · ابعت الشيت ملف واتساب</button>'
+      +'<small>الملف بيتبعت لوحده من غير كلام معاه، عشان واتساب ما ياخدش الكلام ويوقع الملف.</small></li>'
+      +'<li id="sendStep2">بعد ما الملف يوصل، ابعت الرسالة دي لوحدها في نفس المحادثة.'
+      +'<a class="btn wa secondary locked" id="sendWaBtn" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" href="'+waLink(favCoverText(list))+'">٢ · ابعت الرسالة النصية</a></li>'
       +'</ol>'
       +'<div class="send-secondary"><button class="btn ghost" id="sendDlBtn">احفظ نسخة الشيت عندي</button></div>'
     :'<ol class="sendsteps">'
-      +'<li id="sendStep1">احفظ الشيت ملف على جهازك الأول.'
+      +'<li id="sendStep1">احفظ الشيت ملف على موبايلك الأول.'
       +'<button class="btn navy send-primary" id="sendDlBtn">١ · احفظ شيت المفضلة إكسيل</button>'
-      +'<small>في التنزيلات باسم «شيت مفضلة». من غير الخطوة دي مافيش ملف يترفع.</small></li>'
-      +'<li id="sendStep2">افتح واتساب مسارك، والرسالة هتلاقيها مكتوبة جاهزة. <b>قبل ما تدوس إرسال</b> دوس المشبك ← <b>مستند</b> ← اختار «شيت مفضلة» من التنزيلات وابعت الملف، وبعدين ابعت الرسالة.'
+      +'<small>في التنزيلات باسم Masarak-Favorites. من غير الخطوة دي مافيش ملف يترفع.</small></li>'
+      +'<li id="sendStep2">افتح واتساب مسارك، والرسالة هتلاقيها مكتوبة جاهزة. <b>قبل ما تدوس إرسال</b> دوس المشبك ← <b>مستند</b> ← اختار Masarak-Favorites من التنزيلات وابعت الملف، وبعدين ابعت الرسالة.'
       +'<a class="btn wa secondary locked" id="sendWaBtn" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" href="'+waLink(favCoverText(list))+'">٢ · افتح واتساب مسارك وارفع الشيت مستند</a>'
       +'<small>الزرار ده بيفتح المحادثة بالكلام بس، والملف بيترفع بإيدك من المشبك زي ما هو مكتوب فوق.</small>'
       +(inAppBrowser()?'<small>لو الشيت ما ظهرش في التنزيلات، المتصفح اللي جوه التطبيق بيمنع حفظ الملفات أحيانًا: افتح نفس اللينك في متصفح الموبايل وحدد مفضلتك هناك من جديد، لأن اختياراتك محفوظة هنا بس.</small>':'')
-      +'<button class="unlock" id="sendUnlock" type="button">الشيت محفوظ عندي خلاص؟ افتح واتساب</button></li>'
+      +'</li>'
       +'</ol>')
-  +'<p class="note">الشيت فيه '+total+' وحدة بالأولوية'
+  +'<p class="note">الشيت فيه '+total+' وحدة'
   +(list.length>1?'، كل مشروع في ورقة':'')
   +'. غيّرت حاجة؟ عدّل مفضلتك الأول.</p>';
   openSheetUI('ابعت مفضلتك واتساب — الملف الأول');
@@ -3385,8 +2917,6 @@ function openSendSheet(list){
     if(step)step.classList.add('done');
     if(waBtn){waBtn.classList.remove('locked');waBtn.classList.add('ready');
       waBtn.removeAttribute('aria-disabled');waBtn.removeAttribute('tabindex');}
-    var un=document.getElementById('sendUnlock');
-    if(un)un.style.display='none';
     if(msg)toast(msg);
   }
   if(waBtn)waBtn.addEventListener('click',function(e){
@@ -3397,8 +2927,6 @@ function openSendSheet(list){
       if(first)first.focus({preventScroll:false});
     }
   });
-  var unlockBtn=document.getElementById('sendUnlock');
-  if(unlockBtn)unlockBtn.onclick=function(){unlockWa()};
   /* الملف اتحفظ عند العميل بس لسه ما وصلناش: الخطوة ٢ لازم تبقى
      رفع مستند من المشبك، مش إرسال رسالة نصية لوحدها */
   function markDownloaded(){
@@ -3410,8 +2938,8 @@ function openSendSheet(list){
   if(shareBtn)shareBtn.onclick=function(){
     shareFavSheet(list,true,function(outcome){
       if(outcome==='shared'){
-        shareBtn.textContent='✓ اتبعت الشيت ملف — كمّل الخطوة ٢ لو الكلام ما وصلش';
-        unlockWa('اتشارك الشيت ملف. لو الكلام ما وصلش معاه، ابعته بالخطوة ٢.');
+        shareBtn.textContent='✓ اتبعت الشيت ملف — كمّل الخطوة ٢ وابعت الرسالة';
+        unlockWa('اتشارك الشيت ملف. دلوقتي ابعت الرسالة بالخطوة ٢.');
       }else markDownloaded();
     });
   };
@@ -3468,15 +2996,15 @@ function openUnitSheet(p,key){
   +'<div class="lbl" style="margin-top:18px">حسبتها على شريحتك — استكمال '+state.tier+'%</div>'
   +linesHTML(p,state.tier,c)
   +'<p class="note">'+rateNote()+'</p>'
-  +'<div class="sheetfavrow">'+heartBtnHTML(key,idx,'data-sheet-heart','')
-  +'<span>'+(idx>=0?'في مفضلتك — أولوية '+(idx+1)+' · دوس القلب للإزالة':'دوس القلب تضيفها لمفضلتك')+'</span></div>'
+  +'<div class="sheetfavrow">'+heartBtnHTML(key,idx>=0,'عمارة '+u[0]+' شقة '+aptNo(p,u))
+  +'<span>'+(idx>=0?'في مفضلتك · دوس القلب للإزالة':'دوس القلب تضيفها لمفضلتك')+'</span></div>'
   +'<div class="btnrow"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(interestMsg(p))+'">مهتم بالمشروع — كلمني واتساب</a></div>'
   +'<p class="note">استخرج الشيت من «المفضلة» لما تخلص اختيارك.</p>';
   openSheetUI(unitTitle(p,u));
   $('#sheetX').onclick=closeSheet;
-  $('#sheet').querySelector('[data-sheet-heart]').onclick=function(){
+  $('#sheet').querySelector('[data-heart]').onclick=function(){
     closeSheet();toggleFav(p,key);
-    var h=document.querySelector('[data-heart="'+key+'"],[data-sort-heart="'+key+'"]');
+    var h=document.querySelector('[data-heart="'+key+'"]');
     if(h)h.focus({preventScroll:true});
   };
 }
@@ -3637,11 +3165,11 @@ function renderConsult(){
     return PROJECTS.some(function(p){return p.city===c})});
   var favCard='<div class="card consultfavcard"><div class="lbl">عايز تضيف مفضلة لاستشارتك؟</div>'
     +(favs.length
-      ?'<p class="lead">عندك مفضلة محددة: '+favsTotal+' وحدة بالأولوية. روح لصفحة المفضلة تعدّلها أو تنزّل شيتها، أو ادخل استشارتها تبعتهالنا في خطوتين ونتناقش فيها معاك.</p>'
+      ?'<p class="lead">عندك مفضلة محددة: '+favsTotal+' وحدة. روح لصفحة المفضلة تعدّلها أو تنزّل شيتها، أو ادخل استشارتها تبعتهالنا في خطوتين ونتناقش فيها معاك.</p>'
         +sendSummaryHTML(favs)
         +'<div class="btnrow"><button class="btn orange" id="cGoFav">روح لصفحة المفضلة ←</button>'
         +'<button class="btn ghost" id="cGoConsultFav">استشارة المفضلة — ابعتها في خطوتين ←</button></div>'
-      :'<p class="lead">لسه ما حددتش مفضلة. إضافة المفضلة هتنقلك لصفحة المفضلة، ومنها للمشاريع اللي تم الإعلان عن أسعارها تدوس القلب جنب الشقق اللي تعجبك، وبعدين تبعتهالنا ونتناقش فيها.</p>'
+      :'<p class="lead">لسه ما حددتش مفضلة. إضافة المفضلة هتنقلك لصفحة المفضلة، ومنها تفتح مشروع وتختار العمارة والدور وتدوس القلب جنب الشقق اللي تعجبك، وبعدين تبعتهالنا ونتناقش فيها.</p>'
         +'<div class="btnrow"><button class="btn orange" id="cGoFav">إضافة مفضلة ← صفحة المفضلة</button></div>')
     +'</div>';
   $('#app').innerHTML='<h2 class="page">الاستشارة</h2>'
@@ -3690,19 +3218,19 @@ function renderConsultFav(){
     $('#app').innerHTML='<button class="back" id="cfBack">→ صفحة المفضلة</button>'
     +'<h2 class="page" style="margin-top:0">استشارة المفضلة</h2>'
     +'<div class="card consultfavcard"><div class="lbl">لسه ما حددتش مفضلة</div>'
-    +'<p class="lead">دوس القلب جنب الشقق اللي تعجبك في المشاريع اللي تم الإعلان عن أسعارها، وبعدين ارجع هنا تبعتلنا مفضلتك ونتناقش فيها معاك.</p>'
+    +'<p class="lead">من صفحة المفضلة اختار مشروع، وبعده العمارة والدور، ودوس القلب جنب الشقق اللي تعجبك، وبعدين ارجع هنا تبعتلنا مفضلتك ونتناقش فيها معاك.</p>'
     +favNoticeHTML()
-    +'<div class="btnrow"><button class="btn orange" id="cfGoOff">حدد مفضلتي بالقلب ←</button>'
+    +'<div class="btnrow"><button class="btn orange" id="cfGoOff">حدد مفضلتي من صفحة المفضلة ←</button>'
     +'<button class="btn ghost" id="cfGoConsult">روح للاستشارة العامة</button></div></div>';
     document.getElementById('cfBack').onclick=function(){go('fav')};
-    document.getElementById('cfGoOff').onclick=function(){go('calcOff')};
+    document.getElementById('cfGoOff').onclick=function(){go('fav')};
     document.getElementById('cfGoConsult').onclick=function(){go('consult')};
     observeReveals($('#app'));
     return;
   }
   $('#app').innerHTML='<button class="back" id="cfBack">→ صفحة المفضلة</button>'
   +'<h2 class="page" style="margin-top:0">استشارة المفضلة</h2>'
-  +'<p class="lead">دي مفضلتك '+total+' وحدة بالأولوية. ابعتهالنا هنا في خطوتين بالشيت وأهم تفاصيل اختياراتك، وهنراجعها معاك ونتكلم في الماستر بلان وفرصتك وخدمة أسبقية الحجز قبل التسجيل.</p>'
+  +'<p class="lead">دي مفضلتك '+total+' وحدة. ابعتهالنا هنا في خطوتين بالشيت وأهم تفاصيل اختياراتك، وهنراجعها معاك ونتكلم في الماستر بلان وفرصتك وخدمة أسبقية الحجز قبل التسجيل.</p>'
   +favNoticeHTML()
   +'<div class="card sendcard"><div class="lbl">تفاصيل اختياراتك</div>'
   +sendSummaryHTML(list)
@@ -3715,11 +3243,11 @@ function renderConsultFav(){
   +'<div class="btnrow"><button class="btn wa send-primary" data-send-all>ابعت مفضلتي واتساب في خطوتين — الشيت وأهم التفاصيل</button></div>'
   +'<p class="note">تنزيل الشيت ومشاركته من صفحة المفضلة في «استخراج المفضلة». الماستر بلان بيتناقش في الاستشارة بس، ومش معروض في الأبليكيشن.</p>'
   +'<div class="btnrow"><button class="btn ghost" id="cfGoFav">عدّل أو نزّل أو شاير من صفحة المفضلة</button>'
-  +'<button class="btn ghost" id="cfGoOff">زوّد وحدات بالقلب</button></div></div>'
+  +'<button class="btn ghost" id="cfGoOff">زوّد وحدات من صفحة المفضلة</button></div></div>'
   +'<footer>مسارك إلى الإسكان — الأرقام من كراسة الشروط والملحقات الرسمية.<br>'+rateNote()+'</footer>';
   document.getElementById('cfBack').onclick=function(){go('fav')};
   document.getElementById('cfGoFav').onclick=function(){state.favFocus='__extract__';go('fav')};
-  document.getElementById('cfGoOff').onclick=function(){go('calcOff')};
+  document.getElementById('cfGoOff').onclick=function(){go('fav')};
   $('#app').querySelectorAll('[data-cftier]').forEach(function(b){
     b.onclick=function(){
       setTier(+b.getAttribute('data-cftier'));
