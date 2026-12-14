@@ -43,12 +43,12 @@ button{font-family:inherit;cursor:pointer;min-height:40px;color:inherit}
    فالخلفية بتتغير معاك من صفحة لصفحة من غير ما تشتت ولا تصعّب القراءة.
    الحركة كلها transform وopacity بس، وبتقف مع تقليل الحركة. */
 .bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:layout paint}
-.bg-shift{position:absolute;inset:-4%;transition:transform 1.4s cubic-bezier(.22,.8,.32,1)}
-body[data-view="project"] .bg-shift{transform:scaleX(-1)}
-body[data-view="calc"] .bg-shift{transform:translateX(-2.5%) rotate(-1deg) scale(1.04)}
-body[data-view="fav"] .bg-shift{transform:translateX(2.5%) scale(1.05)}
-body[data-view="delivery"] .bg-shift{transform:translateY(-2%) scale(1.03,1.07)}
-body[data-view="consult"] .bg-shift{transform:scaleX(-1) rotate(.8deg)}
+.bg-shift{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.22,.8,.32,1)}
+body[data-view="project"] .bg-shift{transform:scaleX(-1.08) scaleY(1.08)}
+body[data-view="calc"] .bg-shift{transform:translateX(-2.5%) rotate(-1deg) scale(1.12)}
+body[data-view="fav"] .bg-shift{transform:translateX(2.5%) scale(1.13)}
+body[data-view="delivery"] .bg-shift{transform:translateY(-2%) scale(1.11,1.15)}
+body[data-view="consult"] .bg-shift{transform:scaleX(-1) rotate(.8deg) scale(1.08)}
 .bg-wash{position:absolute;width:72vmax;height:72vmax;border-radius:50%}
 .bg-wash.w1{top:-30vmax;inset-inline-start:-24vmax;
   background:radial-gradient(closest-side,rgba(245,130,32,.21),rgba(245,130,32,0) 70%);
@@ -1683,7 +1683,9 @@ var PUBLIC_APP_URL='https://saif8rib.github.io/masarak-calculator/';
 function projectLink(id){
   return PUBLIC_APP_URL+'#project='+id;
 }
+var shareProjectBusy=false;
 function shareProject(p,btn){
+  if(shareProjectBusy)return;
   var link=projectLink(p.id);
   trackEvent('share-project',p.id);
   function done(){
@@ -1708,13 +1710,14 @@ function shareProject(p,btn){
   }
   try{
     if(navigator.share){
+      shareProjectBusy=true;
       navigator.share({title:p.name+' — بيتك في مصر',text:'مشروع '+p.name+' في '+p.city+' — بيتك في مصر المرحلة الثالثة',url:link})
-        .then(function(){toast('تمام، اتشارك المشروع.')})
-        .catch(function(e){if(!e||e.name!=='AbortError')fallback()});
+        .then(function(){shareProjectBusy=false;toast('تمام، اتشارك المشروع.')})
+        .catch(function(e){shareProjectBusy=false;if(!e||e.name!=='AbortError')fallback()});
     }else if(navigator.clipboard&&navigator.clipboard.writeText)
       navigator.clipboard.writeText(link).then(done).catch(fallback);
     else fallback();
-  }catch(e){fallback()}
+  }catch(e){shareProjectBusy=false;fallback()}
 }
 /* الاهتمام العام بالمشروع: رسالة اهتمام بس، من غير شيت ولا تفاصيل وحدات ولا حسبة */
 function interestMsg(p){
@@ -3872,16 +3875,23 @@ function favFile(list){
 }
 function downloadFavSheet(list,silent){
   list=list.filter(function(p){return favList(p.id).length});
-  if(!list.length){toast('حدد وحداتك المفضلة الأول');return}
-  var blob,name;
-  try{var f=favFile(list);blob=f;name=f.name}
-  catch(e){blob=favWorkbookBlob(list);
-    name=list.length===1?'شيت مفضلة '+list[0].name+' — مسارك إلى الإسكان.xlsx':'شيت المفضلة — مسارك إلى الإسكان.xlsx'}
-  var url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+  if(!list.length){toast('حدد وحداتك المفضلة الأول');return false}
+  try{
+    var blob,name;
+    try{var f=favFile(list);blob=f;name=f.name}
+    catch(e){blob=favWorkbookBlob(list);
+      name=list.length===1?'شيت مفضلة '+list[0].name+' — مسارك إلى الإسكان.xlsx':'شيت المفضلة — مسارك إلى الإسكان.xlsx'}
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;a.rel='noopener';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+  }catch(e){
+    toast('الشيت ما اتحفظش — جرّب تاني، ولو فضل كده افتح اللينك في متصفح الموبايل.');
+    return false;
+  }
   trackEvent('extract-sheet');
   if(!silent)toast('اتحفظ الشيت — شايره أو ارفعه واتساب مسارك');
+  return true;
 }
 function favTotalOf(list){return list.reduce(function(n,p){return n+favList(p.id).length},0)}
 function favSummaryText(list){
@@ -4009,27 +4019,52 @@ function canShareFiles(){
     return navigator.canShare({files:[probe]});
   }catch(e){return false}
 }
+/* onDone بيستلم النتيجة الحقيقية: 'shared' الملف اتبعت مشاركة فعلًا،
+   أو 'downloaded' الملف اتحفظ عند العميل بس ولسه لازم يرفعه مستند بنفسه.
+   الفرق ده هو اللي بيمنع إن الرسالة تتبعت لوحدها والملف ما يوصلش. */
+var shareSheetBusy=false;
 function shareFavSheet(list,withText,onDone){
   list=list.filter(function(p){return favList(p.id).length});
   if(!list.length){toast('حدد وحداتك المفضلة الأول');return}
+  if(shareSheetBusy)return;
+  function downloadedFallback(msg){
+    if(downloadFavSheet(list,true)){
+      toast(msg);
+      if(onDone)onDone('downloaded');
+    }
+  }
   var f=null;try{f=favFile(list)}catch(e){}
-  if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){
+  var canShare=false;
+  try{canShare=!!(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
+  if(canShare){
     trackEvent('extract-sheet');
     var payload={files:[f],title:'شيت مفضلتي — مسارك إلى الإسكان'};
-    if(withText!==false)payload.text=favCoverText(list,true);
-    navigator.share(payload).then(function(){
-        if(onDone)onDone();
+    /* نص الاستشارة بيروح بس في مسار الإرسال لينا، مش في المشاركة العامة */
+    if(withText===true)payload.text=favCoverText(list,true);
+    shareSheetBusy=true;
+    var sharePromise;
+    try{sharePromise=navigator.share(payload)}
+    catch(e){shareSheetBusy=false;
+      downloadedFallback('المشاركة ما اشتغلتش — حفظنا الشيت عندك، ارفعه مستند في واتساب من المشبك.');
+      return;}
+    sharePromise.then(function(){
+        shareSheetBusy=false;
+        if(onDone)onDone('shared');
         else{closeSheet();toast('تمام، اتشارك الشيت ملف.');}
       }).catch(function(e){
-        if(e&&e.name!=='AbortError')
-          toast('المشاركة ما كملتش، والملف ما اتبعتش. جرّب تاني.');
-        else toast('لغيت المشاركة — الملف لسه ما اتبعتش.');
+        shareSheetBusy=false;
+        if(e&&e.name==='AbortError')
+          toast('لغيت المشاركة — الملف لسه ما اتبعتش.');
+        else
+          downloadedFallback('المشاركة ما كملتش والملف ما اتبعتش — حفظناه عندك، ارفعه مستند في واتساب من المشبك.');
       });
   }else{
-    downloadFavSheet(list,true);
-    toast('المشاركة مش متاحة — حفظنا الشيت عندك، ارفعه مستند في واتساب.');
-    if(onDone)onDone();
+    downloadedFallback('المشاركة مش متاحة — حفظنا الشيت عندك، ارفعه مستند في واتساب من المشبك.');
   }
+}
+function inAppBrowser(){
+  try{return /FBAN|FBAV|FB_IAB|Instagram|Messenger|musical_ly|TikTok/i.test(navigator.userAgent||'')}
+  catch(e){return false}
 }
 function sendSummaryHTML(list){
   return '<div class="send-summary">'+list.map(function(p){
@@ -4070,6 +4105,7 @@ function openSendSheet(list){
       +'<li id="sendStep2">افتح واتساب مسارك، والرسالة هتلاقيها مكتوبة جاهزة. <b>قبل ما تدوس إرسال</b> دوس المشبك ← <b>مستند</b> ← اختار «شيت مفضلة» من التنزيلات وابعت الملف، وبعدين ابعت الرسالة.'
       +'<a class="btn wa secondary locked" id="sendWaBtn" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" href="'+waLink(favCoverText(list))+'">٢ · افتح واتساب مسارك وارفع الشيت مستند</a>'
       +'<small>الزرار ده بيفتح المحادثة بالكلام بس، والملف بيترفع بإيدك من المشبك زي ما هو مكتوب فوق.</small>'
+      +(inAppBrowser()?'<small>لو الشيت ما ظهرش في التنزيلات، المتصفح اللي جوه التطبيق بيمنع حفظ الملفات أحيانًا: افتح نفس اللينك في متصفح الموبايل وحدد مفضلتك هناك من جديد، لأن اختياراتك محفوظة هنا بس.</small>':'')
       +'<button class="unlock" id="sendUnlock" type="button">الشيت محفوظ عندي خلاص؟ افتح واتساب</button></li>'
       +'</ol>')
   +'<p class="note">الشيت فيه '+total+' وحدة بالأولوية'
@@ -4097,20 +4133,30 @@ function openSendSheet(list){
   });
   var unlockBtn=document.getElementById('sendUnlock');
   if(unlockBtn)unlockBtn.onclick=function(){unlockWa()};
+  /* الملف اتحفظ عند العميل بس لسه ما وصلناش: الخطوة ٢ لازم تبقى
+     رفع مستند من المشبك، مش إرسال رسالة نصية لوحدها */
+  function markDownloaded(){
+    if(shareBtn)shareBtn.textContent='✓ اتحفظ الشيت عندك — ارفعه مستند من المشبك في الخطوة ٢';
+    if(waBtn)waBtn.textContent='٢ · افتح واتساب مسارك وارفع الشيت مستند من المشبك';
+    unlockWa('اتحفظ الشيت عندك. دوس الخطوة ٢ وارفعه مستند من المشبك قبل إرسال الرسالة.');
+  }
   var shareBtn=document.getElementById('sendShareBtn');
   if(shareBtn)shareBtn.onclick=function(){
-    shareFavSheet(list,true,function(){
-      shareBtn.textContent='✓ اتبعت الشيت ملف — كمّل الخطوة ٢ لو الكلام ما وصلش';
-      unlockWa('اتشارك الشيت ملف. لو الكلام ما وصلش معاه، ابعته بالخطوة ٢.');
+    shareFavSheet(list,true,function(outcome){
+      if(outcome==='shared'){
+        shareBtn.textContent='✓ اتبعت الشيت ملف — كمّل الخطوة ٢ لو الكلام ما وصلش';
+        unlockWa('اتشارك الشيت ملف. لو الكلام ما وصلش معاه، ابعته بالخطوة ٢.');
+      }else markDownloaded();
     });
   };
   var dlBtn=document.getElementById('sendDlBtn');
   if(dlBtn)dlBtn.onclick=function(){
-    downloadFavSheet(list,true);
-    if(document.getElementById('sendStep2')&&!can){
+    if(!downloadFavSheet(list,true))return;
+    if(can)markDownloaded();
+    else{
       dlBtn.textContent='✓ اتحفظ الشيت عندك — كمّل الخطوة ٢ وارفعه مستند';
       unlockWa('اتحفظ الشيت. دوس الخطوة ٢ وارفعه مستند من المشبك قبل إرسال الرسالة.');
-    }else toast('اتحفظ الشيت عندك');
+    }
   };
 }
 function bindExportButtons(root){
