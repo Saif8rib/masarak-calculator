@@ -632,6 +632,9 @@ nav.tabs button .cnt{display:inline-block}
 .sendsteps .btn{width:100%;margin-top:8px}
 .sendsteps small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
 .btn.ready{box-shadow:0 0 0 3px var(--orange-line);animation:ready-pulse 1.2s ease-in-out 3}
+.btn.locked{opacity:.42;filter:grayscale(.45);cursor:not-allowed}
+.sendsteps .unlock{display:block;margin:8px auto 0;background:none;border:0;color:var(--muted);
+  font:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px}
 @keyframes ready-pulse{0%,100%{box-shadow:0 0 0 3px var(--orange-line)}50%{box-shadow:0 0 0 7px rgba(232,112,15,.25)}}
 .sheet .send-summary{margin-top:10px}
 /* الشاشة المنبثقة والتنبيه */
@@ -3809,7 +3812,7 @@ function favCoverText(list,attached){
       return '• '+p.name+' — '+favList(p.id).length+' وحدة:\n'
         +favPatterns(p).map(function(t){return '  - '+t}).join('\n');
     }).join('\n')
-    +(attached?'\nالشيت الكامل بكل التفاصيل مرفق مع الرسالة ملف إكسيل.':'\nالشيت الكامل بكل التفاصيل هبعته هنا ملف إكسيل.');
+    +(attached?'\nالشيت الكامل بكل التفاصيل مرفق مع الرسالة ملف إكسيل.':'\nالشيت الكامل بكل التفاصيل ملف إكسيل مرفق هنا في نفس المحادثة.');
 }
 function canShareFiles(){
   try{
@@ -3819,7 +3822,7 @@ function canShareFiles(){
     return navigator.canShare({files:[probe]});
   }catch(e){return false}
 }
-function shareFavSheet(list,withText){
+function shareFavSheet(list,withText,onDone){
   list=list.filter(function(p){return favList(p.id).length});
   if(!list.length){toast('حدد وحداتك المفضلة الأول');return}
   var f=null;try{f=favFile(list)}catch(e){}
@@ -3828,15 +3831,17 @@ function shareFavSheet(list,withText){
     var payload={files:[f],title:'شيت مفضلتي — مسارك إلى الإسكان'};
     if(withText!==false)payload.text=favCoverText(list,true);
     navigator.share(payload).then(function(){
-        closeSheet();
-        toast('تمام، اتشارك الشيت.');
+        if(onDone)onDone();
+        else{closeSheet();toast('تمام، اتشارك الشيت ملف.');}
       }).catch(function(e){
         if(e&&e.name!=='AbortError')
-          toast('المشاركة ما كملتش. جرّب تاني أو احفظ الشيت.');
+          toast('المشاركة ما كملتش، والملف ما اتبعتش. جرّب تاني.');
+        else toast('لغيت المشاركة — الملف لسه ما اتبعتش.');
       });
   }else{
     downloadFavSheet(list,true);
-    toast('المشاركة مش متاحة — حفظنا الشيت عندك.');
+    toast('المشاركة مش متاحة — حفظنا الشيت عندك، ارفعه مستند في واتساب.');
+    if(onDone)onDone();
   }
 }
 function sendSummaryHTML(list){
@@ -3851,43 +3856,73 @@ function openSendSheet(list){
   list=list.filter(function(p){return favList(p.id).length});
   if(!list.length){toast('حدد وحداتك المفضلة الأول');return}
   var can=canShareFiles(),total=favTotalOf(list);
+  /* لينك واتساب (wa.me) بيبعت كلام بس ومستحيل يرفع ملف، فالملف هو
+     الخطوة الأولى الإلزامية: مشاركة ملف من الموبايل لو متاحة، أو
+     تنزيل الشيت وبعدين رفعه مستند جوه واتساب. زرار الرسالة النصية
+     مقفول لحد ما خطوة الملف تتم، عشان ما يتبعتش كلام من غير ملف. */
   $('#sheet').innerHTML='<button class="mini x" id="sheetX" aria-label="اقفل">✕</button>'
-  +'<h3>ابعت مفضلتك واتساب في خطوتين</h3>'
-  +'<p class="lead">الإرسال خطوتين زي ما هم تحت. الرسالة أهم تفاصيل اختياراتك بس، والشيت فيه كل التفاصيل على استكمال '+state.tier+'%.</p>'
+  +'<h3>ابعت مفضلتك واتساب — الملف الأول</h3>'
+  +'<p class="lead">الشيت فيه كل التفاصيل على استكمال '+state.tier+'%، والرسالة أهم تفاصيل اختياراتك بس. ابدأ بالملف في الخطوة ١، وبعدها الرسالة في الخطوة ٢.</p>'
   +favNoticeHTML()
   +sendSummaryHTML(list)
   +'<div class="patternbox"><b>الرسالة اللي هتوصلنا:</b>\n'+esc(favCoverText(list))+'</div>'
   +(can
     ?'<ol class="sendsteps">'
-      +'<li>ابعت رسالة أهم تفاصيل اختياراتك واتساب.'
-      +'<a class="btn wa send-primary" target="_blank" rel="noopener" href="'+waLink(favCoverText(list))+'">١ · ابعت مفضلتي واتساب</a></li>'
-      +'<li>ارجع وشايِر الشيت ملف على واتساب مسارك (01107833770).'
-      +'<button class="btn ghost secondary" id="sendShareBtn">٢ · شارك الشيت ملف دلوقتي</button></li>'
+      +'<li id="sendStep1">ابعت الشيت <b>ملف مرفق</b> والرسالة معاه: هيفتحلك مشاركة الموبايل، اختار <b>واتساب</b> وبعدين <b>مسارك (01107833770)</b> ودوس إرسال.'
+      +'<button class="btn wa send-primary" id="sendShareBtn">١ · ابعت الشيت ملف والرسالة واتساب</button>'
+      +'<small>دي الطريقة الوحيدة اللي الملف بيترفع بيها فعلًا — لينك واتساب العادي بيبعت كلام بس.</small></li>'
+      +'<li id="sendStep2">لو الكلام ما وصلش مع الملف، ابعته لوحده من هنا بعد ما تبعت الملف.'
+      +'<a class="btn wa secondary locked" id="sendWaBtn" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" href="'+waLink(favCoverText(list))+'">٢ · ابعت الرسالة النصية بس</a>'
+      +'<button class="unlock" id="sendUnlock" type="button">بعت الشيت ملف خلاص؟ افتح الرسالة النصية</button></li>'
       +'</ol>'
       +'<div class="send-secondary"><button class="btn ghost" id="sendDlBtn">احفظ نسخة الشيت عندي</button></div>'
     :'<ol class="sendsteps">'
-      +'<li id="sendStep1">احفظ الشيت على موبايلك.'
+      +'<li id="sendStep1">احفظ الشيت ملف على جهازك الأول.'
       +'<button class="btn navy send-primary" id="sendDlBtn">١ · احفظ شيت المفضلة إكسيل</button>'
-      +'<small>في التنزيلات باسم «شيت مفضلة».</small></li>'
-      +'<li>افتح واتساب مسارك وارفع الشيت مستند من المشبك.'
-      +'<a class="btn wa secondary" id="sendWaBtn" target="_blank" rel="noopener" href="'+waLink(favCoverText(list))+'">٢ · ابعت مفضلتي واتساب وارفع الملف</a></li>'
+      +'<small>في التنزيلات باسم «شيت مفضلة». من غير الخطوة دي مافيش ملف يترفع.</small></li>'
+      +'<li id="sendStep2">افتح واتساب مسارك، والرسالة هتلاقيها مكتوبة جاهزة. <b>قبل ما تدوس إرسال</b> دوس المشبك ← <b>مستند</b> ← اختار «شيت مفضلة» من التنزيلات وابعت الملف، وبعدين ابعت الرسالة.'
+      +'<a class="btn wa secondary locked" id="sendWaBtn" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" href="'+waLink(favCoverText(list))+'">٢ · افتح واتساب مسارك وارفع الشيت مستند</a>'
+      +'<small>الزرار ده بيفتح المحادثة بالكلام بس، والملف بيترفع بإيدك من المشبك زي ما هو مكتوب فوق.</small>'
+      +'<button class="unlock" id="sendUnlock" type="button">الشيت محفوظ عندي خلاص؟ افتح واتساب</button></li>'
       +'</ol>')
   +'<p class="note">الشيت فيه '+total+' وحدة بالأولوية'
   +(list.length>1?'، كل مشروع في ورقة':'')
   +'. غيّرت حاجة؟ عدّل مفضلتك الأول.</p>';
-  openSheetUI('ابعت مفضلتك واتساب في خطوتين');
+  openSheetUI('ابعت مفضلتك واتساب — الملف الأول');
   $('#sheetX').onclick=closeSheet;
+  var waBtn=document.getElementById('sendWaBtn');
+  function unlockWa(msg){
+    var step=document.getElementById('sendStep1');
+    if(step)step.classList.add('done');
+    if(waBtn){waBtn.classList.remove('locked');waBtn.classList.add('ready');
+      waBtn.removeAttribute('aria-disabled');waBtn.removeAttribute('tabindex');}
+    var un=document.getElementById('sendUnlock');
+    if(un)un.style.display='none';
+    if(msg)toast(msg);
+  }
+  if(waBtn)waBtn.addEventListener('click',function(e){
+    if(waBtn.classList.contains('locked')){
+      e.preventDefault();
+      toast('ابعت الشيت ملف الأول بالخطوة ١ — الرسالة لوحدها من غير ملف.');
+      var first=document.getElementById('sendShareBtn')||document.getElementById('sendDlBtn');
+      if(first)first.focus({preventScroll:false});
+    }
+  });
+  var unlockBtn=document.getElementById('sendUnlock');
+  if(unlockBtn)unlockBtn.onclick=function(){unlockWa()};
   var shareBtn=document.getElementById('sendShareBtn');
-  if(shareBtn)shareBtn.onclick=function(){shareFavSheet(list,false)};
+  if(shareBtn)shareBtn.onclick=function(){
+    shareFavSheet(list,true,function(){
+      shareBtn.textContent='✓ اتبعت الشيت ملف — كمّل الخطوة ٢ لو الكلام ما وصلش';
+      unlockWa('اتشارك الشيت ملف. لو الكلام ما وصلش معاه، ابعته بالخطوة ٢.');
+    });
+  };
   var dlBtn=document.getElementById('sendDlBtn');
   if(dlBtn)dlBtn.onclick=function(){
     downloadFavSheet(list,true);
-    var step=document.getElementById('sendStep1');
-    if(step){step.classList.add('done');
-      dlBtn.textContent='✓ اتحفظ الشيت عندك — كمّل الخطوة اللي بعدها';
-      var wa=document.getElementById('sendWaBtn');
-      if(wa)wa.classList.add('ready');
-      toast('اتحفظ الشيت. دوس الخطوة ٢ وارفعه.');
+    if(document.getElementById('sendStep2')&&!can){
+      dlBtn.textContent='✓ اتحفظ الشيت عندك — كمّل الخطوة ٢ وارفعه مستند';
+      unlockWa('اتحفظ الشيت. دوس الخطوة ٢ وارفعه مستند من المشبك قبل إرسال الرسالة.');
     }else toast('اتحفظ الشيت عندك');
   };
 }
