@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="مشاريع بيتك في مصر — المرحلة الثالثة: الحسبة، مواعيد التسليم، وتحديد الوحدات المفضلة مع مسارك إلى الإسكان.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أبليكيشن بيتك في مصر — مسارك إلى الإسكان">
+<meta property="og:description" content="مشاريع بيتك في مصر — المرحلة الثالثة: الحسبة، مواعيد التسليم، وتحديد الوحدات المفضلة مع مسارك إلى الإسكان.">
+<meta property="og:url" content="https://saif8rib.github.io/masarak-calculator/">
+<meta property="og:image" content="https://saif8rib.github.io/masarak-calculator/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f5fa">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#102e57">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f58220'/%3E%3Cpath d='M14 34 32 18l18 16v16H38V38H26v12H14z' fill='white'/%3E%3C/svg%3E">
@@ -363,7 +369,9 @@ select{width:100%;font-family:inherit;font-size:16px;font-weight:700;padding:12p
 @media (prefers-color-scheme: dark){.tray .tn{color:#ffb26b}}
 .tray .tl{font-size:13px;color:var(--muted);line-height:1.6;font-weight:700}
 .tray .tl b{color:var(--head);font-size:14.5px}
-.tray .btn{margin-inline-start:auto;padding:10px 16px;min-height:46px;white-space:nowrap}
+.tray .btn{padding:10px 16px;min-height:46px;white-space:nowrap}
+.tray-actions{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+.tray-actions .btn{flex:1;min-width:min(150px,100%)}
 .favitem{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .favitem:last-child{border-bottom:0}
 .favitem .inf{flex:1;line-height:1.6;font-size:14.5px}
@@ -610,62 +618,94 @@ nav.tabs button .cnt{display:inline-block}
   border-radius:16px;padding:14px 16px;font-weight:700;font-size:14.5px;line-height:1.85}
 @media (prefers-color-scheme: dark){.clearconfirm{border-color:#ff9d94}}
 .favcard{border:1.5px solid var(--green)}
+/* ===== بيانات العميل على جهازه: مفتاح الحفظ وزرار المحو في آخر المفضلة،
+   وكارت هادي غير معطّل يظهر أول مرة يضيف شقة للمفضلة بس ===== */
+.datacard{margin-top:22px}
+.datarow{display:flex;align-items:center;gap:12px}
+.datainf{flex:1;min-width:0;line-height:1.65}
+.datainf b{color:var(--head);font-size:15.5px}
+.datainf small{display:block;color:var(--muted);font-size:13px;font-weight:600;line-height:1.7}
+.switch{position:relative;flex:none;width:54px;height:32px;min-height:32px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--chip);padding:0;
+  transition:background-color .2s ease,border-color .2s ease}
+.switch span{position:absolute;top:50%;inset-inline-start:3px;width:24px;height:24px;border-radius:999px;
+  background:#fff;box-shadow:0 1px 5px rgba(16,46,87,.35);
+  transform:translateY(-50%);transition:transform .2s ease}
+.switch.on{background:var(--green);border-color:var(--green)}
+.switch.on span{transform:translateY(-50%) translateX(-22px)}
+.switch:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.noticecard{display:none;position:fixed;inset-inline:14px;z-index:45;max-width:560px;margin:0 auto;
+  bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--card);color:var(--ink);border:1.5px solid var(--orange-line);
+  border-radius:18px;box-shadow:var(--shadow-lg);padding:14px 16px}
+.noticecard.show{display:block;animation:notice-in .25s ease both}
+@keyframes notice-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.noticecard p{margin:0;font-size:14.5px;font-weight:700;line-height:1.8}
+.noticecard .btnrow{margin-top:10px}
+.noticecard .btn{min-height:46px;padding:10px 16px}
 .pickchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .pickchips span{background:var(--chip);border:1px solid var(--line);border-radius:999px;
   padding:3px 11px;font-size:12.5px;font-weight:800;color:var(--head)}
 .extractcard{border:1.5px dashed var(--orange-line);background:var(--card)}
 .extractcard.ready{border-style:solid}
-/* ===== شقق العمارة والدور المختارين ===== */
-.unitgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+/* ===== اختيار المفضلة: العماير بأرقامها فوق، والأدوار تحتها، والتميّز اختياري =====
+   كله مضغوط ومنسق على مقاس التليفون: أرقام صغيرة، أدوار بأسماء مختصرة،
+   وكارت الشقة سطور قصيرة مش واخد الشاشة. */
+#favPicker{padding:14px 14px 12px}
+.pickline{padding:2px 0 10px;border-bottom:1px solid var(--line)}
+.pickline+.pickline{padding-top:10px}
+.picklbl{font-weight:900;font-size:13.5px;color:var(--head);line-height:1.5;margin-bottom:7px}
+.picklbl small{color:var(--muted);font-weight:700;font-size:12px}
+.pickopts{display:flex;flex-wrap:wrap;gap:6px}
+.pickopt{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+  border-radius:999px;padding:5px 12px;min-height:38px;font-size:13.5px;font-weight:800;line-height:1.45}
+.pickopt.on{background:var(--btn-navy);border-color:var(--btn-navy);color:#fff}
+.pickopt.on.green{background:var(--green);border-color:var(--green);color:#fff}
+.bldgopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.bldgopts .pickopt{padding-inline:4px;text-align:center;font-variant-numeric:tabular-nums}
+.bldgopts .pickopt.all{grid-column:span 2;padding-inline:10px}
+.pickhint{color:var(--muted);font-size:13px;font-weight:700;line-height:1.7;margin:10px 0 0}
+.pickhint b{color:var(--head)}
+/* ===== كارت الشقة المضغوط ===== */
+.unitgrid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}
 @media(min-width:680px){.unitgrid{grid-template-columns:1fr 1fr}}
-.unitcard{position:relative;border:1.5px solid var(--line);border-radius:18px;padding:14px;
-  background:var(--card);
-  transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
-.unitcard.fav{background:#177245;border-color:#177245;color:#fff;box-shadow:0 6px 18px rgba(20,122,74,.32)}
-.unitcard.just-picked{animation:cell-pop .34s cubic-bezier(.34,1.4,.64,1)}
-.unitcard.just-unpicked{animation:cell-settle .28s ease}
-.uc-top{display:flex;align-items:center;gap:9px}
-.uc-title{font-size:17.5px;font-weight:900;color:var(--head);line-height:1.4}
+.unitcard{position:relative;border:1.5px solid var(--line);border-radius:15px;padding:10px 12px 11px;
+  background:var(--card);cursor:pointer}
+.unitcard.fav{background:#177245;border-color:#177245;color:#fff;box-shadow:0 4px 14px rgba(20,122,74,.30)}
+.uc-top{display:flex;align-items:center;gap:8px}
+.uc-title{font-size:16.5px;font-weight:900;color:var(--head);line-height:1.35;white-space:nowrap}
+.uc-title small{color:var(--muted);font-size:12.5px;font-weight:800}
 .unitcard.fav .uc-title{color:#fff}
-.uc-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.uc-badges span{background:var(--chip);border-radius:999px;padding:3px 11px;
-  font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.7}
-.uc-badges .floor{background:var(--btn-navy);color:#fff}
-.uc-badges .dist{background:var(--orange-tint);color:var(--orange-d);border:1px solid var(--orange-line)}
-.unitcard.fav .uc-badges span{background:rgba(255,255,255,.18);color:#fff}
-.unitcard.fav .uc-badges .dist{background:rgba(255,255,255,.18);color:#ffd9b3;border-color:rgba(255,255,255,.4)}
-.uc-price{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px;
-  background:var(--orange-tint);border:1px solid var(--orange-line);border-radius:14px;padding:10px 12px}
-.uc-allin{border-inline-start:1px dashed var(--orange-line);padding-inline-start:12px}
-.unitcard.fav .uc-allin{border-inline-start-color:rgba(255,255,255,.45)}
-.uc-allin small{display:block;color:var(--muted);font-size:12px;font-weight:800;line-height:1.6}
-.unitcard.fav .uc-allin small{color:#d9f4e4}
-.uc-allin b{font-size:24px;font-weight:900;color:var(--orange-d);line-height:1.3}
-@media (prefers-color-scheme: dark){.uc-allin b{color:#ffb26b}}
-.unitcard.fav .uc-allin b{color:#ffd9b3}
-.uc-allin span{display:block;color:var(--muted);font-size:12px;font-weight:700;line-height:1.6}
-.unitcard.fav .uc-allin span{color:#d9f4e4}
-@media(max-width:420px){.uc-total b,.uc-allin b{font-size:20px}}
-.unitcard.fav .uc-price{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38)}
-.uc-total small,.uc-ppm small{display:block;color:var(--muted);font-size:12px;font-weight:800;line-height:1.6}
-.unitcard.fav .uc-total small,.unitcard.fav .uc-ppm small{color:#d9f4e4}
-.uc-total b{font-size:24px;font-weight:900;color:var(--head);line-height:1.3}
-.unitcard.fav .uc-total b{color:#fff}
-.uc-total span{display:block;color:var(--muted);font-size:12px;font-weight:700;line-height:1.6}
-.unitcard.fav .uc-total span{color:#d9f4e4}
-.uc-ppm{text-align:left}
-.uc-ppm b{font-size:17px;font-weight:900;color:var(--orange-d);line-height:1.5;white-space:nowrap}
-.unitcard.fav .uc-ppm b{color:#ffd9b3}
-.uc-due{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:11px;
-  font-size:13.5px;font-weight:800;line-height:1.6}
-.uc-due small{display:block;color:var(--muted);font-weight:600;font-size:12px}
-.unitcard.fav .uc-due small{color:#d9f4e4}
-.uc-due b{font-size:17px;font-weight:900;white-space:nowrap;text-align:left;line-height:1.4}
-.uc-actions{display:flex;gap:8px;margin-top:12px}
-.uc-actions .btn{flex:1;padding:10px 12px;min-height:46px;font-size:14.5px}
-.uc-actions .btn.details{flex:1}
-.btn.favtoggle{background:#177245;color:#fff}
-.unitcard.fav .btn.details{background:rgba(255,255,255,.18);color:#fff}
+.unitcard.fav .uc-title small{color:#d9f4e4}
+.uc-details{margin-inline-start:auto;flex:none;border:1.5px solid var(--line);background:var(--chip);
+  color:var(--ink);border-radius:999px;padding:5px 12px;min-height:38px;font-size:12.5px;font-weight:900;line-height:1.4}
+.unitcard.fav .uc-details{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:#fff}
+.unitcard .heartbtn{width:38px;height:38px;min-height:38px}
+.unitcard .heartbtn svg{width:20px;height:20px}
+.unitcard.fav .heartbtn{background:#fff;border-color:#fff}
+.uc-meta{display:flex;flex-wrap:wrap;gap:2px 7px;margin-top:5px;font-size:13px;font-weight:700;
+  color:var(--muted);line-height:1.65}
+.uc-meta .floor{color:var(--head);font-weight:900}
+.uc-meta .dist{color:var(--orange-d);font-weight:900}
+@media (prefers-color-scheme: dark){.uc-meta .dist{color:#ffb26b}}
+.unitcard.fav .uc-meta{color:#d9f4e4}
+.unitcard.fav .uc-meta .floor{color:#fff}
+.unitcard.fav .uc-meta .dist{color:#ffd9b3}
+.uc-money{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:8px;
+  background:var(--orange-tint);border:1px solid var(--orange-line);border-radius:12px;padding:8px 11px}
+.unitcard.fav .uc-money{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38)}
+.uc-money>div{min-width:0}
+.uc-money>div+div{border-inline-start:1px dashed var(--orange-line);padding-inline-start:12px}
+.unitcard.fav .uc-money>div+div{border-inline-start-color:rgba(255,255,255,.45)}
+.uc-money small{display:block;color:var(--muted);font-size:11.5px;font-weight:800;line-height:1.55}
+.unitcard.fav .uc-money small{color:#d9f4e4}
+.uc-money b{display:block;font-size:19px;font-weight:900;color:var(--head);line-height:1.35;white-space:nowrap}
+.unitcard.fav .uc-money b{color:#fff}
+.uc-money .due b{color:var(--orange-d)}
+@media (prefers-color-scheme: dark){.uc-money .due b{color:#ffb26b}}
+.unitcard.fav .uc-money .due b{color:#ffd9b3}
+.uc-money span{display:block;color:var(--muted);font-size:11.5px;font-weight:700;line-height:1.55}
+.unitcard.fav .uc-money span{color:#d9f4e4}
 /* ===== احسب شقتك: تحديد المشروع الأول، وأقل وأكبر وحدة في المشروع الرسمي ===== */
 .picker{border:1.5px solid var(--orange-line);
   background:linear-gradient(180deg,var(--orange-tint),var(--card) 150px)}
@@ -730,6 +770,14 @@ nav.tabs button .cnt{display:inline-block}
 .send-secondary .btn{flex:1;min-height:42px;padding:8px 12px;font-size:13.5px;border-radius:12px}
 .sendsteps .btn.secondary{min-height:46px;padding:10px 14px;font-size:14px}
 .sendsteps .btn.tertiary{min-height:42px;padding:8px 12px;font-size:13.5px}
+.tierwarn{background:var(--amber-bg);color:var(--ink);border:1.5px solid var(--orange-line);
+  border-radius:14px;padding:10px 13px;font-weight:800;font-size:13.5px;line-height:1.8;margin-top:12px}
+.tierwarn b{color:var(--orange-d)}
+@media (prefers-color-scheme: dark){.tierwarn b{color:#ffb26b}}
+.send-alt{margin-top:12px;background:var(--chip);border:1.5px dashed var(--orange-line);
+  border-radius:14px;padding:11px 13px}
+.send-alt b{color:var(--head)}
+.send-alt .btn{width:100%;margin-top:8px}
 .savednote{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.8;margin:10px 0 0}
 .savednote b{color:var(--head)}
 .chancekey{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;
@@ -815,7 +863,7 @@ h2.page::after,.herobody h2::after{content:"";display:block;width:86px;height:4p
 .heartbtn.on{border-color:#d81b60;background:#fde7f0}
 .heartbtn.on svg{fill:#d81b60;stroke:#d81b60}
 .heartbtn:active{transform:scale(.88)}
-.uc-heart{margin-inline-start:auto}
+.uc-heart{margin-inline-start:0}
 .unitcard.fav .heartbtn{background:#fff;border-color:#fff}
 .sheetfavrow{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:900;color:var(--head);font-size:15.5px;line-height:1.6}
 .consultfavcard{border:1.5px solid var(--green);background:linear-gradient(180deg,var(--green-bg),var(--card) 140px)}
@@ -932,10 +980,45 @@ h2.page::after,.herobody h2::after{content:"";display:block;width:86px;height:4p
 <div class="overlay" id="overlay"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="noticecard" id="noticeCard" role="status" aria-live="polite">
+<p>حفظنا مفضلتك على جهازك عشان تلاقيها لما ترجع. البيانات دي على جهازك بس، ومش بتتبعت لمسارك إلا لو إنت بعتها.</p>
+<div class="btnrow"><button class="btn navy" id="noticeKeep" type="button">تمام، احفظ</button><button class="btn ghost" id="noticeNoSave" type="button">ما تحفظش</button></div>
+</div>
 <script>
 var PROJECTS = [{"id": "zilal-october", "name": "ظلال أكتوبر", "price": 35900, "units": 128, "city": "أكتوبر", "official": true, "delivery": "30/9/2028", "areas": [114, 138, 139, 147, 149, 150, 152, 154, 160, 161, 163, 223, 227], "dist": [2, 4, 6, 8, 10], "chances": {"100": "عالية — منافسة شديدة", "50": "ملهاش فرصة", "25": "ملهاش فرصة"}, "allTiers": false}, {"id": "zilal-zayed", "name": "ظلال زايد", "price": 38400, "units": 52, "city": "زايد", "official": false, "delivery": "30/11/2028", "areas": [114, 138, 139, 147, 149, 150, 152, 154, 160, 161, 163, 223, 227], "dist": [0, 2, 4, 6, 8, 10], "chances": {"100": "عالية — منافسة شديدة", "50": "ملهاش فرصة", "25": "ملهاش فرصة"}, "allTiers": false}, {"id": "zilal-shorouk", "name": "ظلال الشروق", "price": 34100, "units": 197, "city": "الشروق", "official": false, "delivery": "30/10/2028", "areas": [114, 138, 139, 147, 149, 150, 152, 154, 160, 161, 163, 223, 227], "dist": [0, 2, 4, 6, 8, 10], "chances": {"100": "عالية", "50": "عالية", "25": "ملهاش فرصة"}, "allTiers": false}, {"id": "jannah-newcairo", "name": "جنة القاهرة الجديدة", "price": 27400, "units": 216, "city": "القاهرة الجديدة", "official": false, "delivery": "فوري (جاهز)", "areas": [115, 130], "dist": [0, 2, 4, 6, 8, 10], "chances": {"100": "عالية — منافسة شديدة", "50": "ملهاش فرصة", "25": "ملهاش فرصة"}, "allTiers": false}, {"id": "jannah-zayed", "name": "جنة زايد", "price": 34600, "units": 25, "city": "زايد", "official": true, "delivery": "30/11/2027", "areas": [115, 130], "dist": [2, 4, 6, 8, 10], "chances": {"100": "عالية — منافسة شديدة", "50": "ملهاش فرصة", "25": "ملهاش فرصة"}, "allTiers": false}, {"id": "diyarna-alamein", "name": "ديارنا العلمين", "price": 23900, "units": 531, "city": "العلمين", "official": true, "delivery": "يبدأ 30/3/2028", "areas": [104, 112, 115, 117, 118, 123, 125, 126, 127, 128, 129, 130, 131, 132, 153, 154], "dist": [4, 6, 8], "chances": {"100": "عالية", "50": "عالية", "25": "عالية"}, "allTiers": false}, {"id": "diyarna-damietta", "name": "ديارنا دمياط الجديدة", "price": 24000, "units": 78, "city": "دمياط الجديدة", "official": true, "delivery": "30/12/2027", "areas": [117, 123, 125, 126, 127, 128, 129, 131, 132, 153], "dist": [2, 4, 6], "chances": {"100": "عالية — منافسة شديدة", "50": "ملهاش فرصة", "25": "ملهاش فرصة"}, "allTiers": false}, {"id": "saba-october", "name": "صبا أكتوبر", "price": 22630, "units": 182, "city": "أكتوبر", "official": true, "delivery": "30/3/2027", "areas": [95, 134, 139, 140, 141], "dist": [2, 4, 6, 8], "chances": {"100": "عالية", "50": "عالية", "25": "ملهاش فرصة"}, "allTiers": false}, {"id": "sakan-shorouk", "name": "سكن مصر الشروق", "price": 22000, "units": 120, "city": "الشروق", "official": false, "delivery": "30/3/2027", "areas": [106, 115, 130, 132, 133], "dist": [0, 2, 4, 6, 8], "chances": {"100": "عالية", "50": "عالية", "25": "ملهاش فرصة"}, "allTiers": false}, {"id": "west-view-zayed", "name": "ويست فيو زايد", "price": 30000, "units": 24, "city": "زايد", "official": true, "delivery": "30/12/2027", "areas": [100, 130, 140, 150], "dist": [0.3, 2.3, 2.8, 3.5, 3.8, 4.5, 4.8, 5.5, 5.8, 6.5, 6.8], "chances": {"100": "عالية — منافسة شديدة", "50": "ملهاش فرصة", "25": "ملهاش فرصة"}, "allTiers": false}, {"id": "jade-park", "name": "جايد بارك / الواحة — العاصمة الجديدة", "price": 31500, "units": 84, "city": "العاصمة الجديدة", "official": false, "delivery": "30/12/2027", "areas": [176, 183, 184, 188, 193], "dist": [0, 5, 10, 15], "chances": {"100": "عالية — منافسة شديدة", "50": "ملهاش فرصة", "25": "ملهاش فرصة"}, "allTiers": false}, {"id": "zahia-mansoura", "name": "زاهية المنصورة الجديدة", "price": 28000, "units": 156, "city": "المنصورة الجديدة", "official": false, "delivery": "30/6/2027", "areas": [360, 392, 410, 475, 498, 502, 504], "dist": [0, 5, 10, 15], "chances": {"100": "عالية", "50": "عالية", "25": "متوسطة"}, "allTiers": false}, {"id": "alamein-towers", "name": "أبراج العلمين الشاطئية", "price": 86308, "units": 71, "city": "العلمين", "official": false, "delivery": "30/3/2027", "areas": [215, 217, 279, 285, 297, 304, 319, 347, 348, 350, 359], "dist": [0, 5, 10, 15, 20, 25], "chances": {"100": "عالية", "50": "عالية", "25": "متوسطة"}, "allTiers": false}, {"id": "mazarine-hub", "name": "مازارين هب العلمين (إداري)", "price": 61683, "units": 51, "city": "العلمين", "official": false, "delivery": "31/5/2027", "areas": [57, 75, 82, 85, 90, 94], "dist": [0, 5, 10], "chances": {"100": "عالية", "50": "عالية", "25": "متوسطة"}, "allTiers": false}, {"id": "mazarine-units", "name": "وحدات مازارين العلمين", "price": 34873, "units": 236, "city": "العلمين", "official": false, "delivery": "30/9/2027", "areas": [140, 145, 146, 151, 153, 193, 199, 204, 227, 240, 243, 254, 256, 266, 296, 300, 327, 363, 364, 365, 400, 402], "dist": [0, 5, 10, 15, 20], "chances": {"100": "عالية", "50": "عالية", "25": "متوسطة"}, "allTiers": false}, {"id": "latin-alamein", "name": "الحي اللاتيني العلمين", "price": 29625, "units": 123, "city": "العلمين", "official": false, "delivery": "30/3/2027", "areas": [68, 69, 97, 108, 109, 114, 118, 132.81, 135, 137, 152, 161.26, 166, 175.44, 175.88, 176.3, 180, 205.92, 209.64, 229.89, 230.05], "dist": [0, 5, 10, 15], "chances": {"100": "عالية", "50": "عالية", "25": "متوسطة"}, "allTiers": false}, {"id": "downtown-alamein", "name": "امتداد الداون تاون العلمين", "price": 28574, "units": 100, "city": "العلمين", "official": false, "delivery": "30/3/2027", "areas": [171, 195, 247, 250, 255, 281, 284, 312], "dist": [0, 5, 10, 15], "chances": {"100": "عالية", "50": "عالية", "25": "متوسطة"}, "allTiers": false}, {"id": "madinaty-b", "name": "مدينتي B (B2–B12)", "price": 46175, "units": 1005, "city": "مدينتي", "official": false, "delivery": "فوري (جاهز)", "areas": [100, 139, 160], "dist": [0, 9, 12, 18], "chances": {"100": "", "50": "", "25": ""}, "allTiers": true}, {"id": "madinaty-b15", "name": "مدينتي B15", "price": 48530, "units": 216, "city": "مدينتي", "official": false, "delivery": "فوري (جاهز)", "areas": [96, 100, 101, 108, 111, 131, 137, 141, 142, 144, 147, 150, 155, 157, 173, 178], "dist": [0, 9, 12, 18], "chances": {"100": "", "50": "", "25": ""}, "allTiers": true}, {"id": "marina-8", "name": "مارينا 8 by the lake", "price": 48290, "units": 154, "city": "مارينا", "official": false, "delivery": "30/12/2028", "areas": [172, 179, 195, 196, 214, 219, 220, 256], "dist": [0, 5, 10, 15, 20], "chances": {"100": "عالية", "50": "عالية", "25": "متوسطة"}, "allTiers": false}, {"id": "zilal-obour", "name": "ظلال العبور", "price": 33200, "units": 130, "city": "العبور", "official": false, "delivery": "30/9/2028", "areas": [114, 138, 139, 147, 149, 150, 152, 154, 160, 161, 163, 223, 227], "dist": [0, 2, 4, 6, 8, 10], "chances": {"100": "عالية — منافسة شديدة", "50": "ملهاش فرصة", "25": "ملهاش فرصة"}, "allTiers": false}];
 var FAV_UNITS = {"west-view-zayed": [[27, 1, 0, 100, 70, "غرفتان", 2.3, 30690.0, 3713490, "WEV-B-27-B-0-1"], [27, 2, 0, 150, 101, "3 غرف", 4.5, 31350.0, 5647702, "WEV-B-27-B-0-2"], [27, 3, 0, 150, 64, "3 غرف", 3.5, 31050.0, 5253660, "WEV-B-27-B-0-3"], [27, 4, 0, 130, 48, "3 غرف", 0.3, 30090.0, 4344996, "WEV-B-27-B-0-4"], [27, 1, 1, 130, 0, "3 غرف", 5.8, 31740.0, 4126200, "WEV-B-27-B-1-1"], [27, 2, 1, 140, 0, "3 غرف", 5.5, 31650.0, 4431000, "WEV-B-27-B-1-2"], [27, 3, 1, 140, 0, "3 غرف", 4.5, 31350.0, 4389000, "WEV-B-27-B-1-3"], [27, 4, 1, 130, 0, "3 غرف", 3.8, 31140.0, 4048200, "WEV-B-27-B-1-4"], [27, 1, 2, 130, 0, "3 غرف", 6.8, 32040.0, 4165200, "WEV-B-27-B-2-1"], [27, 2, 2, 140, 0, "3 غرف", 6.5, 31950.0, 4473000, "WEV-B-27-B-2-2"], [27, 3, 2, 140, 0, "3 غرف", 5.5, 31650.0, 4431000, "WEV-B-27-B-2-3"], [27, 4, 2, 130, 0, "3 غرف", 4.8, 31440.0, 4087200, "WEV-B-27-B-2-4"], [27, 1, 3, 130, 0, "3 غرف", 6.8, 32040.0, 4165200, "WEV-B-27-B-3-1"], [27, 2, 3, 140, 0, "3 غرف", 6.5, 31950.0, 4473000, "WEV-B-27-B-3-2"], [27, 3, 3, 140, 0, "3 غرف", 5.5, 31650.0, 4431000, "WEV-B-27-B-3-3"], [27, 4, 3, 130, 0, "3 غرف", 4.8, 31440.0, 4087200, "WEV-B-27-B-3-4"], [27, 1, 4, 130, 0, "3 غرف", 5.8, 31740.0, 4126200, "WEV-B-27-B-4-1"], [27, 2, 4, 140, 0, "3 غرف", 5.5, 31650.0, 4431000, "WEV-B-27-B-4-2"], [27, 3, 4, 140, 0, "3 غرف", 4.5, 31350.0, 4389000, "WEV-B-27-B-4-3"], [27, 4, 4, 130, 0, "3 غرف", 3.8, 31140.0, 4048200, "WEV-B-27-B-4-4"], [27, 1, 6, 130, 0, "3 غرف", 4.8, 31440.0, 4087200, "WEV-B-27-B-5-1"], [27, 2, 6, 140, 0, "3 غرف", 4.5, 31350.0, 4389000, "WEV-B-27-B-5-2"], [27, 3, 6, 140, 0, "3 غرف", 3.5, 31050.0, 4347000, "WEV-B-27-B-5-3"], [27, 4, 6, 130, 0, "3 غرف", 2.8, 30840.0, 4009200, "WEV-B-27-B-5-4"]], "saba-october": [[1, 1, 0, 140, 0, "3 غرف", 6.0, 23987.8, 3358292, "126/1/1"], [1, 2, 0, 139, 0, "3 غرف", 6.0, 23987.8, 3334304, "126/1/2"], [1, 3, 0, 139, 0, "3 غرف", 4.0, 23535.2, 3271393, "126/1/3"], [1, 4, 0, 95, 0, "غرفتان", 6.0, 23987.8, 2278841, "126/1/4"], [1, 5, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/1/5"], [1, 6, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/1/6"], [1, 7, 1, 134, 0, "3 غرف", 6.0, 23987.8, 3214365, "126/1/7"], [1, 8, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/1/8"], [1, 9, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/1/9"], [1, 10, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/1/10"], [1, 11, 2, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/1/11"], [1, 12, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/1/12"], [1, 13, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/1/13"], [1, 14, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/1/14"], [1, 15, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/1/15"], [1, 16, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/1/16"], [1, 17, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/1/17"], [1, 18, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/1/18"], [1, 19, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/1/19"], [1, 20, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/1/20"], [1, 21, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/1/21"], [1, 22, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/1/22"], [1, 23, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/1/23"], [1, 24, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/1/24"], [2, 1, 0, 140, 0, "3 غرف", 4.0, 23535.2, 3294928, "126/2/1"], [2, 2, 0, 139, 0, "3 غرف", 6.0, 23987.8, 3334304, "126/2/2"], [2, 3, 0, 139, 0, "3 غرف", 4.0, 23535.2, 3271393, "126/2/3"], [2, 4, 0, 95, 0, "غرفتان", 2.0, 23082.6, 2192847, "126/2/4"], [2, 5, 1, 134, 0, "3 غرف", 6.0, 23987.8, 3214365, "126/2/5"], [2, 6, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/2/6"], [2, 7, 1, 134, 0, "3 غرف", 6.0, 23987.8, 3214365, "126/2/7"], [2, 8, 1, 134, 0, "3 غرف", 4.0, 23535.2, 3153717, "126/2/8"], [2, 9, 2, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/2/9"], [2, 10, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/2/10"], [2, 11, 2, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/2/11"], [2, 12, 2, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/2/12"], [2, 13, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/2/13"], [2, 14, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/2/14"], [2, 15, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/2/15"], [2, 16, 3, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/2/16"], [2, 17, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/2/17"], [2, 18, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/2/18"], [2, 19, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/2/19"], [2, 20, 4, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/2/20"], [2, 21, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/2/21"], [2, 22, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/2/22"], [2, 23, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/2/23"], [2, 24, 6, 141, 0, "3 غرف", 2.0, 23082.6, 3254647, "126/2/24"], [3, 1, 0, 140, 0, "3 غرف", 6.0, 23987.8, 3358292, "126/3/1"], [3, 2, 0, 139, 0, "3 غرف", 6.0, 23987.8, 3334304, "126/3/2"], [3, 3, 0, 139, 0, "3 غرف", 4.0, 23535.2, 3271393, "126/3/3"], [3, 4, 0, 95, 0, "غرفتان", 2.0, 23082.6, 2192847, "126/3/4"], [3, 5, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/3/5"], [3, 6, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/3/6"], [3, 7, 1, 134, 0, "3 غرف", 6.0, 23987.8, 3214365, "126/3/7"], [3, 8, 1, 134, 0, "3 غرف", 4.0, 23535.2, 3153717, "126/3/8"], [3, 9, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/3/9"], [3, 10, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/3/10"], [3, 11, 2, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/3/11"], [3, 12, 2, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/3/12"], [3, 13, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/3/13"], [3, 14, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/3/14"], [3, 15, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/3/15"], [3, 16, 3, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/3/16"], [3, 17, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/3/17"], [3, 18, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/3/18"], [3, 19, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/3/19"], [3, 20, 4, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/3/20"], [3, 21, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/3/21"], [3, 22, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/3/22"], [3, 23, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/3/23"], [3, 24, 6, 141, 0, "3 غرف", 2.0, 23082.6, 3254647, "126/3/24"], [5, 1, 0, 140, 0, "3 غرف", 4.0, 23535.2, 3294928, "126/5/1"], [5, 2, 0, 139, 0, "3 غرف", 6.0, 23987.8, 3334304, "126/5/2"], [5, 3, 0, 139, 0, "3 غرف", 4.0, 23535.2, 3271393, "126/5/3"], [5, 4, 0, 95, 0, "غرفتان", 2.0, 23082.6, 2192847, "126/5/4"], [5, 5, 1, 134, 0, "3 غرف", 6.0, 23987.8, 3214365, "126/5/5"], [5, 6, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/5/6"], [5, 7, 1, 134, 0, "3 غرف", 6.0, 23987.8, 3214365, "126/5/7"], [5, 8, 1, 134, 0, "3 غرف", 4.0, 23535.2, 3153717, "126/5/8"], [5, 9, 2, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/5/9"], [5, 10, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/5/10"], [5, 11, 2, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/5/11"], [5, 12, 2, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/5/12"], [5, 13, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/5/13"], [5, 14, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/5/14"], [5, 15, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/5/15"], [5, 16, 3, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/5/16"], [5, 17, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/5/17"], [5, 18, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/5/18"], [5, 19, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/5/19"], [5, 20, 4, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/5/20"], [5, 21, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/5/21"], [5, 22, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/5/22"], [5, 23, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/5/23"], [5, 24, 6, 141, 0, "3 غرف", 2.0, 23082.6, 3254647, "126/5/24"], [6, 1, 0, 140, 0, "3 غرف", 6.0, 23987.8, 3358292, "126/6/1"], [6, 2, 0, 139, 0, "3 غرف", 6.0, 23987.8, 3334304, "126/6/2"], [6, 3, 0, 139, 0, "3 غرف", 4.0, 23535.2, 3271393, "126/6/3"], [6, 4, 0, 95, 0, "غرفتان", 2.0, 23082.6, 2192847, "126/6/4"], [6, 5, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/6/5"], [6, 6, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/6/6"], [6, 7, 1, 134, 0, "3 غرف", 6.0, 23987.8, 3214365, "126/6/7"], [6, 8, 1, 134, 0, "3 غرف", 4.0, 23535.2, 3153717, "126/6/8"], [6, 9, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/6/9"], [6, 10, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/6/10"], [6, 11, 2, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/6/11"], [6, 12, 2, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/6/12"], [6, 13, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/6/13"], [6, 14, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/6/14"], [6, 15, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/6/15"], [6, 16, 3, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/6/16"], [6, 17, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/6/17"], [6, 18, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/6/18"], [6, 19, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/6/19"], [6, 20, 4, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/6/20"], [6, 21, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/6/21"], [6, 22, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/6/22"], [6, 23, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/6/23"], [6, 24, 6, 141, 0, "3 غرف", 2.0, 23082.6, 3254647, "126/6/24"], [8, 1, 0, 140, 0, "3 غرف", 6.0, 23987.8, 3358292, "126/8/1"], [8, 2, 0, 139, 0, "3 غرف", 6.0, 23987.8, 3334304, "126/8/2"], [8, 3, 0, 139, 0, "3 غرف", 6.0, 23987.8, 3334304, "126/8/3"], [8, 4, 0, 95, 0, "غرفتان", 4.0, 23535.2, 2235844, "126/8/4"], [8, 5, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/8/5"], [8, 16, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/8/16"], [8, 17, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/8/17"], [8, 18, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/8/18"], [8, 19, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/8/19"], [8, 20, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/8/20"], [8, 21, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/8/21"], [8, 22, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/8/22"], [8, 23, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/8/23"], [8, 24, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/8/24"], [11, 1, 0, 140, 0, "3 غرف", 4.0, 23535.2, 3294928, "126/11/1"], [11, 2, 0, 139, 0, "3 غرف", 6.0, 23987.8, 3334304, "126/11/2"], [11, 3, 0, 139, 0, "3 غرف", 6.0, 23987.8, 3334304, "126/11/3"], [11, 4, 0, 95, 0, "غرفتان", 6.0, 23987.8, 2278841, "126/11/4"], [11, 5, 1, 134, 0, "3 غرف", 6.0, 23987.8, 3214365, "126/11/5"], [11, 6, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/11/6"], [11, 7, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/11/7"], [11, 8, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/11/8"], [11, 9, 2, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/11/9"], [11, 10, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/11/10"], [11, 11, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/11/11"], [11, 12, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/11/12"], [11, 13, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/11/13"], [11, 14, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/11/14"], [11, 15, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/11/15"], [11, 16, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/11/16"], [11, 17, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/11/17"], [11, 18, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/11/18"], [11, 19, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/11/19"], [11, 20, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/11/20"], [11, 21, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/11/21"], [11, 22, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/11/22"], [11, 23, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/11/23"], [11, 24, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/11/24"], [15, 1, 0, 140, 0, "3 غرف", 4.0, 23535.2, 3294928, "126/15/1"], [15, 2, 0, 139, 0, "3 غرف", 6.0, 23987.8, 3334304, "126/15/2"], [15, 3, 0, 139, 0, "3 غرف", 4.0, 23535.2, 3271393, "126/15/3"], [15, 4, 0, 95, 0, "غرفتان", 2.0, 23082.6, 2192847, "126/15/4"], [15, 5, 1, 134, 0, "3 غرف", 6.0, 23987.8, 3214365, "126/15/5"], [15, 6, 1, 134, 0, "3 غرف", 8.0, 24440.4, 3275014, "126/15/6"], [15, 7, 1, 134, 0, "3 غرف", 6.0, 23987.8, 3214365, "126/15/7"], [15, 8, 1, 134, 0, "3 غرف", 4.0, 23535.2, 3153717, "126/15/8"], [15, 9, 2, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/15/9"], [15, 10, 2, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/15/10"], [15, 11, 2, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/15/11"], [15, 12, 2, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/15/12"], [15, 13, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/15/13"], [15, 14, 3, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/15/14"], [15, 15, 3, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/15/15"], [15, 16, 3, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/15/16"], [15, 17, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/15/17"], [15, 18, 4, 141, 0, "3 غرف", 8.0, 24440.4, 3446096, "126/15/18"], [15, 19, 4, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/15/19"], [15, 20, 4, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/15/20"], [15, 21, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/15/21"], [15, 22, 6, 141, 0, "3 غرف", 6.0, 23987.8, 3382280, "126/15/22"], [15, 23, 6, 141, 0, "3 غرف", 4.0, 23535.2, 3318463, "126/15/23"], [15, 24, 6, 141, 0, "3 غرف", 2.0, 23082.6, 3254647, "126/15/24"]], "zilal-october": [[42, 1, 0, 114, 0, "غرفتان", 4.0, 37336.0, 4256304, "126A/42/1"], [42, 2, 0, 154, 0, "3 غرف", 6.0, 38054.0, 5860316, "126A/42/2"], [42, 3, 0, 139, 0, "3 غرف", 4.0, 37336.0, 5189704, "126A/42/3"], [42, 4, 0, 138, 0, "3 غرف", 2.0, 36618.0, 5053284, "126A/42/4"], [42, 5, 1, 160, 0, "3 غرف", 6.0, 38054.0, 6088640, "126A/42/5"], [42, 6, 1, 160, 0, "3 غرف", 8.0, 38772.0, 6203520, "126A/42/6"], [42, 7, 1, 149, 0, "3 غرف", 6.0, 38054.0, 5670046, "126A/42/7"], [42, 8, 1, 149, 0, "3 غرف", 4.0, 37336.0, 5563064, "126A/42/8"], [42, 9, 2, 160, 0, "3 غرف", 6.0, 38054.0, 6088640, "126A/42/9"], [42, 10, 2, 160, 0, "3 غرف", 8.0, 38772.0, 6203520, "126A/42/10"], [42, 11, 2, 147, 0, "3 غرف", 6.0, 38054.0, 5593938, "126A/42/11"], [42, 12, 2, 147, 0, "3 غرف", 4.0, 37336.0, 5488392, "126A/42/12"], [42, 13, 3, 161, 0, "3 غرف", 6.0, 38054.0, 6126694, "126A/42/13"], [42, 14, 3, 161, 0, "3 غرف", 8.0, 38772.0, 6242292, "126A/42/14"], [42, 15, 3, 150, 0, "3 غرف", 6.0, 38054.0, 5708100, "126A/42/15"], [42, 16, 3, 150, 0, "3 غرف", 4.0, 37336.0, 5600400, "126A/42/16"], [42, 17, 4, 161, 0, "3 غرف", 6.0, 38054.0, 6126694, "126A/42/17"], [42, 18, 4, 161, 0, "3 غرف", 8.0, 38772.0, 6242292, "126A/42/18"], [42, 19, 4, 152, 0, "3 غرف", 6.0, 38054.0, 5784208, "126A/42/19"], [42, 20, 4, 152, 0, "3 غرف", 4.0, 37336.0, 5675072, "126A/42/20"], [42, 21, 5, 163, 0, "3 غرف", 6.0, 38054.0, 6202802, "126A/42/21"], [42, 22, 5, 163, 0, "3 غرف", 8.0, 38772.0, 6319836, "126A/42/22"], [42, 23, 5, 149, 0, "3 غرف", 6.0, 38054.0, 5670046, "126A/42/23"], [42, 24, 5, 149, 0, "3 غرف", 4.0, 37336.0, 5563064, "126A/42/24"], [42, 25, 7, 223, 101, "3 غرف نوم + معيشة", 6.0, 38054.0, 10407769, "126A/42/25"], [42, 26, 7, 227, 101, "3 غرف نوم + معيشة", 4.0, 37336.0, 10360740, "126A/42/26"], [43, 1, 0, 114, 0, "غرفتان", 6.0, 38054.0, 4338156, "126A/43/1"], [43, 2, 0, 154, 0, "3 غرف", 8.0, 38772.0, 5970888, "126A/43/2"], [43, 3, 0, 139, 0, "3 غرف", 6.0, 38054.0, 5289506, "126A/43/3"], [43, 4, 0, 138, 0, "3 غرف", 2.0, 36618.0, 5053284, "126A/43/4"], [43, 5, 1, 160, 0, "3 غرف", 8.0, 38772.0, 6203520, "126A/43/5"], [43, 6, 1, 160, 0, "3 غرف", 10.0, 39490.0, 6318400, "126A/43/6"], [43, 7, 1, 149, 0, "3 غرف", 8.0, 38772.0, 5777028, "126A/43/7"], [43, 8, 1, 149, 0, "3 غرف", 4.0, 37336.0, 5563064, "126A/43/8"], [43, 9, 2, 160, 0, "3 غرف", 8.0, 38772.0, 6203520, "126A/43/9"], [43, 10, 2, 160, 0, "3 غرف", 10.0, 39490.0, 6318400, "126A/43/10"], [43, 11, 2, 147, 0, "3 غرف", 8.0, 38772.0, 5699484, "126A/43/11"], [43, 12, 2, 147, 0, "3 غرف", 4.0, 37336.0, 5488392, "126A/43/12"], [43, 13, 3, 161, 0, "3 غرف", 8.0, 38772.0, 6242292, "126A/43/13"], [43, 14, 3, 161, 0, "3 غرف", 10.0, 39490.0, 6357890, "126A/43/14"], [43, 15, 3, 150, 0, "3 غرف", 8.0, 38772.0, 5815800, "126A/43/15"], [43, 16, 3, 150, 0, "3 غرف", 4.0, 37336.0, 5600400, "126A/43/16"], [43, 17, 4, 161, 0, "3 غرف", 8.0, 38772.0, 6242292, "126A/43/17"], [43, 18, 4, 161, 0, "3 غرف", 10.0, 39490.0, 6357890, "126A/43/18"], [43, 19, 4, 152, 0, "3 غرف", 8.0, 38772.0, 5893344, "126A/43/19"], [43, 20, 4, 152, 0, "3 غرف", 4.0, 37336.0, 5675072, "126A/43/20"], [43, 21, 5, 163, 0, "3 غرف", 8.0, 38772.0, 6319836, "126A/43/21"], [43, 22, 5, 163, 0, "3 غرف", 10.0, 39490.0, 6436870, "126A/43/22"], [43, 23, 5, 149, 0, "3 غرف", 8.0, 38772.0, 5777028, "126A/43/23"], [43, 24, 5, 149, 0, "3 غرف", 4.0, 37336.0, 5563064, "126A/43/24"], [43, 25, 7, 223, 101, "3 غرف نوم + معيشة", 8.0, 38772.0, 10604142, "126A/43/25"], [43, 26, 7, 227, 101, "3 غرف نوم + معيشة", 6.0, 38054.0, 10559985, "126A/43/26"], [44, 1, 0, 114, 0, "غرفتان", 4.0, 37336.0, 4256304, "126A/44/1"], [44, 2, 0, 154, 0, "3 غرف", 8.0, 38772.0, 5970888, "126A/44/2"], [44, 3, 0, 139, 0, "3 غرف", 6.0, 38054.0, 5289506, "126A/44/3"], [44, 4, 0, 138, 0, "3 غرف", 2.0, 36618.0, 5053284, "126A/44/4"], [44, 5, 1, 160, 0, "3 غرف", 6.0, 38054.0, 6088640, "126A/44/5"], [44, 6, 1, 160, 0, "3 غرف", 10.0, 39490.0, 6318400, "126A/44/6"], [44, 7, 1, 149, 0, "3 غرف", 8.0, 38772.0, 5777028, "126A/44/7"], [44, 8, 1, 149, 0, "3 غرف", 4.0, 37336.0, 5563064, "126A/44/8"], [44, 9, 2, 160, 0, "3 غرف", 6.0, 38054.0, 6088640, "126A/44/9"], [44, 10, 2, 160, 0, "3 غرف", 10.0, 39490.0, 6318400, "126A/44/10"], [44, 11, 2, 147, 0, "3 غرف", 8.0, 38772.0, 5699484, "126A/44/11"], [44, 12, 2, 147, 0, "3 غرف", 4.0, 37336.0, 5488392, "126A/44/12"], [44, 13, 3, 161, 0, "3 غرف", 6.0, 38054.0, 6126694, "126A/44/13"], [44, 14, 3, 161, 0, "3 غرف", 10.0, 39490.0, 6357890, "126A/44/14"], [44, 15, 3, 150, 0, "3 غرف", 8.0, 38772.0, 5815800, "126A/44/15"], [44, 16, 3, 150, 0, "3 غرف", 4.0, 37336.0, 5600400, "126A/44/16"], [44, 17, 4, 161, 0, "3 غرف", 6.0, 38054.0, 6126694, "126A/44/17"], [44, 18, 4, 161, 0, "3 غرف", 10.0, 39490.0, 6357890, "126A/44/18"], [44, 19, 4, 152, 0, "3 غرف", 8.0, 38772.0, 5893344, "126A/44/19"], [44, 20, 4, 152, 0, "3 غرف", 4.0, 37336.0, 5675072, "126A/44/20"], [44, 21, 5, 163, 0, "3 غرف", 6.0, 38054.0, 6202802, "126A/44/21"], [44, 22, 5, 163, 0, "3 غرف", 10.0, 39490.0, 6436870, "126A/44/22"], [44, 23, 5, 149, 0, "3 غرف", 8.0, 38772.0, 5777028, "126A/44/23"], [44, 24, 5, 149, 0, "3 غرف", 4.0, 37336.0, 5563064, "126A/44/24"], [44, 25, 7, 223, 101, "3 غرف نوم + معيشة", 8.0, 38772.0, 10604142, "126A/44/25"], [44, 26, 7, 227, 101, "3 غرف نوم + معيشة", 6.0, 38054.0, 10559985, "126A/44/26"], [45, 1, 0, 114, 0, "غرفتان", 6.0, 38054.0, 4338156, "126A/45/1"], [45, 2, 0, 154, 0, "3 غرف", 8.0, 38772.0, 5970888, "126A/45/2"], [45, 3, 0, 139, 0, "3 غرف", 6.0, 38054.0, 5289506, "126A/45/3"], [45, 4, 0, 138, 0, "3 غرف", 2.0, 36618.0, 5053284, "126A/45/4"], [45, 5, 1, 160, 0, "3 غرف", 8.0, 38772.0, 6203520, "126A/45/5"], [45, 6, 1, 160, 0, "3 غرف", 10.0, 39490.0, 6318400, "126A/45/6"], [45, 7, 1, 149, 0, "3 غرف", 8.0, 38772.0, 5777028, "126A/45/7"], [45, 8, 1, 149, 0, "3 غرف", 4.0, 37336.0, 5563064, "126A/45/8"], [45, 9, 2, 160, 0, "3 غرف", 8.0, 38772.0, 6203520, "126A/45/9"], [45, 10, 2, 160, 0, "3 غرف", 10.0, 39490.0, 6318400, "126A/45/10"], [45, 11, 2, 147, 0, "3 غرف", 8.0, 38772.0, 5699484, "126A/45/11"], [45, 12, 2, 147, 0, "3 غرف", 4.0, 37336.0, 5488392, "126A/45/12"], [45, 13, 3, 161, 0, "3 غرف", 8.0, 38772.0, 6242292, "126A/45/13"], [45, 14, 3, 161, 0, "3 غرف", 10.0, 39490.0, 6357890, "126A/45/14"], [45, 15, 3, 150, 0, "3 غرف", 8.0, 38772.0, 5815800, "126A/45/15"], [45, 16, 3, 150, 0, "3 غرف", 4.0, 37336.0, 5600400, "126A/45/16"], [45, 17, 4, 161, 0, "3 غرف", 8.0, 38772.0, 6242292, "126A/45/17"], [45, 18, 4, 161, 0, "3 غرف", 10.0, 39490.0, 6357890, "126A/45/18"], [45, 19, 4, 152, 0, "3 غرف", 8.0, 38772.0, 5893344, "126A/45/19"], [45, 20, 4, 152, 0, "3 غرف", 4.0, 37336.0, 5675072, "126A/45/20"], [45, 21, 5, 163, 0, "3 غرف", 8.0, 38772.0, 6319836, "126A/45/21"], [45, 22, 5, 163, 0, "3 غرف", 10.0, 39490.0, 6436870, "126A/45/22"], [45, 23, 5, 149, 0, "3 غرف", 8.0, 38772.0, 5777028, "126A/45/23"], [45, 24, 5, 149, 0, "3 غرف", 4.0, 37336.0, 5563064, "126A/45/24"], [45, 25, 7, 223, 101, "3 غرف نوم + معيشة", 8.0, 38772.0, 10604142, "126A/45/25"], [45, 26, 7, 227, 101, "3 غرف نوم + معيشة", 6.0, 38054.0, 10559985, "126A/45/26"], [46, 1, 0, 114, 0, "غرفتان", 4.0, 37336.0, 4256304, "126A/46/1"], [46, 2, 0, 154, 0, "3 غرف", 8.0, 38772.0, 5970888, "126A/46/2"], [46, 3, 0, 139, 0, "3 غرف", 6.0, 38054.0, 5289506, "126A/46/3"], [46, 4, 0, 138, 0, "3 غرف", 2.0, 36618.0, 5053284, "126A/46/4"], [46, 5, 1, 160, 0, "3 غرف", 6.0, 38054.0, 6088640, "126A/46/5"], [46, 6, 1, 160, 0, "3 غرف", 10.0, 39490.0, 6318400, "126A/46/6"], [46, 7, 1, 149, 0, "3 غرف", 8.0, 38772.0, 5777028, "126A/46/7"], [46, 8, 1, 149, 0, "3 غرف", 4.0, 37336.0, 5563064, "126A/46/8"], [46, 9, 2, 160, 0, "3 غرف", 6.0, 38054.0, 6088640, "126A/46/9"], [46, 10, 2, 160, 0, "3 غرف", 10.0, 39490.0, 6318400, "126A/46/10"], [46, 11, 2, 147, 0, "3 غرف", 8.0, 38772.0, 5699484, "126A/46/11"], [46, 12, 2, 147, 0, "3 غرف", 4.0, 37336.0, 5488392, "126A/46/12"], [46, 13, 3, 161, 0, "3 غرف", 6.0, 38054.0, 6126694, "126A/46/13"], [46, 14, 3, 161, 0, "3 غرف", 10.0, 39490.0, 6357890, "126A/46/14"], [46, 15, 3, 150, 0, "3 غرف", 8.0, 38772.0, 5815800, "126A/46/15"], [46, 16, 3, 150, 0, "3 غرف", 4.0, 37336.0, 5600400, "126A/46/16"], [46, 17, 4, 161, 0, "3 غرف", 6.0, 38054.0, 6126694, "126A/46/17"], [46, 18, 4, 161, 0, "3 غرف", 10.0, 39490.0, 6357890, "126A/46/18"], [46, 19, 4, 152, 0, "3 غرف", 8.0, 38772.0, 5893344, "126A/46/19"], [46, 20, 4, 152, 0, "3 غرف", 4.0, 37336.0, 5675072, "126A/46/20"], [46, 21, 5, 163, 0, "3 غرف", 6.0, 38054.0, 6202802, "126A/46/21"], [46, 22, 5, 163, 0, "3 غرف", 10.0, 39490.0, 6436870, "126A/46/22"], [46, 23, 5, 149, 0, "3 غرف", 8.0, 38772.0, 5777028, "126A/46/23"], [46, 24, 5, 149, 0, "3 غرف", 4.0, 37336.0, 5563064, "126A/46/24"]], "diyarna-damietta": [[35, 1, 0, 117, 0, "3 غرف", 4.0, 24960.0, 2920320, "112A/35/1"], [35, 2, 0, 129, 0, "3 غرف", 2.0, 24480.0, 3157920, "112A/35/2"], [35, 3, 0, 129, 0, "3 غرف", 4.0, 24960.0, 3219840, "112A/35/3"], [35, 4, 0, 117, 0, "3 غرف", 4.0, 24960.0, 2920320, "112A/35/4"], [35, 5, 1, 123, 0, "3 غرف", 6.0, 25440.0, 3129120, "112A/35/5"], [35, 6, 1, 129, 0, "3 غرف", 4.0, 24960.0, 3219840, "112A/35/6"], [35, 7, 1, 129, 0, "3 غرف", 6.0, 25440.0, 3281760, "112A/35/7"], [35, 8, 1, 123, 0, "3 غرف", 6.0, 25440.0, 3129120, "112A/35/8"], [35, 9, 2, 123, 0, "3 غرف", 6.0, 25440.0, 3129120, "112A/35/9"], [35, 10, 2, 129, 0, "3 غرف", 4.0, 24960.0, 3219840, "112A/35/10"], [35, 11, 2, 129, 0, "3 غرف", 6.0, 25440.0, 3281760, "112A/35/11"], [35, 12, 2, 123, 0, "3 غرف", 6.0, 25440.0, 3129120, "112A/35/12"], [35, 13, 3, 125, 0, "3 غرف", 6.0, 25440.0, 3180000, "112A/35/13"], [35, 14, 3, 131, 0, "3 غرف", 4.0, 24960.0, 3269760, "112A/35/14"], [35, 15, 3, 131, 0, "3 غرف", 6.0, 25440.0, 3332640, "112A/35/15"], [35, 16, 3, 127, 0, "3 غرف", 6.0, 25440.0, 3230880, "112A/35/16"], [35, 17, 4, 125, 0, "3 غرف", 6.0, 25440.0, 3180000, "112A/35/17"], [35, 18, 4, 131, 0, "3 غرف", 4.0, 24960.0, 3269760, "112A/35/18"], [35, 19, 4, 131, 0, "3 غرف", 6.0, 25440.0, 3332640, "112A/35/19"], [35, 20, 4, 127, 0, "3 غرف", 6.0, 25440.0, 3230880, "112A/35/20"], [35, 21, 5, 126, 0, "3 غرف", 4.0, 24960.0, 3144960, "112A/35/21"], [35, 22, 5, 132, 0, "3 غرف", 4.0, 24960.0, 3294720, "112A/35/22"], [35, 23, 5, 132, 0, "3 غرف", 6.0, 25440.0, 3358080, "112A/35/23"], [35, 24, 5, 128, 0, "3 غرف", 4.0, 24960.0, 3194880, "112A/35/24"], [35, 25, 7, 153, 104, "3 غرف", 2.0, 24480.0, 5018400, "112A/35/25"], [35, 26, 7, 153, 111, "3 غرف", 4.0, 24960.0, 5204160, "112A/35/26"], [36, 1, 0, 117, 0, "3 غرف", 2.0, 24480.0, 2864160, "112A/36/1"], [36, 2, 0, 129, 0, "3 غرف", 4.0, 24960.0, 3219840, "112A/36/2"], [36, 3, 0, 129, 0, "3 غرف", 4.0, 24960.0, 3219840, "112A/36/3"], [36, 4, 0, 117, 0, "3 غرف", 2.0, 24480.0, 2864160, "112A/36/4"], [36, 5, 1, 123, 0, "3 غرف", 4.0, 24960.0, 3070080, "112A/36/5"], [36, 6, 1, 129, 0, "3 غرف", 6.0, 25440.0, 3281760, "112A/36/6"], [36, 7, 1, 129, 0, "3 غرف", 6.0, 25440.0, 3281760, "112A/36/7"], [36, 8, 1, 123, 0, "3 غرف", 4.0, 24960.0, 3070080, "112A/36/8"], [36, 9, 2, 123, 0, "3 غرف", 4.0, 24960.0, 3070080, "112A/36/9"], [36, 10, 2, 129, 0, "3 غرف", 6.0, 25440.0, 3281760, "112A/36/10"], [36, 11, 2, 129, 0, "3 غرف", 6.0, 25440.0, 3281760, "112A/36/11"], [36, 12, 2, 123, 0, "3 غرف", 4.0, 24960.0, 3070080, "112A/36/12"], [36, 13, 3, 125, 0, "3 غرف", 4.0, 24960.0, 3120000, "112A/36/13"], [36, 14, 3, 131, 0, "3 غرف", 6.0, 25440.0, 3332640, "112A/36/14"], [36, 15, 3, 131, 0, "3 غرف", 6.0, 25440.0, 3332640, "112A/36/15"], [36, 16, 3, 127, 0, "3 غرف", 4.0, 24960.0, 3169920, "112A/36/16"], [36, 17, 4, 125, 0, "3 غرف", 4.0, 24960.0, 3120000, "112A/36/17"], [36, 18, 4, 131, 0, "3 غرف", 6.0, 25440.0, 3332640, "112A/36/18"], [36, 19, 4, 131, 0, "3 غرف", 6.0, 25440.0, 3332640, "112A/36/19"], [36, 20, 4, 127, 0, "3 غرف", 4.0, 24960.0, 3169920, "112A/36/20"], [36, 21, 5, 126, 0, "3 غرف", 2.0, 24480.0, 3084480, "112A/36/21"], [36, 22, 5, 132, 0, "3 غرف", 6.0, 25440.0, 3358080, "112A/36/22"], [36, 23, 5, 132, 0, "3 غرف", 6.0, 25440.0, 3358080, "112A/36/23"], [36, 24, 5, 128, 0, "3 غرف", 2.0, 24480.0, 3133440, "112A/36/24"], [36, 25, 7, 153, 104, "3 غرف", 4.0, 24960.0, 5116800, "112A/36/25"], [36, 26, 7, 153, 111, "3 غرف", 4.0, 24960.0, 5204160, "112A/36/26"], [37, 1, 0, 117, 0, "3 غرف", 4.0, 24960.0, 2920320, "112A/37/1"], [37, 2, 0, 129, 0, "3 غرف", 4.0, 24960.0, 3219840, "112A/37/2"], [37, 3, 0, 129, 0, "3 غرف", 2.0, 24480.0, 3157920, "112A/37/3"], [37, 4, 0, 117, 0, "3 غرف", 4.0, 24960.0, 2920320, "112A/37/4"], [37, 5, 1, 123, 0, "3 غرف", 6.0, 25440.0, 3129120, "112A/37/5"], [37, 6, 1, 129, 0, "3 غرف", 6.0, 25440.0, 3281760, "112A/37/6"], [37, 7, 1, 129, 0, "3 غرف", 4.0, 24960.0, 3219840, "112A/37/7"], [37, 8, 1, 123, 0, "3 غرف", 6.0, 25440.0, 3129120, "112A/37/8"], [37, 9, 2, 123, 0, "3 غرف", 6.0, 25440.0, 3129120, "112A/37/9"], [37, 10, 2, 129, 0, "3 غرف", 6.0, 25440.0, 3281760, "112A/37/10"], [37, 11, 2, 129, 0, "3 غرف", 4.0, 24960.0, 3219840, "112A/37/11"], [37, 12, 2, 123, 0, "3 غرف", 6.0, 25440.0, 3129120, "112A/37/12"], [37, 13, 3, 125, 0, "3 غرف", 6.0, 25440.0, 3180000, "112A/37/13"], [37, 14, 3, 131, 0, "3 غرف", 6.0, 25440.0, 3332640, "112A/37/14"], [37, 15, 3, 131, 0, "3 غرف", 4.0, 24960.0, 3269760, "112A/37/15"], [37, 16, 3, 127, 0, "3 غرف", 6.0, 25440.0, 3230880, "112A/37/16"], [37, 17, 4, 125, 0, "3 غرف", 6.0, 25440.0, 3180000, "112A/37/17"], [37, 18, 4, 131, 0, "3 غرف", 6.0, 25440.0, 3332640, "112A/37/18"], [37, 19, 4, 131, 0, "3 غرف", 4.0, 24960.0, 3269760, "112A/37/19"], [37, 20, 4, 127, 0, "3 غرف", 6.0, 25440.0, 3230880, "112A/37/20"], [37, 21, 5, 126, 0, "3 غرف", 4.0, 24960.0, 3144960, "112A/37/21"], [37, 22, 5, 132, 0, "3 غرف", 6.0, 25440.0, 3358080, "112A/37/22"], [37, 23, 5, 132, 0, "3 غرف", 4.0, 24960.0, 3294720, "112A/37/23"], [37, 24, 5, 128, 0, "3 غرف", 4.0, 24960.0, 3194880, "112A/37/24"], [37, 25, 7, 153, 104, "3 غرف", 4.0, 24960.0, 5116800, "112A/37/25"], [37, 26, 7, 153, 111, "3 غرف", 2.0, 24480.0, 5104080, "112A/37/26"]], "jannah-zayed": [[117, 12, 2, 130, 0, "3 غرف", 2.0, 35292.0, 4587960, "102A/117/12"], [117, 17, 4, 130, 0, "3 غرف", 10.0, 38060.0, 4947800, "102A/117/17"], [117, 18, 4, 130, 0, "3 غرف", 10.0, 38060.0, 4947800, "102A/117/18"], [118, 8, 1, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/118/8"], [118, 17, 4, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/118/17"], [118, 19, 4, 130, 0, "3 غرف", 10.0, 38060.0, 4947800, "102A/118/19"], [118, 23, 6, 130, 0, "3 غرف", 8.0, 37368.0, 4857840, "102A/118/23"], [119, 1, 0, 115, 0, "غرفتان", 6.0, 36676.0, 4217740, "102A/119/1"], [119, 5, 1, 130, 0, "3 غرف", 8.0, 37368.0, 4857840, "102A/119/5"], [119, 12, 2, 130, 0, "3 غرف", 2.0, 35292.0, 4587960, "102A/119/12"], [119, 13, 3, 130, 0, "3 غرف", 8.0, 37368.0, 4857840, "102A/119/13"], [119, 20, 4, 130, 0, "3 غرف", 2.0, 35292.0, 4587960, "102A/119/20"], [119, 21, 6, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/119/21"], [120, 5, 1, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/120/5"], [120, 9, 2, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/120/9"], [120, 21, 6, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/120/21"], [121, 14, 3, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/121/14"], [121, 24, 6, 130, 0, "3 غرف", 4.0, 35984.0, 4677920, "102A/121/24"], [135, 13, 3, 130, 0, "3 غرف", 8.0, 37368.0, 4857840, "102A/135/13"], [135, 19, 4, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/135/19"], [135, 21, 6, 130, 0, "3 غرف", 8.0, 37368.0, 4857840, "102A/135/21"], [135, 22, 6, 130, 0, "3 غرف", 8.0, 37368.0, 4857840, "102A/135/22"], [135, 24, 6, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/135/24"], [136, 13, 3, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/136/13"], [136, 15, 3, 130, 0, "3 غرف", 6.0, 36676.0, 4767880, "102A/136/15"]], "diyarna-alamein": [[18, 7, 1, 130, 0, "3 غرف", 8, 25812, 3355560, "132B/18/7", "B"], [20, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/20/24", "A"], [70, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/70/1", "A"], [70, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/70/2", "A"], [70, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/70/3", "A"], [70, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/70/4", "A"], [70, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/70/16", "A"], [71, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/71/1", "A"], [71, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/71/2", "A"], [71, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/71/3", "A"], [71, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/71/4", "A"], [71, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/71/17", "A"], [72, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/72/1", "A"], [72, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/72/2", "A"], [72, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/72/3", "A"], [72, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/72/4", "A"], [72, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/72/5", "A"], [73, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/73/1", "A"], [73, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/73/2", "A"], [73, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/73/3", "A"], [73, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/73/4", "A"], [73, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/73/8", "A"], [74, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/74/1", "A"], [74, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/74/2", "A"], [74, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/74/3", "A"], [74, 4, 0, 117, 0, "3 غرف", 4, 24856, 2908152, "132A/74/4", "A"], [74, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/74/7", "A"], [74, 12, 2, 123, 0, "3 غرف", 6, 25334, 3116082, "132A/74/12", "A"], [74, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/74/13", "A"], [74, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/74/22", "A"], [75, 1, 0, 117, 0, "3 غرف", 4, 24856, 2908152, "132A/75/1", "A"], [75, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/75/2", "A"], [75, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/75/3", "A"], [75, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/75/4", "A"], [75, 5, 1, 123, 0, "3 غرف", 6, 25334, 3116082, "132A/75/5", "A"], [75, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/75/6", "A"], [75, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/75/7", "A"], [75, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/75/8", "A"], [75, 21, 5, 126, 0, "3 غرف", 6, 25334, 3192084, "132A/75/21", "A"], [75, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/75/24", "A"], [75, 25, 7, 153, 104, "3 غرف", 6, 25334, 5193470, "132A/75/25", "A"], [75, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/75/26", "A"], [76, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/76/1", "A"], [76, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/76/2", "A"], [76, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/76/3", "A"], [76, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/76/4", "A"], [76, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/76/5", "A"], [76, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/76/6", "A"], [76, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/76/7", "A"], [76, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/76/8", "A"], [76, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/76/13", "A"], [76, 14, 3, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/76/14", "A"], [76, 15, 3, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/76/15", "A"], [76, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/76/17", "A"], [76, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/76/18", "A"], [76, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/76/22", "A"], [76, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/76/23", "A"], [76, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/76/24", "A"], [76, 25, 7, 153, 104, "3 غرف", 6, 25334, 5193470, "132A/76/25", "A"], [76, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/76/26", "A"], [78, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/78/1", "A"], [78, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/78/2", "A"], [78, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/78/3", "A"], [78, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/78/4", "A"], [78, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/78/5", "A"], [78, 6, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/78/6", "A"], [78, 7, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/78/7", "A"], [78, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/78/8", "A"], [78, 10, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/78/10", "A"], [78, 14, 3, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/78/14", "A"], [78, 19, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/78/19", "A"], [78, 22, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/78/22", "A"], [78, 23, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/78/23", "A"], [78, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/78/26", "A"], [79, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/79/1", "A"], [79, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/79/2", "A"], [79, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/79/3", "A"], [79, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/79/4", "A"], [79, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/79/5", "A"], [79, 6, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/79/6", "A"], [79, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/79/8", "A"], [79, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/79/9", "A"], [79, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/79/17", "A"], [79, 18, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/79/18", "A"], [79, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/79/20", "A"], [79, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/79/21", "A"], [79, 22, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/79/22", "A"], [79, 23, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/79/23", "A"], [79, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/79/24", "A"], [79, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/79/25", "A"], [79, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/79/26", "A"], [80, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/80/1", "A"], [80, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/80/2", "A"], [80, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/80/3", "A"], [80, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/80/4", "A"], [80, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/80/8", "A"], [80, 11, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/80/11", "A"], [80, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/80/13", "A"], [80, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/80/16", "A"], [80, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/80/17", "A"], [80, 19, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/80/19", "A"], [80, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/80/20", "A"], [80, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/80/21", "A"], [80, 22, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/80/22", "A"], [80, 23, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/80/23", "A"], [80, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/80/24", "A"], [80, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/80/25", "A"], [80, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/80/26", "A"], [81, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/81/1", "A"], [81, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/81/2", "A"], [81, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/81/3", "A"], [81, 4, 0, 117, 0, "3 غرف", 4, 24856, 2908152, "132A/81/4", "A"], [81, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/81/7", "A"], [81, 8, 1, 123, 0, "3 غرف", 6, 25334, 3116082, "132A/81/8", "A"], [81, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/81/9", "A"], [82, 17, 4, 125, 0, "3 غرف", 6, 25334, 3166750, "132A/82/17", "A"], [82, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/82/18", "A"], [82, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/82/20", "A"], [82, 21, 5, 126, 0, "3 غرف", 6, 25334, 3192084, "132A/82/21", "A"], [82, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/82/22", "A"], [82, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/82/23", "A"], [82, 25, 7, 153, 104, "3 غرف", 6, 25334, 5193470, "132A/82/25", "A"], [82, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/82/26", "A"], [83, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/83/1", "A"], [83, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/83/2", "A"], [83, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/83/3", "A"], [83, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/83/4", "A"], [83, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/83/5", "A"], [83, 6, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/83/6", "A"], [83, 7, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/83/7", "A"], [83, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/83/8", "A"], [83, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/83/9", "A"], [83, 10, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/83/10", "A"], [83, 11, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/83/11", "A"], [83, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/83/12", "A"], [83, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/83/13", "A"], [83, 14, 3, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/83/14", "A"], [83, 15, 3, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/83/15", "A"], [83, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/83/16", "A"], [83, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/83/17", "A"], [83, 18, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/83/18", "A"], [83, 19, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/83/19", "A"], [83, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/83/20", "A"], [83, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/83/21", "A"], [83, 22, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/83/22", "A"], [83, 23, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/83/23", "A"], [83, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/83/24", "A"], [83, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/83/25", "A"], [83, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/83/26", "A"], [84, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/84/1", "A"], [84, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/84/2", "A"], [84, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/84/3", "A"], [84, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/84/4", "A"], [84, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/84/5", "A"], [84, 6, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/84/6", "A"], [84, 7, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/84/7", "A"], [84, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/84/8", "A"], [84, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/84/9", "A"], [84, 10, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/84/10", "A"], [84, 11, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/84/11", "A"], [84, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/84/12", "A"], [84, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/84/13", "A"], [84, 15, 3, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/84/15", "A"], [84, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/84/16", "A"], [84, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/84/17", "A"], [84, 18, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/84/18", "A"], [84, 19, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/84/19", "A"], [84, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/84/20", "A"], [84, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/84/21", "A"], [84, 22, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/84/22", "A"], [84, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/84/24", "A"], [84, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/84/25", "A"], [84, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/84/26", "A"], [85, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/85/1", "A"], [85, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/85/2", "A"], [85, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/85/3", "A"], [85, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/85/4", "A"], [85, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/85/5", "A"], [85, 6, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/85/6", "A"], [85, 7, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/85/7", "A"], [85, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/85/8", "A"], [85, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/85/9", "A"], [85, 10, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/85/10", "A"], [85, 11, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/85/11", "A"], [85, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/85/12", "A"], [85, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/85/13", "A"], [85, 14, 3, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/85/14", "A"], [85, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/85/16", "A"], [85, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/85/17", "A"], [85, 18, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/85/18", "A"], [85, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/85/20", "A"], [85, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/85/21", "A"], [85, 23, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/85/23", "A"], [85, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/85/24", "A"], [85, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/85/25", "A"], [86, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/86/1", "A"], [86, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/86/2", "A"], [86, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/86/3", "A"], [86, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/86/4", "A"], [86, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/86/5", "A"], [86, 6, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/86/6", "A"], [86, 7, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/86/7", "A"], [86, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/86/8", "A"], [86, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/86/9", "A"], [86, 10, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/86/10", "A"], [86, 11, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/86/11", "A"], [86, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/86/12", "A"], [86, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/86/13", "A"], [86, 14, 3, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/86/14", "A"], [86, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/86/16", "A"], [86, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/86/17", "A"], [86, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/86/20", "A"], [86, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/86/21", "A"], [86, 22, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/86/22", "A"], [86, 23, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/86/23", "A"], [86, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/86/24", "A"], [86, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/86/25", "A"], [86, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/86/26", "A"], [87, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/87/1", "A"], [87, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/87/2", "A"], [87, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/87/3", "A"], [87, 4, 0, 117, 0, "3 غرف", 4, 24856, 2908152, "132A/87/4", "A"], [87, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/87/5", "A"], [87, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/87/6", "A"], [87, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/87/7", "A"], [87, 8, 1, 123, 0, "3 غرف", 6, 25334, 3116082, "132A/87/8", "A"], [87, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/87/9", "A"], [87, 10, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/87/10", "A"], [87, 11, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/87/11", "A"], [87, 12, 2, 123, 0, "3 غرف", 6, 25334, 3116082, "132A/87/12", "A"], [88, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/88/18", "A"], [88, 19, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/88/19", "A"], [88, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/88/20", "A"], [88, 21, 5, 126, 0, "3 غرف", 6, 25334, 3192084, "132A/88/21", "A"], [88, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/88/22", "A"], [88, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/88/23", "A"], [88, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/88/24", "A"], [88, 25, 7, 153, 104, "3 غرف", 6, 25334, 5193470, "132A/88/25", "A"], [88, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/88/26", "A"], [89, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/89/1", "A"], [89, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/89/2", "A"], [89, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/89/3", "A"], [89, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/89/4", "A"], [89, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/89/5", "A"], [89, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/89/6", "A"], [89, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/89/7", "A"], [89, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/89/8", "A"], [89, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/89/9", "A"], [89, 10, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/89/10", "A"], [89, 11, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/89/11", "A"], [89, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/89/12", "A"], [89, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/89/13", "A"], [89, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/89/16", "A"], [89, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/89/17", "A"], [89, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/89/18", "A"], [89, 19, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/89/19", "A"], [89, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/89/20", "A"], [89, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/89/21", "A"], [89, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/89/22", "A"], [89, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/89/23", "A"], [89, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/89/24", "A"], [89, 25, 7, 153, 104, "3 غرف", 6, 25334, 5193470, "132A/89/25", "A"], [89, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/89/26", "A"], [90, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/90/1", "A"], [90, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/90/2", "A"], [90, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/90/3", "A"], [90, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/90/4", "A"], [90, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/90/5", "A"], [90, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/90/6", "A"], [90, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/90/7", "A"], [90, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/90/8", "A"], [90, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/90/9", "A"], [90, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/90/13", "A"], [90, 15, 3, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/90/15", "A"], [90, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/90/16", "A"], [90, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/90/17", "A"], [90, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/90/18", "A"], [90, 19, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/90/19", "A"], [90, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/90/20", "A"], [90, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/90/21", "A"], [90, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/90/22", "A"], [90, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/90/23", "A"], [90, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/90/24", "A"], [90, 25, 7, 153, 104, "3 غرف", 6, 25334, 5193470, "132A/90/25", "A"], [90, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/90/26", "A"], [91, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/91/1", "A"], [91, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/91/2", "A"], [91, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/91/3", "A"], [91, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/91/4", "A"], [91, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/91/5", "A"], [91, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/91/6", "A"], [91, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/91/7", "A"], [91, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/91/8", "A"], [91, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/91/9", "A"], [91, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/91/12", "A"], [91, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/91/16", "A"], [91, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/91/17", "A"], [91, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/91/18", "A"], [91, 19, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/91/19", "A"], [91, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/91/20", "A"], [91, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/91/21", "A"], [91, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/91/22", "A"], [91, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/91/23", "A"], [91, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/91/24", "A"], [91, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/91/26", "A"], [92, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/92/1", "A"], [92, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/92/2", "A"], [92, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/92/3", "A"], [92, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/92/4", "A"], [92, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/92/5", "A"], [92, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/92/6", "A"], [92, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/92/7", "A"], [92, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/92/8", "A"], [92, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/92/9", "A"], [92, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/92/12", "A"], [92, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/92/13", "A"], [92, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/92/16", "A"], [92, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/92/17", "A"], [92, 19, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/92/19", "A"], [92, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/92/20", "A"], [92, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/92/21", "A"], [92, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/92/22", "A"], [92, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/92/23", "A"], [92, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/92/24", "A"], [92, 25, 7, 153, 104, "3 غرف", 6, 25334, 5193470, "132A/92/25", "A"], [92, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/92/26", "A"], [93, 1, 0, 104, 0, "غرفتان", 6, 25334, 2634736, "132B/93/1", "B"], [93, 2, 0, 115, 0, "غرفتان", 6, 25334, 2913410, "132B/93/2", "B"], [93, 3, 0, 130, 0, "3 غرف", 6, 25334, 3293420, "132B/93/3", "B"], [93, 18, 4, 118, 0, "غرفتان", 8, 25812, 3045816, "132B/93/18", "B"], [93, 26, 7, 154, 111, "3 غرف", 6, 25334, 5307473, "132B/93/26", "B"], [94, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/94/1", "A"], [94, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/94/2", "A"], [94, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/94/3", "A"], [94, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/94/4", "A"], [94, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/94/5", "A"], [94, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/94/6", "A"], [94, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/94/8", "A"], [94, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/94/9", "A"], [94, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/94/12", "A"], [94, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/94/13", "A"], [94, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/94/16", "A"], [94, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/94/17", "A"], [94, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/94/18", "A"], [94, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/94/21", "A"], [96, 21, 5, 112, 0, "غرفتان", 8, 25812, 2890944, "132B/96/21", "B"], [97, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/97/1", "A"], [97, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/97/2", "A"], [97, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/97/3", "A"], [97, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/97/4", "A"], [97, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/97/5", "A"], [97, 6, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/97/6", "A"], [97, 7, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/97/7", "A"], [97, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/97/8", "A"], [97, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/97/9", "A"], [97, 10, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/97/10", "A"], [97, 11, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/97/11", "A"], [97, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/97/12", "A"], [97, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/97/13", "A"], [97, 14, 3, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/97/14", "A"], [97, 15, 3, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/97/15", "A"], [97, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/97/16", "A"], [97, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/97/17", "A"], [97, 19, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/97/19", "A"], [97, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/97/20", "A"], [97, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/97/21", "A"], [97, 22, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/97/22", "A"], [97, 23, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/97/23", "A"], [97, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/97/24", "A"], [97, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/97/25", "A"], [97, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/97/26", "A"], [98, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/98/1", "A"], [98, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/98/2", "A"], [98, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/98/3", "A"], [98, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/98/4", "A"], [98, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/98/5", "A"], [98, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/98/6", "A"], [98, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/98/7", "A"], [98, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/98/8", "A"], [98, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/98/9", "A"], [98, 10, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/98/10", "A"], [98, 11, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/98/11", "A"], [98, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/98/12", "A"], [98, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/98/13", "A"], [98, 14, 3, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/98/14", "A"], [98, 15, 3, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/98/15", "A"], [98, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/98/16", "A"], [98, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/98/17", "A"], [98, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/98/18", "A"], [98, 19, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/98/19", "A"], [98, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/98/20", "A"], [98, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/98/21", "A"], [98, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/98/22", "A"], [98, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/98/23", "A"], [98, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/98/24", "A"], [98, 25, 7, 153, 104, "3 غرف", 6, 25334, 5193470, "132A/98/25", "A"], [98, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/98/26", "A"], [99, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/99/1", "A"], [99, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/99/2", "A"], [99, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/99/3", "A"], [99, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/99/4", "A"], [99, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/99/5", "A"], [99, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/99/6", "A"], [99, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/99/7", "A"], [99, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/99/8", "A"], [99, 10, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/99/10", "A"], [99, 11, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/99/11", "A"], [99, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/99/12", "A"], [99, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/99/13", "A"], [99, 14, 3, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/99/14", "A"], [99, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/99/16", "A"], [99, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/99/17", "A"], [99, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/99/18", "A"], [99, 19, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/99/19", "A"], [99, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/99/20", "A"], [99, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/99/21", "A"], [99, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/99/22", "A"], [99, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/99/23", "A"], [99, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/99/26", "A"], [100, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/100/1", "A"], [100, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/100/2", "A"], [100, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/100/3", "A"], [100, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/100/4", "A"], [101, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/101/1", "A"], [101, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/101/2", "A"], [101, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/101/3", "A"], [101, 4, 0, 117, 0, "3 غرف", 4, 24856, 2908152, "132A/101/4", "A"], [102, 1, 0, 117, 0, "3 غرف", 4, 24856, 2908152, "132A/102/1", "A"], [102, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/102/3", "A"], [102, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/102/4", "A"], [102, 5, 1, 123, 0, "3 غرف", 6, 25334, 3116082, "132A/102/5", "A"], [102, 13, 3, 125, 0, "3 غرف", 6, 25334, 3166750, "132A/102/13", "A"], [102, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/102/26", "A"], [103, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/103/1", "A"], [103, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/103/2", "A"], [103, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/103/3", "A"], [103, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/103/4", "A"], [103, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/103/25", "A"], [103, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/103/26", "A"], [104, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/104/1", "A"], [104, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/104/2", "A"], [104, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/104/3", "A"], [104, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/104/4", "A"], [104, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/104/16", "A"], [104, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/104/17", "A"], [104, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/104/25", "A"], [104, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/104/26", "A"], [105, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/105/3", "A"], [105, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/105/4", "A"], [105, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/105/21", "A"], [105, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/105/26", "A"], [106, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/106/1", "A"], [106, 2, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/106/2", "A"], [106, 3, 0, 129, 0, "3 غرف", 4, 24856, 3206424, "132A/106/3", "A"], [106, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/106/4", "A"], [106, 18, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/106/18", "A"], [106, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/106/25", "A"], [106, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/106/26", "A"], [107, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/107/1", "A"], [110, 7, 1, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/109/31", "A"], [110, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/32", "A"], [110, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/33", "A"], [110, 10, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/109/34", "A"], [110, 11, 2, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/109/35", "A"], [110, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/36", "A"], [110, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/109/37", "A"], [110, 14, 3, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/109/38", "A"], [110, 15, 3, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/109/39", "A"], [110, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/109/40", "A"], [110, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/109/41", "A"], [110, 18, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/109/42", "A"], [110, 19, 4, 131, 0, "3 غرف", 6, 25334, 3318754, "132A/109/43", "A"], [110, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/109/44", "A"], [110, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/109/45", "A"], [110, 22, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/109/46", "A"], [110, 23, 5, 132, 0, "3 غرف", 6, 25334, 3344088, "132A/109/47", "A"], [110, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/109/48", "A"], [110, 25, 7, 153, 104, "3 غرف", 4, 24856, 5095480, "132A/109/49", "A"], [110, 26, 7, 153, 111, "3 غرف", 4, 24856, 5182476, "132A/109/50", "A"], [111, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/109/51", "A"], [111, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/109/52", "A"], [111, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/109/53", "A"], [111, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/109/54", "A"], [111, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/55", "A"], [111, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/109/56", "A"], [111, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/109/57", "A"], [111, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/58", "A"], [111, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/59", "A"], [111, 10, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/109/60", "A"], [111, 11, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/109/61", "A"], [111, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/62", "A"], [111, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/109/63", "A"], [111, 14, 3, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/109/64", "A"], [111, 15, 3, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/109/65", "A"], [111, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/109/66", "A"], [111, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/109/67", "A"], [111, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/109/68", "A"], [111, 19, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/109/69", "A"], [111, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/109/70", "A"], [111, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/109/71", "A"], [111, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/109/72", "A"], [111, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/109/73", "A"], [111, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/109/74", "A"], [111, 25, 7, 153, 104, "3 غرف", 6, 25334, 5193470, "132A/109/75", "A"], [111, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/109/76", "A"], [112, 1, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/109/77", "A"], [112, 2, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/109/78", "A"], [112, 3, 0, 129, 0, "3 غرف", 6, 25334, 3268086, "132A/109/79", "A"], [112, 4, 0, 117, 0, "3 غرف", 6, 25334, 2964078, "132A/109/80", "A"], [112, 5, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/81", "A"], [112, 6, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/109/82", "A"], [112, 7, 1, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/109/83", "A"], [112, 8, 1, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/84", "A"], [112, 9, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/85", "A"], [112, 10, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/109/86", "A"], [112, 11, 2, 129, 0, "3 غرف", 8, 25812, 3329748, "132A/109/87", "A"], [112, 12, 2, 123, 0, "3 غرف", 8, 25812, 3174876, "132A/109/88", "A"], [112, 13, 3, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/109/89", "A"], [112, 14, 3, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/109/90", "A"], [112, 15, 3, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/109/91", "A"], [112, 16, 3, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/109/92", "A"], [112, 17, 4, 125, 0, "3 غرف", 8, 25812, 3226500, "132A/109/93", "A"], [112, 18, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/109/94", "A"], [112, 19, 4, 131, 0, "3 غرف", 8, 25812, 3381372, "132A/109/95", "A"], [112, 20, 4, 127, 0, "3 غرف", 8, 25812, 3278124, "132A/109/96", "A"], [112, 21, 5, 126, 0, "3 غرف", 8, 25812, 3252312, "132A/109/97", "A"], [112, 22, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/109/98", "A"], [112, 23, 5, 132, 0, "3 غرف", 8, 25812, 3407184, "132A/109/99", "A"], [112, 24, 5, 128, 0, "3 غرف", 8, 25812, 3303936, "132A/109/100", "A"], [112, 25, 7, 153, 104, "3 غرف", 6, 25334, 5193470, "132A/109/101", "A"], [112, 26, 7, 153, 111, "3 غرف", 6, 25334, 5282139, "132A/109/102", "A"]]};
 var FX_REF=53.41, SERIOUS=534100, STUDY=2670.5, WA='201107833770';
+/* وحدة تخزين واحدة تمر عليها كل القراءات والكتابات، وكل عملية جواها
+   try/catch: متصفح خاص أو مساحة مليانة أو منع أمني ما يوقفش الأبليكيشن،
+   والبيانات تفضل شغالة في ذاكرة الصفحة لحد ما تتقفل.
+   بيانات العميل الشخصية مفاتيحها masarak_user_*، وكاش الدولار بيانات
+   عامة بمفتاح منفصل، وممنوع مسح التخزين كله لأن أصل GitHub Pages
+   مشترك بين الريبوّهات — بنمسح مفاتيحنا إحنا بس. */
+var Store=(function(){
+  var mem={local:{},session:{}};
+  function backend(kind){
+    try{return kind==='local'?window.localStorage:window.sessionStorage}catch(e){return null}
+  }
+  function get(kind,key){
+    try{
+      var b=backend(kind);
+      if(b){
+        var v=b.getItem(key);
+        if(v!==null&&v!==undefined)return v;
+      }
+    }catch(e){}
+    return Object.prototype.hasOwnProperty.call(mem[kind],key)?mem[kind][key]:null;
+  }
+  function set(kind,key,value){
+    mem[kind][key]=String(value);
+    try{var b=backend(kind);if(b)b.setItem(key,String(value))}catch(e){}
+  }
+  function remove(kind,key){
+    try{delete mem[kind][key]}catch(e){}
+    try{var b=backend(kind);if(b)b.removeItem(key)}catch(e){}
+  }
+  return {get:get,set:set,remove:remove};
+})();
 /* الدولار اليومي التلقائي: الدولار هو الرقم الأساسي، والجنيه تقريبي بسعر
    يوم معروف التاريخ، والنهائي بسعر يوم السداد. عند الفتح بنجيب السعر من
    ExchangeRate-API (من غير مفتاح) ونخزنه على جهاز العميل 12 ساعة؛
@@ -943,7 +1026,8 @@ var FX_REF=53.41, SERIOUS=534100, STUDY=2670.5, WA='201107833770';
    للقطة المؤرخة دي. السعر ما يتقبلش إلا لو بين 30 و90 جنيه. */
 var FX_SNAPSHOT_RATE=54.25, FX_SNAPSHOT_DATE='13 ديسمبر 2026';
 var FX_TODAY=FX_SNAPSHOT_RATE, FX_DATE=FX_SNAPSHOT_DATE, FX_SOURCE='snapshot';
-var FX_CACHE_KEY='masarak-fx-usd-egp-v1', FX_CACHE_MS=12*60*60*1000;
+var FX_CACHE_KEY='masarak_cache_usd_rate', FX_CACHE_MS=12*60*60*1000;
+var LEGACY_FX_CACHE_KEY='masarak-fx-usd-egp-v1';
 var FX_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function fxValidRate(r){return typeof r==='number'&&isFinite(r)&&r>=30&&r<=90}
 function fxDateText(ts){
@@ -977,7 +1061,15 @@ function scheduleFxRender(){
 }
 function fxReadCache(){
   try{
-    var raw=window.localStorage.getItem(FX_CACHE_KEY);
+    var raw=Store.get('local',FX_CACHE_KEY);
+    if(!raw){
+      /* ترحيل كاش الدولار من مفتاحه القديم للمفتاح المنفصل الجديد */
+      raw=Store.get('local',LEGACY_FX_CACHE_KEY);
+      if(raw){
+        Store.set('local',FX_CACHE_KEY,raw);
+        Store.remove('local',LEGACY_FX_CACHE_KEY);
+      }
+    }
     if(!raw)return null;
     var c=JSON.parse(raw),now=Date.now();
     if(!c||!fxValidRate(c.rate))return null;
@@ -1016,7 +1108,7 @@ function initFx(){
     }
     var changed=(rate!==FX_TODAY||fxDateText(rateAt)!==FX_DATE);
     fxApply(rate,rateAt,'live');
-    try{window.localStorage.setItem(FX_CACHE_KEY,JSON.stringify({rate:rate,fetchedAt:now,rateAt:rateAt}))}catch(e){}
+    Store.set('local',FX_CACHE_KEY,JSON.stringify({rate:rate,fetchedAt:now,rateAt:rateAt}));
     if(changed)scheduleFxRender();
   }).catch(function(){
     if(timer)clearTimeout(timer);
@@ -1027,43 +1119,162 @@ function initFx(){
 /* المفضلة مفتوحة خالص: مفيش حد أدنى ولا حد أقصى — العميل يحددها زي ما هو عايز */
 var CITY_ORDER=['أكتوبر','زايد','الشروق','العبور','القاهرة الجديدة','مدينتي','العاصمة الجديدة','العلمين','مارينا','دمياط الجديدة','المنصورة الجديدة'];
 var FLOOR_NAMES={0:'الدور الأرضي',1:'الدور الأول',2:'الدور الثاني',3:'الدور الثالث',4:'الدور الرابع',5:'الدور الخامس',6:'الدور الأخير',7:'بنتهاوس'};
+var FLOOR_SHORT={0:'أرضي',1:'أول',2:'ثاني',3:'ثالث',4:'رابع',5:'خامس',6:'أخير',7:'بنتهاوس'};
 var state={view:'home',backTo:'home',tier:100,city:'all',status:'all',query:'',
   projId:null,area:null,dist:null,bldg:null,pickFloor:null,pickDist:'all',bldgProj:null,calcProj:null,favs:{},favFocus:null,
   favClearConfirm:false,
   consultTopic:'مش فاهم وعايز أفهم من الأول',consultTarget:''};
-/* المفضلة وشريحة الاستكمال بيتحفظوا على جهاز العميل نفسه،
-   فلو قفل الأبليكيشن وفتحه يلاقي اختياراته زي ما سابها. */
-var PERSIST_KEY='masarak-beitak-favs-v1';
-function savePersisted(){
-  try{
-    window.localStorage.setItem(PERSIST_KEY,JSON.stringify({tier:state.tier,favs:state.favs}));
-  }catch(e){}
+/* بيانات العميل — المفضلة وشريحة الاستكمال وآخر حسابات — والعميل هو
+   صاحب القرار فيها: الحفظ على الجهاز شغال افتراضيًا فيلاقي اختياراته
+   لما يرجع، ولو قفله تعيش بياناته في الجلسة دي بس (sessionStorage،
+   فالريفريش ما يمسحهاش) وتتمسح أول ما يقفل الصفحة. مفيش رسالة عند
+   الخروج: متصفح فيسبوك والموبايل ما بيسمحوش بيها أصلًا، فالكارت بيظهر
+   أول مرة يضيف شقة للمفضلة، والمفتاح والمحو ثابتين في آخر المفضلة. */
+var USER_KEYS={favorites:'masarak_user_favorites',tier:'masarak_user_tier',
+  calc:'masarak_user_calc',notice:'masarak_user_notice_seen'};
+var USER_KEY_LIST=[USER_KEYS.favorites,USER_KEYS.tier,USER_KEYS.calc,USER_KEYS.notice];
+var SESSION_ONLY_KEY='masarak_user_session_only';
+var LEGACY_PERSIST_KEY='masarak-beitak-favs-v1';
+var saveEnabled=true;       /* الحفظ التلقائي على الجهاز */
+var noticeSeen=false;       /* كارت أول إضافة للمفضلة ظهر قبل كده */
+var persistSuspended=false; /* بعد المحو الكامل ما نرجّعش مفاتيح فاضية عند القفل */
+var eraseConfirmOpen=false;
+function activeStoreKind(){return saveEnabled?'local':'session'}
+function inactiveStoreKind(){return saveEnabled?'session':'local'}
+function removeUserKeys(kind){
+  USER_KEY_LIST.forEach(function(k){Store.remove(kind,k)});
+  if(kind==='local')Store.remove('local',LEGACY_PERSIST_KEY);
 }
-function loadPersisted(){
-  try{
-    var raw=window.localStorage.getItem(PERSIST_KEY);
-    if(!raw)return;
-    var saved=JSON.parse(raw);
-    if(!saved||typeof saved!=='object')return;
-    if([100,50,25].indexOf(saved.tier)>=0)state.tier=saved.tier;
-    if(!saved.favs||typeof saved.favs!=='object')return;
+function savePersisted(fromPagehide){
+  if(persistSuspended&&fromPagehide)return;
+  persistSuspended=false;
+  var kind=activeStoreKind();
+  Store.set(kind,USER_KEYS.favorites,JSON.stringify(state.favs));
+  Store.set(kind,USER_KEYS.tier,String(state.tier));
+  Store.set(kind,USER_KEYS.calc,JSON.stringify(
+    {projId:state.calcProj,area:state.area,dist:state.dist}));
+  if(noticeSeen)Store.set(kind,USER_KEYS.notice,'1');
+  else Store.remove(kind,USER_KEYS.notice);
+  if(saveEnabled)Store.remove('session',SESSION_ONLY_KEY);
+  else Store.set('session',SESSION_ONLY_KEY,'1');
+  /* النسخة اللي في المكان التاني تتمسح عشان ما ترجعش بيانات قديمة */
+  removeUserKeys(inactiveStoreKind());
+}
+function parseJSON(raw){try{return raw?JSON.parse(raw):null}catch(e){return null}}
+function applySavedData(savedFavs,savedTier,savedCalc){
+  var t=+savedTier;
+  if([100,50,25].indexOf(t)>=0)state.tier=t;
+  if(savedFavs&&typeof savedFavs==='object'){
     var favs={};
-    Object.keys(saved.favs).forEach(function(pid){
+    Object.keys(savedFavs).forEach(function(pid){
       var p=proj(pid);
-      if(!p||!p.official||!FAV_UNITS[pid]||!Array.isArray(saved.favs[pid]))return;
+      if(!p||!p.official||!FAV_UNITS[pid]||!Array.isArray(savedFavs[pid]))return;
       var valid={};
       FAV_UNITS[pid].forEach(function(u){valid[unitKey(u)]=1});
       var seen={},list=[];
-      saved.favs[pid].forEach(function(key){
+      savedFavs[pid].forEach(function(key){
         if(typeof key==='string'&&valid[key]&&!seen[key]){seen[key]=1;list.push(key)}
       });
       if(list.length)favs[pid]=list;
     });
     state.favs=favs;
-  }catch(e){}
+  }
+  if(savedCalc&&typeof savedCalc==='object'&&savedCalc.projId&&proj(savedCalc.projId)){
+    state.calcProj=savedCalc.projId;
+    if(typeof savedCalc.area==='number'&&isFinite(savedCalc.area))state.area=savedCalc.area;
+    if(typeof savedCalc.dist==='number'&&isFinite(savedCalc.dist))state.dist=savedCalc.dist;
+  }
 }
+function readUserData(kind){
+  return {
+    favs:parseJSON(Store.get(kind,USER_KEYS.favorites)),
+    tier:Store.get(kind,USER_KEYS.tier),
+    calc:parseJSON(Store.get(kind,USER_KEYS.calc)),
+    has:USER_KEY_LIST.some(function(k){return Store.get(kind,k)!==null})
+  };
+}
+function loadPersisted(){
+  noticeSeen=Store.get('local',USER_KEYS.notice)==='1'
+    ||Store.get('session',USER_KEYS.notice)==='1';
+  var session=readUserData('session');
+  if(session.has||Store.get('session',SESSION_ONLY_KEY)==='1'){
+    /* العميل قافل الحفظ: بياناته في الجلسة دي بس، وأي نسخة قديمة
+       على الجهاز تتمسح عشان ما ترجعش من وراه */
+    saveEnabled=false;
+    applySavedData(session.favs,session.tier,session.calc);
+    removeUserKeys('local');
+    return;
+  }
+  saveEnabled=true;
+  var local=readUserData('local');
+  if(local.has){
+    applySavedData(local.favs,local.tier,local.calc);
+    Store.remove('local',LEGACY_PERSIST_KEY);
+    return;
+  }
+  /* ترحيل النسخة القديمة: مفتاح واحد كان فيه المفضلة والشريحة */
+  var legacy=parseJSON(Store.get('local',LEGACY_PERSIST_KEY));
+  if(legacy&&typeof legacy==='object'){
+    applySavedData(legacy.favs,legacy.tier,null);
+    savePersisted();
+    Store.remove('local',LEGACY_PERSIST_KEY);
+  }
+}
+function setSaveEnabled(on){
+  saveEnabled=!!on;
+  /* المفتاح يتحكم في مكان البيانات: الحالة الحالية بتتنقل لمكانها
+     الجديد والمكان القديم يتمسح فورًا، والمفضلة تفضل ظاهرة زي ما هي */
+  savePersisted();
+}
+function eraseUserData(){
+  /* زرار المحو يتحكم في الحالة نفسها: مفاتيحنا بس من المكانين،
+     وتصفير المفضلة والشريحة والحسابات على الشاشة. كاش الدولار
+     بيانات عامة مش شخصية فما بيتمسش. */
+  removeUserKeys('local');
+  removeUserKeys('session');
+  if(saveEnabled)Store.remove('session',SESSION_ONLY_KEY);
+  else Store.set('session',SESSION_ONLY_KEY,'1');
+  state.favs={};state.tier=100;
+  state.calcProj=null;state.area=null;state.dist=null;
+  state.bldgProj=null;state.bldg=null;state.pickFloor=null;state.pickDist='all';
+  state.favFocus=null;state.favClearConfirm=false;eraseConfirmOpen=false;
+  noticeSeen=false;
+  persistSuspended=true;
+  hideNoticeCard();
+}
+/* كارت أول إضافة للمفضلة: صغير وهادي وغير معطّل من تحت الشاشة،
+   فوق شريط التبويبات. تجاهله = الحفظ يكمل وما يظهرش تاني أبدًا. */
+var noticeTimer=null;
+function hideNoticeCard(){
+  var card=document.getElementById('noticeCard');
+  if(card)card.classList.remove('show');
+  if(noticeTimer){clearTimeout(noticeTimer);noticeTimer=null}
+}
+function showNoticeCard(){
+  if(noticeSeen||!saveEnabled)return;
+  /* نعلّم إنه ظهر لحظة ظهوره، فالتجاهل قرار نهائي بالحفظ */
+  noticeSeen=true;
+  Store.set('local',USER_KEYS.notice,'1');
+  var card=document.getElementById('noticeCard');
+  if(!card)return;
+  card.classList.add('show');
+  if(noticeTimer)clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(hideNoticeCard,15000);
+}
+(function bindNoticeCard(){
+  var keep=document.getElementById('noticeKeep');
+  var noSave=document.getElementById('noticeNoSave');
+  if(keep)keep.onclick=function(){hideNoticeCard()};
+  if(noSave)noSave.onclick=function(){
+    hideNoticeCard();
+    /* رفض الحفظ نفسه ما بيتحفظش على الجهاز: البيانات بتتنقل للجلسة
+       بس وتتمسح عند قفل الصفحة، والكارت ممكن يظهر مرة في جلسة جديدة */
+    setSaveEnabled(false);
+    toast('تمام — مفضلتك شغالة في الجلسة دي بس، وهتتمسح أول ما تقفل الصفحة',2000);
+  };
+})();
 loadPersisted();
-window.addEventListener('pagehide',savePersisted);
+window.addEventListener('pagehide',function(){savePersisted(true)});
 function setTier(t){
   state.tier=t;
   savePersisted();
@@ -1210,12 +1421,14 @@ function favNoticeHTML(){return '<div class="favnotice" role="note"><b>تنبي�
 function favNoticeShortHTML(){return '<div class="favnotice" role="note"><b>تنبيه:</b> المفضلة اختياراتك قبل الحجز، مش حجز ولا ضمان لوحدة.</div>'}
 function favProjects(){return official().filter(function(p){return favList(p.id).length})}
 function egpApprox(egpRef){return '≈ '+fmt(Math.abs(egpRef)/FX_REF*FX_TODAY)+' ج تقريبًا بسعر يوم '+FX_DATE}
+/* جنيه مختصر لكارت الشقة المضغوط، وتاريخ السعر مكتوب تحت الكروت مرة واحدة */
+function egpShort(egpRef){return '≈ '+fmt(Math.abs(egpRef)/FX_REF*FX_TODAY)+' ج'}
 function amtHTML(amt){var a=Math.abs(amt);return (amt<0?'−':'')+usd(a)+' $<small>'+egpApprox(a)+'</small>'}
 function rateNote(){return 'الدفع بالدولار وهو الرقم الأساسي. الجنيه تقريبي بسعر '+fxRateText()+' ج يوم '+FX_DATE+'، والنهائي بسعر يوم السداد.'}
 function maintEstimated(p){return !/^(zilal|jannah|diyarna|sakan)/.test(p.id)}
 var toastTimer=null;
-function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},3400)}
+function toast(m,ms){var t=$('#toast');t.textContent=m;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},ms||3400)}
 function distRange(p){return p.dist[0]+'%–'+p.dist[p.dist.length-1]+'%'}
 
 /* ---------- أنيميشن الصفحات: دخول هادي واضح، وأقسام وكروت تظهر تدريجيًا ----------
@@ -1396,7 +1609,8 @@ function projectCard(p,from){
   +'<span class="pbody" style="display:block"><span class="ptitle">'+esc(p.name)+'</span>'
   +'<span class="pmeta" style="display:block">'+esc(p.city)+' · <b>'+fmt(p.units)+(p.official?' وحدة في الملحق':' وحدة')+'</b> · التسليم '+esc(p.delivery)+'</span>'
   +chanceRow(p)
-  +'<span class="pfoot" style="display:flex"><span class="cta">'+(from==='fav'&&p.official?'حدد وحداتك ←':'احسب شقتك ←')+'</span>'
+  +'<span class="pfoot" style="display:flex"><span class="cta">'
+  +(from==='fav'&&p.official?'حدد وحداتك ←':p.official?'شوف الملخص وحدد مفضلتك ←':'احسب شقتك ←')+'</span>'
   +'<span class="dist">تميّز '+distRange(p)+'</span></span></span></button>';
 }
 function groupedCards(list,from){
@@ -1427,7 +1641,6 @@ var TABS=[['home','الأساسية'],['calc','احسب شقتك'],['fav','ال�
 function favTotal(){return Object.keys(state.favs).reduce(function(s,k){return s+state.favs[k].length},0)}
 function tabOf(view){
   if(view==='calcOff'||view==='calcPend')return 'calc';
-  if(view==='consultFav')return 'fav';
   return view;
 }
 function renderTabs(){
@@ -1451,7 +1664,7 @@ window.addEventListener('popstate',function(e){
   }
   closeSheet();
   state.view=st.view;state.projId=st.projId;state.backTo=st.backTo||'home';
-  state.favClearConfirm=false;
+  state.favClearConfirm=false;eraseConfirmOpen=false;
   enterDir='back';window.scrollTo(0,0);render();animatePage('back');
 });
 window.addEventListener('hashchange',function(){
@@ -1464,7 +1677,7 @@ function go(view,skipHistory){
   view=view;
   var dir=state.view==='project'?'back':(order.indexOf(tabOf(view))>=order.indexOf(from)?'fwd':'back');
   var same=(view===state.view);
-  state.favClearConfirm=false;
+  state.favClearConfirm=false;eraseConfirmOpen=false;
   state.view=view;
   if(!same){enterDir=dir;window.scrollTo(0,0)}
   render();
@@ -1482,14 +1695,13 @@ function render(){
   else if(state.view==='calcOff')renderCalcKind(true);
   else if(state.view==='calcPend')renderCalcKind(false);
   else if(state.view==='fav')renderFavList();
-  else if(state.view==='consultFav')renderConsultFav();
   else if(state.view==='delivery')renderDelivery();
   else renderConsult();
 }
 function openProject(id,from,skipHistory){
   var p=proj(id);
   if(!p){go('home');return}
-  state.favClearConfirm=false;
+  state.favClearConfirm=false;eraseConfirmOpen=false;
   state.projId=id;state.backTo=from||'home';state.view='project';
   if(state.calcProj!==id){
     state.calcProj=id;
@@ -1523,7 +1735,6 @@ function modeOf(vals){
 }
 function captureFocusSel(){
   var ae=document.activeElement,sel=null;
-  if(ae&&ae.id==='pickBldgSel')return '#pickBldgSel';
   if(ae&&ae.getAttribute){
     ['data-unit','data-tier','data-area','data-dist','data-bldg','data-floor','data-pdist','data-del',
      'data-details','data-heart'].forEach(function(a){
@@ -1563,12 +1774,23 @@ function refreshTier(p){
   if(!w)return;
   w.innerHTML=tierSection(p);bindTier(p);
 }
+/* جسم صفحة المشروع على حسب نوعه ومدخله: اختيار شقق من المفضلة،
+   أو ملخص بس للمعلنة أسعارها، أو حسبة للي ملحقها لسه ما نزلش */
+function projBodyHTML(p){
+  if(isFavPicking(p))return favSectionHTML(p);
+  return p.official?officialSummaryHTML(p):calcSectionHTML(p);
+}
+function bindProjBody(p){
+  if(isFavPicking(p))bindFavSection(p);
+  else if(p.official)bindOfficialSummary(p);
+  else bindCalcSection(p);
+}
 function refreshProjectBody(p){
   var b=document.getElementById('projBody');
   if(!b){renderProject(p);return}
-  b.innerHTML=isFavPicking(p)?favSectionHTML(p):calcSectionHTML(p);
+  b.innerHTML=projBodyHTML(p);
   bindGoFav(p);
-  if(isFavPicking(p))bindFavSection(p);else bindCalcSection(p);
+  bindProjBody(p);
 }
 function refreshBodyKeepFocus(p){
   var sel=captureFocusSel();
@@ -1662,7 +1884,7 @@ function renderHome(){
   +'<div class="herostats">'
   +'<div><b><span data-count="21">21</span><i> مشروع</i></b><span>في الطرح كله</span></div>'
   +'<div><b><span data-count="4000">4,000</span><i> وحدة</i></b><span>متاحة للتسجيل</span></div>'
-  +'<div><b><span data-count="'+official().length+'">'+official().length+'</span><i> مشاريع</i></b><span>نزل ملحقها الرسمي</span></div>'
+  +'<div><b><span data-count="'+official().length+'">'+official().length+'</span><i> نزل ملحقها</i></b><span>ملحق أسعارها الرسمي نزل</span></div>'
   +'</div></div>'
   +'<div class="countdown" role="timer" aria-label="العداد التنازلي لقفل التسجيل في 10 يناير 2027">'
   +'<div class="cd-head"><div class="t"><span id="cd-title">باقي على قفل التسجيل</span><small>10 يناير 2027 · موقع بيتك في مصر</small></div>'
@@ -1680,8 +1902,8 @@ function renderHome(){
   +'<input id="q" type="search" placeholder="دوّر باسم المشروع أو المدينة" value="'+esc(state.query)+'" aria-label="بحث عن مشروع"></div>'
   +'</div></div>'
   +'<div class="maincards" id="mainCards">'
-  +mainCardHTML('calc','calc','احسب شقتك','حسبة كل مشروع: المساحة والتميّز وشريحة الاستكمال، وهتدفع كام وإمتى.','ابدأ الحساب')
-  +mainCardHTML('fav','fav','المفضلة',favTotal()?'عندك '+favTotal()+' وحدة محددة. نزّل الشيت أو شايره أو ادخل استشارة المفضلة.':'اختار العمارة والدور ودوس القلب جنب الشقق اللي تعجبك، واستخرج شيتها.','روح للمفضلة')
+  +mainCardHTML('calc','calc','احسب شقتك','اللي نزل ملحق أسعارها ملخصها جاهز وتحدد مفضلتك، واللي لسه ما نزلتش احسبها بالمساحة والتميّز المتوقع.','ابدأ من هنا')
+  +mainCardHTML('fav','fav','المفضلة',favTotal()?'عندك '+favTotal()+' وحدة محددة. احفظ الشيت عندك أو ابعته لمسارك على طول.':'اختار العمارة والدور ودوس القلب جنب الشقق اللي تعجبك، وبعدها احفظ شيتها عندك أو ابعته لمسارك.','روح للمفضلة')
   +mainCardHTML('delivery','delivery','التسليم','مواعيد تسليم الـ21 مشروع مرتبة من الأقرب للأبعد في خط زمني واحد.','شوف المواعيد')
   +mainCardHTML('consult','consult','الاستشارة','مش فاهم، أو عايز تحدد مشروع، أو تناقش الماستر بلان وفرصة مشروع معين.','ابدأ الاستشارة')
   +'</div>'
@@ -1752,12 +1974,32 @@ function rangeUnitHTML(p,isMax){
   +(tieNote?'<div class="rangeties">'+tieNote+'</div>':'')
   +'</div>';
 }
-/* أقل وأكبر وحدة من وحدات ملحق الأسعار الفعلية زي ما هي، من غير أي حسبة تقديرية */
-function officialRangeHTML(p){
-  return '<div class="card rangecard"><div class="lbl">أقل وأكبر وحدة في '+esc(p.name)+'</div>'
-  +'<p class="lead">من وحدات ملحق الأسعار الفعلية ('+fmt(FAV_UNITS[p.id].length)+' وحدة)، شاملة التميّز والحديقة أو الروف لو موجودين، قبل المصاريف الإدارية ووديعة الصيانة.</p>'
+/* المشروع اللي نزل ملحق أسعاره في «احسب شقتك» ملخص بس من الملحق نفسه:
+   سعر المتر والمساحات من كذا لكذا وأقل وأكبر شقة فعليًا والتسليم،
+   من غير حسبة بمساحات وتميّز من دماغ العميل. تفاصيل كل شقة وحسبتها
+   واختيار المفضلة في مكان واحد: شاشة المفضلة. */
+function officialSummaryHTML(p){
+  var areas=areasOf(p),n=favList(p.id).length;
+  return '<div class="card rangecard"><div class="lbl">ملخص '+esc(p.name)+' من ملحق الأسعار</div>'
+  +'<div class="kv">'
+  +'<div>سعر المتر قبل التميّز<b>'+fmt(p.price)+' ج</b></div>'
+  +'<div>المساحات الموجودة فعلًا<b>من '+areas[0]+' لـ '+areas[areas.length-1]+' م²</b></div>'
+  +'<div>تميّز الوحدات<b>'+distRange(p)+'</b></div>'
+  +'<div>التسليم<b>'+esc(p.delivery)+'</b></div>'
+  +'</div>'
+  +'<p class="lead" style="margin-top:14px">أقل وأكبر شقة من وحدات ملحق الأسعار الفعلية ('+fmt(FAV_UNITS[p.id].length)+' وحدة)، شاملة التميّز والحديقة أو الروف لو موجودين، قبل المصاريف الإدارية ووديعة الصيانة.</p>'
   +'<div class="rangegrid">'+rangeUnitHTML(p,false)+rangeUnitHTML(p,true)+'</div>'
-  +'<p class="note">الدفع بالدولار وهو الرقم الأساسي، والجنيه تقريبي بسعر يوم '+FX_DATE+'، والنهائي بسعر يوم السداد.</p></div>';
+  +'<p class="note">الدفع بالدولار وهو الرقم الأساسي، والجنيه تقريبي بسعر يوم '+FX_DATE+'، والنهائي بسعر يوم السداد.</p>'
+  +'<p class="note">كل شقة في المفضلة عليها تفاصيلها وحسبتها كاملة على شريحة الاستكمال اللي تناسبك، فحدد مفضلتك من هناك على طول.</p>'
+  +'<div class="btnrow"><button class="btn orange" data-pick-fav>'
+  +(n?'كمّل تحديد مفضلتك — اخترت '+n+' وحدة ←':'حدد مفضلتك في '+esc(p.name)+' ←')
+  +'</button></div>'
+  +'<div class="btnrow"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(interestMsg(p))+'">أنا مهتم بالمشروع ده — كلمني واتساب</a></div>'
+  +'</div>';
+}
+function bindOfficialSummary(p){
+  var b=$('#app').querySelector('[data-pick-fav]');
+  if(b)b.onclick=function(){openProject(p.id,'fav')};
 }
 function scrollToPicker(){
   var el=document.getElementById('favPicker');
@@ -1769,14 +2011,14 @@ function renderCalcList(){
   var offUnits=off.reduce(function(n,p){return n+p.units},0);
   $('#app').innerHTML='<button class="back" id="calcBack">→ الأساسية</button>'
   +'<h2 class="page" style="margin-top:0">احسب شقتك</h2>'
-  +'<p class="lead">اختار نوع مشروعك الأول، وشوف حسبتك على طول: المساحة والتميّز وشريحة الاستكمال، وهتدفع كام وإمتى.</p>'
+  +'<p class="lead">اختار نوع مشروعك الأول: اللي نزل ملحق أسعارها هتشوف ملخصها وتحدد مفضلتك، واللي لسه ما نزلتش هتحسب شقتك بالمساحة والتميّز المتوقع.</p>'
   +'<div class="kindcards">'
   +'<button class="kindcard official" data-kind="calcOff">'
   +'<span class="kc-tag">✓ تم الإعلان عن أسعارها</span>'
   +'<b>المشاريع اللي تم الإعلان عن أسعارها</b>'
-  +'<p>نزل ملحق أسعارها الرسمي، فحسبتك على سعر المتر الرسمي ونسب التميّز الفعلية في الملحق.</p>'
+  +'<p>نزل ملحق أسعارها الرسمي، فهتشوف ملخص المشروع من الملحق نفسه، وتحدد مفضلتك شقة شقة وكل شقة عليها حسبتها.</p>'
   +'<span class="kc-nums"><span><b>'+off.length+'</b> مشاريع</span><span><b>'+fmt(offUnits)+'</b> وحدة في الملحقات</span></span>'
-  +'<span class="kc-go">احسب على الأسعار الرسمية ←</span></button>'
+  +'<span class="kc-go">شوف الملخص وحدد مفضلتك ←</span></button>'
   +'<button class="kindcard pending" data-kind="calcPend">'
   +'<span class="kc-tag">○ لسه ما تمش الإعلان عن أسعارها</span>'
   +'<b>المشاريع التانية</b>'
@@ -1798,7 +2040,7 @@ function renderCalcKind(isOfficial){
   +(isOfficial?'المشاريع اللي تم الإعلان عن أسعارها':'المشاريع التانية')+'</h2>'
   +'<p class="lead">'
   +(isOfficial
-    ?list.length+' مشاريع نزل ملحق أسعارها الرسمي. افتح مشروعك واحسب شقتك على سعر المتر الرسمي ونسب التميّز الفعلية.'
+    ?list.length+' مشاريع نزل ملحق أسعارها الرسمي. افتح مشروعك شوف ملخصه من الملحق نفسه، وحدد مفضلتك وكل شقة عليها تفاصيلها وحسبتها.'
     :list.length+' مشروع لسه ملحق أسعارها ما نزلش. افتح مشروعك واحسب شقتك حسبة استرشادية بالمساحة والتميّز المتوقع وشريحة الاستكمال، لحد ما الملحق ينزل.')
   +'</p>'
   +chanceKeyBarHTML()
@@ -1821,37 +2063,51 @@ function favProjectCardHTML(p){
   return '<div class="card favcard"><div class="lbl">مفضلتك في '+esc(p.name)+' — '+n+' وحدة</div>'
   +'<p class="lead">'+esc(favPattern(p))+'</p>'
   +pickChipsHTML(p)
-  +'<p class="note">استكمال <span data-fav-tier-text>'+state.tier+'</span>% · عدّل براحتك أي وقت، والشيت بيطلع من «استخراج المفضلة» تحت على طول.</p>'
+  +'<p class="note">استكمال <span data-fav-tier-text>'+state.tier+'</span>% · عدّل براحتك أي وقت، واحفظها أو ابعتها من الكارت اللي تحت على طول.</p>'
   +'<div class="btnrow"><button class="btn ghost" data-edit-picks="'+p.id+'">عدّل الوحدات</button>'
   +'<button class="btn ghost" data-clear-picks="'+p.id+'">شيل الاختيارات دي</button></div></div>';
 }
-/* نقطة استخراج المفضلة: مكان الشيت الوحيد، وبيظهر بمجرد ما العميل يحدد مفضلته ويأكدها هنا */
-function favSheetCardHTML(){
+/* بعد التحديد اختيارين بس، من غير شاشات وسيطة: يحفظ الشيت عنده،
+   أو يبعته لمسارك واتساب على طول من هنا. */
+function favActionCardHTML(){
   var list=favProjects();
-  if(!list.length)return ''; /* الفارغة كارت واحد قصير في favConsultCardHTML، من غير تكرار */
-  var total=list.reduce(function(n,p){return n+favList(p.id).length},0);
-  return '<div class="card sendcard extractcard ready" id="favExtract"><div class="lbl">استخراج المفضلة — شيت مفضلتك '+total+' وحدة</div>'
-  +'<p class="lead">نزّل الشيت أو شايره من هنا. وإرساله لينا بيتم من «استشارة المفضلة» تحت، في خطوتين.</p>'
-  +'<div class="lbl" style="margin-top:14px">شريحة الاستكمال <small>— الشيت بيطلع عليها</small></div>'
-  +'<div class="chips">'+[100,50,25].map(function(t){
-      return '<button class="chip'+(state.tier===t?' on':'')+'" aria-pressed="'+(state.tier===t)+'" data-ftier="'+t+'">استكمال '+t+'%</button>';
-    }).join('')+'</div>'
-  +'<p class="savednote"><b>اختياراتك محفوظة على جهازك:</b> مفضلتك وشريحة الاستكمال يفضلوا معاك حتى لو قفلت الأبليكيشن وفتحته تاني على نفس الجهاز.</p>'
-  +'<div class="btnrow"><button class="btn navy" data-xlsx-all>تنزيل الشيت عندي (Excel)</button>'
-  +'<button class="btn ghost" data-share-all>شارك الشيت</button></div></div>';
-}
-function favConsultCardHTML(){
-  if(!favTotal()){
+  if(!list.length){
     return '<div class="card consultfavcard" id="favExtract"><div class="lbl">لسه ما حددتش مفضلة</div>'
-    +'<p class="lead">اختار مشروع من تحت، وبعده العمارة والدور، ودوس القلب جنب الشقق اللي تعجبك، وهتظهر هنا ومعاها الشيت.</p>'
+    +'<p class="lead">اختار مشروع من تحت، وبعده العمارة والدور، ودوس القلب جنب الشقق اللي تعجبك، وهتظهر هنا بعددها ومعاها اختيارين: تحفظها شيت عندك أو تبعتها لمسارك.</p>'
     +favNoticeShortHTML()
     +'<div class="btnrow"><button class="btn orange" data-scroll-favlist>شوف المشاريع وحدد بالقلب ↓</button>'
     +'<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(discussFavMsg())+'">أتناقش فيها معاكم قبل ما أحددها</a></div></div>';
   }
-  return '<div class="card consultfavcard"><div class="lbl">استشارة المفضلة — ابعتلنا مفضلتك ونتناقش فيها</div>'
-  +'<p class="lead">مفضلتك '+favTotal()+' وحدة. ادخل الاستشارة تبعتهالنا في خطوتين بالشيت وأهم تفاصيلها، ونراجعها معاك ونتكلم في الماستر بلان وفرصتك وخدمة أسبقية الحجز.</p>'
-  +sendSummaryHTML(favProjects())
-  +'<div class="btnrow"><button class="btn wa send-primary" data-go-consult-fav>ادخل استشارة المفضلة — الإرسال في خطوتين ←</button></div></div>';
+  var total=favTotal();
+  return '<div class="card sendcard extractcard ready" id="favExtract"><div class="lbl">مفضلتك جاهزة — '+total+' وحدة</div>'
+  +'<p class="lead">اختار تعمل بيها إيه: تحفظها عندك على الموبايل شيت إكسيل، أو تبعتها لمسارك واتساب ونتناقش فيها وفي خدمة أسبقية الحجز.</p>'
+  +'<div class="lbl" style="margin-top:14px">شريحة الاستكمال <small>— الشيت والرسالة بيطلعوا عليها</small></div>'
+  +'<div class="chips">'+[100,50,25].map(function(t){
+      return '<button class="chip'+(state.tier===t?' on':'')+'" aria-pressed="'+(state.tier===t)+'" data-ftier="'+t+'">استكمال '+t+'%</button>';
+    }).join('')+'</div>'
+  +(saveEnabled
+    ?'<p class="savednote"><b>اختياراتك محفوظة على جهازك</b> حتى لو قفلت الأبليكيشن وفتحته تاني على نفس الجهاز.</p>'
+    :'<p class="savednote"><b>اختياراتك مش محفوظة على الجهاز</b> — شغالة في الجلسة دي بس وهتتمسح أول ما تقفل الصفحة. تقدر تشغّل الحفظ من «بياناتك على الجهاز» في آخر الصفحة.</p>')
+  +'<div class="btnrow"><button class="btn navy" data-xlsx-all>احفظ الشيت عندي (Excel)</button>'
+  +'<button class="btn wa" data-send-all>ابعتها لمسارك واتساب</button></div></div>';
+}
+/* آخر شاشة المفضلة دائمًا: مفتاح الحفظ التلقائي على الجهاز،
+   وزرار محو البيانات المحفوظة بتأكيد يسمي اللي هيتمسح */
+function dataCardHTML(){
+  var erase=eraseConfirmOpen
+    ?'<div class="clearconfirm" role="alert"><b>متأكد؟</b> هيتمسح اللي محفوظ على جهازك: المفضلة، وشريحة الاستكمال، وآخر حساباتك، ومش هتقدر ترجّعهم.'
+     +'<div class="btnrow"><button class="btn danger" id="dataEraseYes">أيوه، امسح بياناتي</button>'
+     +'<button class="btn ghost" id="dataEraseNo">لأ، خلّي بياناتي</button></div></div>'
+    :'<div class="btnrow"><button class="btn danger-outline" id="dataErase">امسح بياناتي المحفوظة</button></div>';
+  return '<div class="card datacard" id="dataCard"><div class="lbl">بياناتك على الجهاز</div>'
+  +'<div class="datarow"><div class="datainf"><b>حفظ تلقائي على الجهاز</b>'
+  +'<small>'+(saveEnabled
+      ?'مفضلتك وشريحة الاستكمال وآخر حساباتك محفوظة على الجهاز ده، وتلاقيها لما ترجع.'
+      :'الحفظ مقفول: بياناتك شغالة في الجلسة دي بس، وهتتمسح أول ما تقفل الصفحة.')+'</small></div>'
+  +'<button class="switch'+(saveEnabled?' on':'')+'" id="saveToggle" type="button" role="switch"'
+  +' aria-checked="'+saveEnabled+'" aria-label="حفظ تلقائي على الجهاز"><span></span></button></div>'
+  +'<p class="note">البيانات دي على جهازك بس، ومش بتتبعت لمسارك إلا لو إنت بعتها بنفسك.</p>'
+  +erase+'</div>';
 }
 function favActionsHTML(){
   if(!favTotal())return '';
@@ -1886,23 +2142,20 @@ function renderFavList(){
   var hasFav=favTotal()>0;
   $('#app').innerHTML='<h2 class="page">وحداتك المفضلة</h2>'
   +(hasFav
-    ?'<p class="lead">دي اختياراتك من المشاريع اللي نزل ملحق أسعارها ('+official().length+' مشاريع). مفيش حد أدنى ولا أقصى، واستخرج الشيت من «استخراج المفضلة» على طول. أو اتناقش معانا الأول.</p>'
+    ?'<p class="lead">دي اختياراتك من المشاريع اللي نزل ملحق أسعارها ('+official().length+' مشاريع). مفيش حد أدنى ولا أقصى، وبعدها على طول: احفظ الشيت عندك أو ابعته لمسارك من الكارت اللي تحت.</p>'
      +favNoticeHTML()
     :'<p class="lead">افتح مشروع، اختار العمارة والدور براحتك، ودوس القلب جنب الشقق اللي تعجبك. المشاريع اللي نزل ملحق أسعارها ('+official().length+' مشاريع)، ومفيش حد أدنى ولا أقصى.</p>')
   +favActionsHTML()
   +favProjects().map(favProjectCardHTML).join('')
-  +favSheetCardHTML()
-  +favConsultCardHTML()
+  +favActionCardHTML()
   +'<h2 class="page" id="favProjectsHead" style="margin-top:26px">زوّد مفضلتك من المشاريع دي</h2>'
-  +'<p class="lead">افتح مشروع، اختار العمارة والدور، ودوس القلب جنب الشقق اللي تعجبك، وارجع هنا استخرج الشيت على طول.</p>'
+  +'<p class="lead">افتح مشروع، اختار العمارة والدور، ودوس القلب جنب الشقق اللي تعجبك، ومفضلتك هتظهر تحت بعددها ومعاها الحفظ والإرسال على طول.</p>'
   +chanceKeyBarHTML()
   +groupedCards(official(),'fav')
-  +'<p class="note" style="margin-top:18px">باقي المشاريع لسه ملحق أسعارها ما نزلش، والمفضلة هتتفتح لكل مشروع لما ملحقه ينزل. حسبتها دلوقتي في «احسب شقتك».</p>';
+  +'<p class="note" style="margin-top:18px">باقي المشاريع لسه ملحق أسعارها ما نزلش، والمفضلة هتتفتح لكل مشروع لما ملحقه ينزل. حسبتها دلوقتي في «احسب شقتك».</p>'
+  +dataCardHTML();
   bindCards($('#app'),'fav');
   bindExportButtons($('#app'));
-  $('#app').querySelectorAll('[data-go-consult-fav]').forEach(function(b){
-    b.onclick=function(){go('consultFav')};
-  });
   $('#app').querySelectorAll('[data-scroll-favlist]').forEach(function(b){
     b.onclick=function(){
       var el=document.getElementById('favProjectsHead');
@@ -1929,6 +2182,33 @@ function renderFavList(){
     state.favs={};state.tier=100;state.favFocus=null;state.favClearConfirm=false;savePersisted();
     renderTabs();renderFavList();window.scrollTo(0,0);
     toast('اتمسحت اختيارات المفضلة — ابدأ من جديد براحتك.');
+  };
+  var saveToggle=document.getElementById('saveToggle');
+  if(saveToggle)saveToggle.onclick=function(){
+    setSaveEnabled(!saveEnabled);
+    if(!saveEnabled)hideNoticeCard();
+    rerenderFav();
+    toast(saveEnabled
+      ?'الحفظ على الجهاز شغال — هتلاقي بياناتك لما ترجع.'
+      :'تمام — بياناتك شغالة في الجلسة دي بس، وهتتمسح أول ما تقفل الصفحة');
+  };
+  var dataErase=document.getElementById('dataErase');
+  if(dataErase)dataErase.onclick=function(){
+    eraseConfirmOpen=true;rerenderFav();
+    var yes=document.getElementById('dataEraseYes');
+    if(yes)yes.focus({preventScroll:true});
+    var dc=document.getElementById('dataCard');
+    if(dc)dc.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
+  };
+  var dataEraseNo=document.getElementById('dataEraseNo');
+  if(dataEraseNo)dataEraseNo.onclick=function(){eraseConfirmOpen=false;rerenderFav()};
+  var dataEraseYes=document.getElementById('dataEraseYes');
+  if(dataEraseYes)dataEraseYes.onclick=function(){
+    eraseUserData();
+    renderTabs();renderFavList();
+    var dc=document.getElementById('dataCard');
+    if(dc)dc.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
+    toast('اتمسحت بياناتك المحفوظة من الجهاز.');
   };
   $('#app').querySelectorAll('[data-clear-picks]').forEach(function(b){
     b.onclick=function(){
@@ -1963,6 +2243,9 @@ function renderFavList(){
 }
 
 /* ---------- صفحة المشروع ---------- */
+function tierWarnHTML(){
+  return '<div class="tierwarn"><b>خلي بالك:</b> لو حددت شريحة استكمال وما كملتهاش، بيتخصم <b>500 دولار</b>، ورد جدية الحجز ممكن ياخد حوالي <b>6 شهور</b>.</div>';
+}
 function tierSection(p){
   var pay={100:'خصم كاش 10% لو السداد خلال شهر من التخصيص',
            50:'النص التاني 4 أقساط ربع سنوية على سنة بدون فوائد',
@@ -1979,6 +2262,7 @@ function tierSection(p){
   +(chanceOf(p,state.tier)==='ملهاش فرصة'
     ?'<div class="warn">تنبيه: شريحة '+state.tier+'% ملهاش فرصة عمليًا في '+esc(p.name)+'. '+(p.official?'الدخول الحقيقي محتاج 100%.':'الدخول بيها مخاطرة بجدية الحجز.')+'</div>'
     :'')
+  +tierWarnHTML()
   +'</div>';
 }
 function bindGoFav(p){
@@ -2037,12 +2321,11 @@ function renderProject(p){
   +(picking
     ?'<p class="heronote"><b>ملحق الأسعار</b> هو القائمة الرسمية بأسعار كل شقة، و<b>التميّز</b> نسبة زيادة على سعر المتر حسب موقع الشقة ودورها. اختار العمارة والدور تحت، ودوس القلب جنب الشقق اللي تعجبك.</p>'
     :p.official
-      ?'<p class="heronote"><b>ملحق الأسعار</b> نزل رسميًا، وسعر المتر ونسب التميّز تحت من الملحق نفسه. <b>التميّز</b> نسبة زيادة على سعر المتر حسب موقع الشقة ودورها.</p>'
+      ?'<p class="heronote"><b>ملحق الأسعار</b> نزل رسميًا، فاللي تحت ملخص المشروع من الملحق نفسه: سعر المتر والمساحات وأقل وأكبر شقة وفرصة كل شريحة. تفاصيل كل شقة وحسبتها هتلاقيها وانت بتحدد مفضلتك.</p>'
       :'<p class="heronote">لسه <b>ملحق الأسعار</b> ما نزلش — وهو القائمة الرسمية بأسعار كل شقة — و<b>التميّز</b> نسبة زيادة على سعر المتر حسب موقع الشقة ودورها، فحسبتك تحت تقديرية لحد ما الملحق ينزل.</p>')
   +'</div></div>'
-  +(picking?officialRangeHTML(p):'')
   +'<div id="tierWrap">'+tierSection(p)+'</div>'
-  +'<div id="projBody">'+(picking?favSectionHTML(p):calcSectionHTML(p))+'</div>'
+  +'<div id="projBody">'+projBodyHTML(p)+'</div>'
   +(picking?'<button class="seeunits" id="seeUnitsBtn" type="button">شوف الشقق ↓</button>':'');
   $('#backBtn').onclick=function(){go(state.backTo)};
   bindSeeUnits(p);
@@ -2050,25 +2333,22 @@ function renderProject(p){
   if(shareBtn)shareBtn.onclick=function(){shareProject(p,shareBtn)};
   bindTier(p);
   bindGoFav(p);
-  if(picking)bindFavSection(p);else bindCalcSection(p);
+  bindProjBody(p);
   observeReveals($('#app'));
 }
 
-/* ---------- حسبة المشروع: رسمي بأسعار ملحقه، أو استرشادية لحد ما ملحقه ينزل ---------- */
+/* ---------- حسبة المشروع اللي ملحقه لسه ما نزلش: مساحة وتميّز متوقع،
+   استرشادية لحد ما الملحق ينزل، ومفيهاش مفضلة ---------- */
 function calcSectionHTML(p){
-  var areas=p.official?areasOf(p):p.areas;
-  var dists=p.official?distsOf(p):p.dist;
+  var areas=p.areas,dists=p.dist;
   if(areas.indexOf(state.area)<0)state.area=areas[0];
   if(dists.indexOf(state.dist)<0)state.dist=dists[0];
   var c=calcFromTotal(state.area*p.price*(1+state.dist/100),state.tier);
-  return '<div class="card"><div class="lbl">مساحة الشقة'
-  +(p.official?' <small>— المساحات الموجودة فعلًا في ملحق الأسعار</small>':'')+'</div>'
+  return '<div class="card"><div class="lbl">مساحة الشقة</div>'
   +'<div class="chips">'+areas.map(function(a){
       return '<button class="chip'+(state.area===a?' on':'')+'" aria-pressed="'+(state.area===a)+'" data-area="'+a+'">'+a+' م²</button>';
     }).join('')+'</div>'
-  +'<div class="lbl">التميّز '+(p.official
-      ?'<small>— نسب التميّز الفعلية في ملحق الأسعار</small>'
-      :'<small>— تقديري لحد نزول الملحق</small>')+'</div>'
+  +'<div class="lbl">التميّز <small>— تقديري لحد نزول الملحق</small></div>'
   +'<div class="chips">'+dists.map(function(d){
       return '<button class="chip'+(state.dist===d?' on':'')+'" aria-pressed="'+(state.dist===d)+'" data-dist="'+d+'">'+d+'%</button>';
     }).join('')+'</div></div>'
@@ -2085,21 +2365,17 @@ function calcSectionHTML(p){
   +'<div class="da">'+usd(c.due)+' $<small>'+egpApprox(c.due)+'</small></div></div>'
   +'<details><summary>هتدفع كام وإمتى — كل المراحل بالتفصيل</summary>'
   +linesHTML(p,state.tier,c)
-  +'<p class="note">'+rateNote()+' '
-  +(p.official
-    ?'الحسبة على سعر المتر الرسمي والمساحة والتميّز اللي اخترتهم، وعلى مساحة الشقة بس من غير قيمة حديقة أو روف لو موجودين.'
-    :'التميّز تقديري.')
-  +'</p></details>'
+  +'<p class="note">'+rateNote()+' التميّز تقديري لحد ما ملحق الأسعار ينزل.</p></details>'
   +'<p class="note">مهتم؟ ابعت اهتمامك وهنشرحلك.</p>'
   +'<div class="btnrow"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(interestMsg(p))+'">أنا مهتم بالمشروع ده — كلمني واتساب</a></div></div>';
 }
 function bindCalcSection(p,rerender){
   var again=rerender||function(){refreshBodyKeepFocus(p)};
   $('#app').querySelectorAll('[data-area]').forEach(function(b){
-    b.onclick=function(){state.area=+b.getAttribute('data-area');again()};
+    b.onclick=function(){state.area=+b.getAttribute('data-area');savePersisted();again()};
   });
   $('#app').querySelectorAll('[data-dist]').forEach(function(b){
-    b.onclick=function(){state.dist=+b.getAttribute('data-dist');again()};
+    b.onclick=function(){state.dist=+b.getAttribute('data-dist');savePersisted();again()};
   });
 }
 /* ---------- اختيار الوحدات في صفحة المشروع الرسمي، والاستخراج من المفضلة ---------- */
@@ -2121,7 +2397,7 @@ function areasOf(p){
 }
 function floorsOf(p,b){
   var seen={};
-  FAV_UNITS[p.id].forEach(function(u){if(u[0]===b)seen[u[2]]=1});
+  FAV_UNITS[p.id].forEach(function(u){if(b==='all'||u[0]===b)seen[u[2]]=1});
   return Object.keys(seen).map(Number).sort(function(a,b2){return a-b2});
 }
 function extraLabel(u){
@@ -2133,125 +2409,132 @@ function heartBtnHTML(key,on,label){
   +' aria-label="'+(label?label+'، ':'')+(on?'في مفضلتك، دوس القلب للإزالة':'دوس القلب تضيفها لمفضلتك')+'"'
   +' title="'+(on?'في مفضلتك':'ضيفها لمفضلتي')+'">'+HEART_SVG+'</button>';
 }
+/* كارت شقة مضغوط ومنسق: رقم الشقة والعمارة، القلب، الدور والمساحة
+   والغرف والتميّز في سطر، والإجمالي الكلي ومبلغ الاستكمال في سطر،
+   وباقي التفاصيل والحسبة ورا زرارها. */
 function unitCardHTML(p,u,favs){
   var key=unitKey(u),on=favs.indexOf(key)>=0,calc=calcFromTotal(u[8],state.tier),due=calc.due;
   return '<article class="unitcard'+(on?' fav':'')+'" data-unit="'+key+'">'
-  +'<div class="uc-top"><span class="uc-title">شقة '+aptNo(p,u)+'</span>'
+  +'<div class="uc-top"><span class="uc-title">شقة '+aptNo(p,u)
+  +' <small>· عمارة '+u[0]+'</small></span>'
+  +'<button class="uc-details" data-details="'+key+'">التفاصيل والحسبة</button>'
   +heartBtnHTML(key,on,'عمارة '+u[0]+' شقة '+aptNo(p,u)+' '+(FLOOR_NAMES[u[2]]||''))
   +'</div>'
-  +'<div class="uc-badges"><span class="floor">'+(FLOOR_NAMES[u[2]]||('دور '+u[2]))+'</span>'
-  +'<span class="dist">تميّز '+u[6]+'%</span>'
-  +'<span>'+u[3]+' م²'+(u[4]?' + '+extraLabel(u):'')+'</span>'
-  +'<span>'+esc(u[5])+'</span>'
-  +'<span>سعر المتر بعد التميّز '+fmt(u[7])+' ج</span></div>'
-  +'<div class="uc-price"><div class="uc-total"><small>إجمالي الوحدة شامل التميّز'
-  +(u[4]?' و'+(u[2]===7?'الروف':'الحديقة'):'')+'</small>'
-  +'<b>'+usd(u[8])+' $</b><span>'+egpApprox(u[8])+'</span></div>'
-  +'<div class="uc-allin"><small>الإجمالي الكلي شامل المصاريف والصيانة</small>'
-  +'<b>'+usd(calc.allIn)+' $</b><span>'+egpApprox(calc.allIn)
-  +(state.tier===100?' · بعد خصم الكاش 10%':state.tier===25?' · قبل فوائد البنك المركزي':'')
-  +'</span></div></div>'
-  +'<div class="uc-due"><span>مبلغ الاستكمال خلال شهر<small>'
-  +(due>0?'شريحة '+state.tier+'% · بعد خصم جدية الحجز':'جدية الحجز غطت مبلغ الاستكمال')
-  +'</small></span><b>'+usd(due)+' $<small>'+egpApprox(due)+'</small></b></div>'
-  +'<div class="uc-actions"><button class="btn ghost details" data-details="'+key+'">التفاصيل والحسبة</button></div>'
+  +'<div class="uc-meta"><span class="floor">'+(FLOOR_NAMES[u[2]]||('دور '+u[2]))+'</span>'
+  +'<span aria-hidden="true">·</span><span>'+u[3]+' م²'+(u[4]?' + '+extraLabel(u):'')+'</span>'
+  +'<span aria-hidden="true">·</span><span>'+esc(u[5])+'</span>'
+  +'<span aria-hidden="true">·</span><span class="dist">تميّز '+u[6]+'%</span></div>'
+  +'<div class="uc-money"><div><small>الإجمالي الكلي شامل المصاريف والصيانة</small>'
+  +'<b>'+usd(calc.allIn)+' $</b><span>'+egpShort(calc.allIn)+'</span></div>'
+  +'<div class="due"><small>الاستكمال خلال شهر · شريحة '+state.tier+'%</small>'
+  +'<b>'+usd(due)+' $</b><span>'+egpShort(due)+'</span></div></div>'
   +'</article>';
 }
-/* تحديد المفضلة بأسهل طريقة: اختار العمارة، وبعدها الدور، فتظهر شقق
-   العمارة في الدور ده كلها برقمها وتفاصيلها ونسبة تميّزها، وحدد يدوي
-   بالقلب براحتك. نسبة التميّز اختيارية: اللي عايز نسبة معينة يختارها،
-   واللي مش عايز يختار من غير ما يحط نسبة. مفيش ترتيبات ولا فلاتر تانية
-   ولا إعادة ترتيب أولويات. */
+/* تحديد المفضلة بالشكل القديم المنسق: العماير فوق بأرقامها ومعاها
+   كل العماير، والأدوار تحتها بأسماء مختصرة، ونسبة التميّز اختيارية
+   بسيطة. الشقق تظهر بكروت مضغوطة وحدد يدوي بالقلب براحتك،
+   من غير ترتيبات ولا فلاتر تانية. */
 function favSectionHTML(p){
   var units=FAV_UNITS[p.id],favs=favList(p.id),bldgs=buildingsOf(p);
-  if(bldgs.indexOf(state.bldg)<0)state.bldg=bldgs[0];
+  if(state.bldg!=='all'&&bldgs.indexOf(state.bldg)<0)state.bldg=bldgs[0];
   var floors=floorsOf(p,state.bldg);
   if(floors.indexOf(state.pickFloor)<0)state.pickFloor=floors[0];
+  function inBldg(u){return state.bldg==='all'||u[0]===state.bldg}
   function chosenIn(test){return favs.filter(function(k){
     var u=unitByKey(p,k);return u&&test(u)}).length}
-  var bldgHTML;
-  if(bldgs.length>12){
-    bldgHTML='<select id="pickBldgSel" aria-label="اختار العمارة">'
-    +bldgs.map(function(b){
-        var n=units.filter(function(u){return u[0]===b}).length;
-        var f=chosenIn(function(u){return u[0]===b});
-        return '<option value="'+b+'"'+(state.bldg===b?' selected':'')+'>عمارة '+b+' ('+n+' شقة)'+(f?' ★'+f:'')+'</option>';
-      }).join('')+'</select>';
-  }else{
-    bldgHTML='<div class="chips">'+bldgs.map(function(b){
-        var n=units.filter(function(u){return u[0]===b}).length;
-        var f=chosenIn(function(u){return u[0]===b});
-        return '<button class="chip'+(state.bldg===b?' on':'')+'" aria-pressed="'+(state.bldg===b)
-          +'" data-bldg="'+b+'">عمارة '+b+' ('+n+')'+(f?' ★'+f:'')+'</button>';
-      }).join('')+'</div>';
-  }
-  var floorHTML='<div class="chips">'+floors.map(function(f){
-      var n=units.filter(function(u){return u[0]===state.bldg&&u[2]===f}).length;
-      var c=chosenIn(function(u){return u[0]===state.bldg&&u[2]===f});
-      return '<button class="chip'+(state.pickFloor===f?' on green':'')+'" aria-pressed="'+(state.pickFloor===f)
-        +'" data-floor="'+f+'">'+(FLOOR_NAMES[f]||('دور '+f))+' ('+n+')'+(c?' ★'+c:'')+'</button>';
+  /* العماير فوق بأرقامها زي ما هي، وقبلها خيار كل العماير */
+  var bldgHTML='<div class="pickopts bldgopts">'
+  +'<button class="pickopt all'+(state.bldg==='all'?' on':'')+'" aria-pressed="'+(state.bldg==='all')
+    +'" data-bldg="all" aria-label="كل العماير، '+units.length+' شقة">كل العماير'
+    +(chosenIn(function(){return true})?' ★'+chosenIn(function(){return true}):'')+'</button>'
+  +bldgs.map(function(b){
+      var n=units.filter(function(u){return u[0]===b}).length;
+      var f=chosenIn(function(u){return u[0]===b});
+      return '<button class="pickopt'+(state.bldg===b?' on':'')+'" aria-pressed="'+(state.bldg===b)
+        +'" data-bldg="'+b+'" aria-label="عمارة '+b+'، '+n+' شقة'+(f?'، منها '+f+' في مفضلتك':'')+'">'
+        +b+(f?' ★'+f:'')+'</button>';
     }).join('')+'</div>';
-  var inFloor=units.filter(function(u){return u[0]===state.bldg&&u[2]===state.pickFloor});
+  /* الأدوار تحت العماير بحاجة بسيطة: أسماء مختصرة وعدد شققها */
+  var floorHTML='<div class="pickopts">'+floors.map(function(f){
+      var n=units.filter(function(u){return inBldg(u)&&u[2]===f}).length;
+      var c=chosenIn(function(u){return inBldg(u)&&u[2]===f});
+      return '<button class="pickopt'+(state.pickFloor===f?' on green':'')+'" aria-pressed="'+(state.pickFloor===f)
+        +'" data-floor="'+f+'" aria-label="'+(FLOOR_NAMES[f]||('دور '+f))+'، '+n+' شقة">'
+        +(FLOOR_SHORT[f]||('دور '+f))+' ('+n+')'+(c?' ★'+c:'')+'</button>';
+    }).join('')+'</div>';
+  var inFloor=units.filter(function(u){return inBldg(u)&&u[2]===state.pickFloor});
   var distSeen={};inFloor.forEach(function(u){distSeen[u[6]]=1});
   var dists=Object.keys(distSeen).map(Number).sort(function(a,b){return a-b});
   if(state.pickDist!=='all'&&dists.indexOf(state.pickDist)<0)state.pickDist='all';
-  var distHTML='<div class="chips">'
-  +'<button class="chip'+(state.pickDist==='all'?' on green':'')+'" aria-pressed="'+(state.pickDist==='all')
-    +'" data-pdist="all">من غير نسبة تميّز — الكل ('+inFloor.length+')</button>'
+  /* نسبة التميّز اختيارية وبسيطة: الكل أو نسبة معينة */
+  var distHTML='<div class="pickopts">'
+  +'<button class="pickopt'+(state.pickDist==='all'?' on green':'')+'" aria-pressed="'+(state.pickDist==='all')
+    +'" data-pdist="all">الكل ('+inFloor.length+')</button>'
   +dists.map(function(d){
       var n=inFloor.filter(function(u){return u[6]===d}).length;
-      var c=chosenIn(function(u){return u[0]===state.bldg&&u[2]===state.pickFloor&&u[6]===d});
-      return '<button class="chip'+(state.pickDist===d?' on green':'')+'" aria-pressed="'+(state.pickDist===d)
-        +'" data-pdist="'+d+'">تميّز '+d+'% ('+n+')'+(c?' ★'+c:'')+'</button>';
+      var c=chosenIn(function(u){return inBldg(u)&&u[2]===state.pickFloor&&u[6]===d});
+      return '<button class="pickopt'+(state.pickDist===d?' on green':'')+'" aria-pressed="'+(state.pickDist===d)
+        +'" data-pdist="'+d+'" aria-label="تميّز '+d+'%، '+n+' شقة">'+d+'% ('+n+')'+(c?' ★'+c:'')+'</button>';
     }).join('')+'</div>';
   var shown=inFloor.filter(function(u){return state.pickDist==='all'||u[6]===state.pickDist})
-    .sort(function(a,b){return a[1]-b[1]});
+    .sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
   return '<div class="card" id="favPicker">'
-  +'<div class="lbl">١ · اختار العمارة</div>'+bldgHTML
-  +'<div class="lbl">٢ · اختار الدور</div>'+floorHTML
-  +'<div class="lbl">٣ · نسبة التميّز <small>— اختيارية، أو سيبها «من غير نسبة» وشوف الكل</small></div>'+distHTML
-  +'<p class="hint" aria-live="polite">شقق عمارة <b>'+state.bldg+'</b> · <b>'
+  +'<div class="pickline"><div class="picklbl">العمارة</div>'+bldgHTML+'</div>'
+  +'<div class="pickline"><div class="picklbl">الدور</div>'+floorHTML+'</div>'
+  +'<div class="pickline"><div class="picklbl">نسبة التميّز <small>— اختيارية، سيبها «الكل» لو مش عايز نسبة معينة</small></div>'+distHTML+'</div>'
+  +'<p class="pickhint" aria-live="polite"><b>'
+  +(state.bldg==='all'?'كل العماير':'عمارة '+state.bldg)+'</b> · <b>'
   +(FLOOR_NAMES[state.pickFloor]||('دور '+state.pickFloor))+'</b>'
   +(state.pickDist==='all'?'':' · تميّز <b>'+state.pickDist+'%</b>')
-  +' — '+shown.length
-  +' شقة. دوس القلب جنب الشقة اللي تعجبك فتتضاف لمفضلتك، ودوسه تاني تشيلها.</p>'
+  +' — '+shown.length+' شقة. دوس على الكارت تشوف تفاصيل الشقة وحسبتها، ودوس القلب جنب اللي تعجبك تضيفها لمفضلتك، ودوسه تاني تشيلها.</p>'
   +'<div class="unitgrid">'+shown.map(function(u){return unitCardHTML(p,u,favs)}).join('')+'</div>'
-  +'<p class="note">مبلغ الاستكمال خلال شهر بعد خصم جدية الحجز المدفوعة، وغير شامل المصاريف الإدارية 1.5% '
+  +'<p class="note">الإجمالي الكلي شامل المصاريف والصيانة'
+  +(state.tier===100?' وبعد خصم الكاش 10%':state.tier===25?' وقبل فوائد البنك المركزي':'')
+  +'، ومبلغ الاستكمال خلال شهر بعد خصم جدية الحجز المدفوعة، وغير شامل المصاريف الإدارية 1.5% '
   +'اللي بتتدفع في نفس الشهر، ولا وديعة الصيانة عند الاستلام. '+rateNote()+'</p>'
   +'</div>'
   +'<div id="favTail">'+favTailHTML(p)+'</div>';
 }
+/* وهو بيحدد، مفضلته ظاهرة تحت بعددها، وبعدها على طول اختيارين بس:
+   يحفظها شيت عنده، أو يبعتها لمسارك — من غير ما يلف على شاشات تانية. */
 function favTrayHTML(p){
-  var favs=favList(p.id);
-  if(!favs.length)return '';
-  return '<div class="tray"><div class="tn">'+favs.length+'</div>'
-  +'<div class="tl"><b>وحدة في مفضلتك في '+esc(p.name)+'</b><br>'
-  +'زوّد أو نقص براحتك · استكمال '+state.tier+'%</div>'
-  +'<button class="btn orange" data-go-fav>'
-    +'روح لصفحة المفضلة ←</button>'
+  var total=favTotal();
+  if(!total)return '';
+  var here=favList(p.id).length,projects=favProjects().length;
+  return '<div class="tray"><div class="tn">'+total+'</div>'
+  +'<div class="tl"><b>وحدة في مفضلتك</b><br>'
+  +(projects>1?'منها '+here+' في '+esc(p.name)+' · ':'')
+  +'استكمال '+state.tier+'% · زوّد أو نقص براحتك</div>'
+  +'<div class="tray-actions"><button class="btn navy" data-tray-save>احفظ الشيت عندي</button>'
+  +'<button class="btn wa" data-tray-send>ابعتها لمسارك واتساب</button></div>'
   +'</div>';
+}
+function bindFavTray(){
+  document.querySelectorAll('[data-tray-save]').forEach(function(b){
+    b.onclick=function(){downloadFavSheet(favProjects())};
+  });
+  document.querySelectorAll('[data-tray-send]').forEach(function(b){
+    b.onclick=function(){openSendSheet(favProjects())};
+  });
 }
 function favTailHTML(p){return favSheetHTML(p)+favTrayHTML(p)}
 function refreshFavTail(p){
   var t=document.getElementById('favTail');
   if(!t)return;
   t.innerHTML=favTailHTML(p);
-  bindFavSheet(p);bindGoFav(p);
+  bindFavSheet(p);bindFavTray();
 }
 function bindFavSection(p){
   $('#app').querySelectorAll('[data-bldg]').forEach(function(b){
     b.onclick=function(){
-      state.bldg=+b.getAttribute('data-bldg');
-      state.pickFloor=floorsOf(p,state.bldg)[0];
+      var v=b.getAttribute('data-bldg');
+      state.bldg=(v==='all'?'all':+v);
+      /* الدور يفضل زي ما هو لو موجود في الاختيار الجديد */
+      var floors=floorsOf(p,state.bldg);
+      if(floors.indexOf(state.pickFloor)<0)state.pickFloor=floors[0];
       refreshBodyKeepFocus(p);
     };
   });
-  var sel=document.getElementById('pickBldgSel');
-  if(sel)sel.onchange=function(){
-    state.bldg=+sel.value;
-    state.pickFloor=floorsOf(p,state.bldg)[0];
-    refreshBodyKeepFocus(p);
-  };
   $('#app').querySelectorAll('[data-floor]').forEach(function(b){
     b.onclick=function(){state.pickFloor=+b.getAttribute('data-floor');refreshBodyKeepFocus(p)};
   });
@@ -2265,10 +2548,15 @@ function bindFavSection(p){
   $('#app').querySelectorAll('[data-heart]').forEach(function(b){
     b.onclick=function(){toggleFav(p,b.getAttribute('data-heart'))};
   });
-  $('#app').querySelectorAll('[data-details]').forEach(function(b){
-    b.onclick=function(){openUnitSheet(p,b.getAttribute('data-details'))};
+  /* الدوس على الكارت نفسه أو أي حاجة فيه يفتح تفاصيل الشقة وحسبتها،
+     والقلب بس هو اللي يضيف للمفضلة من غير ما يفتح التفاصيل */
+  $('#app').querySelectorAll('.unitcard').forEach(function(card){
+    card.onclick=function(e){
+      if(e.target.closest('[data-heart]'))return;
+      openUnitSheet(p,card.getAttribute('data-unit'));
+    };
   });
-  bindFavSheet(p);
+  bindFavSheet(p);bindFavTray();
 }
 /* دوسة القلب تحدث مكانها بس: القلب وعدادات المفضلة وشريطها،
    من غير إعادة رسم الصفحة ولا صورتها ولا كروتها */
@@ -2287,37 +2575,35 @@ function syncFavUnit(p,key){
 }
 function syncPickChips(p){
   var units=FAV_UNITS[p.id],favs=favList(p.id);
+  function inBldg(u){return state.bldg==='all'||u[0]===state.bldg}
   function chosenIn(test){return favs.filter(function(k){
     var u=unitByKey(p,k);return u&&test(u)}).length}
   document.querySelectorAll('[data-bldg]').forEach(function(b){
-    var bn=+b.getAttribute('data-bldg');
-    var n=units.filter(function(u){return u[0]===bn}).length;
-    var f=chosenIn(function(u){return u[0]===bn});
-    b.textContent='عمارة '+bn+' ('+n+')'+(f?' ★'+f:'');
-  });
-  var sel=document.getElementById('pickBldgSel');
-  if(sel)Array.prototype.forEach.call(sel.options,function(o){
-    var bn=+o.value;
-    var n=units.filter(function(u){return u[0]===bn}).length;
-    var f=chosenIn(function(u){return u[0]===bn});
-    o.textContent='عمارة '+bn+' ('+n+' شقة)'+(f?' ★'+f:'');
+    var v=b.getAttribute('data-bldg');
+    if(v==='all'){
+      var f=chosenIn(function(){return true});
+      b.textContent='كل العماير'+(f?' ★'+f:'');
+    }else{
+      var bn=+v,f2=chosenIn(function(u){return u[0]===bn});
+      b.textContent=bn+(f2?' ★'+f2:'');
+    }
   });
   document.querySelectorAll('[data-floor]').forEach(function(b){
     var fl=+b.getAttribute('data-floor');
-    var n=units.filter(function(u){return u[0]===state.bldg&&u[2]===fl}).length;
-    var c=chosenIn(function(u){return u[0]===state.bldg&&u[2]===fl});
-    b.textContent=(FLOOR_NAMES[fl]||('دور '+fl))+' ('+n+')'+(c?' ★'+c:'');
+    var n=units.filter(function(u){return inBldg(u)&&u[2]===fl}).length;
+    var c=chosenIn(function(u){return inBldg(u)&&u[2]===fl});
+    b.textContent=(FLOOR_SHORT[fl]||('دور '+fl))+' ('+n+')'+(c?' ★'+c:'');
   });
   document.querySelectorAll('[data-pdist]').forEach(function(b){
     var v=b.getAttribute('data-pdist');
     if(v==='all'){
-      var n=units.filter(function(u){return u[0]===state.bldg&&u[2]===state.pickFloor}).length;
-      b.textContent='من غير نسبة تميّز — الكل ('+n+')';
+      var n=units.filter(function(u){return inBldg(u)&&u[2]===state.pickFloor}).length;
+      b.textContent='الكل ('+n+')';
     }else{
       var d=+v;
-      var n2=units.filter(function(u){return u[0]===state.bldg&&u[2]===state.pickFloor&&u[6]===d}).length;
-      var c2=chosenIn(function(u){return u[0]===state.bldg&&u[2]===state.pickFloor&&u[6]===d});
-      b.textContent='تميّز '+d+'% ('+n2+')'+(c2?' ★'+c2:'');
+      var n2=units.filter(function(u){return inBldg(u)&&u[2]===state.pickFloor&&u[6]===d}).length;
+      var c2=chosenIn(function(u){return inBldg(u)&&u[2]===state.pickFloor&&u[6]===d});
+      b.textContent=d+'% ('+n2+')'+(c2?' ★'+c2:'');
     }
   });
 }
@@ -2328,6 +2614,7 @@ function syncFavUI(p,changedKeys,added){
   updateFavTabCount();
 }
 function toggleFav(p,key){
+  var totalBefore=favTotal();
   var favs=favList(p.id).slice(),i=favs.indexOf(key),added=i<0;
   if(i>=0){favs.splice(i,1)}
   else{favs.push(key)} /* مفيش حد أدنى ولا حد أقصى: العميل يحدد مفضلته زي ما هو عايز خالص */
@@ -2340,8 +2627,10 @@ function toggleFav(p,key){
     var h=document.querySelector('[data-heart="'+key+'"]');
     if(h)h.focus({preventScroll:true});
   }
-  if(added&&favs.length===1)
-    toast('حددت أول وحدة — كمّل براحتك، أو استخرج الشيت من «المفضلة».');
+  /* أول شقة مفضلة خالص: كارت الحفظ الهادي بدل التوست، مرة واحدة بس */
+  if(added&&totalBefore===0&&saveEnabled&&!noticeSeen)showNoticeCard();
+  else if(added&&favs.length===1)
+    toast('حددت أول وحدة — كمّل براحتك، أو احفظها شيت أو ابعتها لمسارك من تحت.');
 }
 function unitByKey(p,key){
   return FAV_UNITS[p.id].filter(function(u){return unitKey(u)===key})[0];
@@ -2357,13 +2646,10 @@ function favSheetHTML(p){
       var u=unitByKey(p,key);
       return '<div class="favitem">'
       +'<div class="inf"><b>عمارة '+u[0]+' · شقة '+aptNo(p,u)+'</b> · '+(FLOOR_NAMES[u[2]]||('دور '+u[2]))
-      +'<small>'+u[3]+' م²'+(u[4]?' + حديقة '+u[4]+' م²':'')+' · '+esc(u[5])+' · تميّز '+u[6]+'% · إجمالي '+usd(u[8])+' $ ('+egpApprox(u[8])+')</small></div>'
+      +'<small>'+u[3]+' م²'+(u[4]?' + '+extraLabel(u):'')+' · '+esc(u[5])+' · تميّز '+u[6]+'% · إجمالي '+usd(u[8])+' $ ('+egpApprox(u[8])+')</small></div>'
       +'<button class="mini" data-del="'+key+'" aria-label="شيل عمارة '+u[0]+' شقة '+aptNo(p,u)+' من اختياراتك">✕</button></div>';
     }).join('')
-  +'<p class="note">الاستخراج من «المفضلة» بس.</p>'
-  +'<div class="btnrow"><button class="btn orange" data-go-fav>'
-  +'روح لصفحة المفضلة ←'
-  +'</button></div></div>';
+  +'</div>';
 }
 function bindFavSheet(p){
   $('#app').querySelectorAll('[data-del]').forEach(function(b){
@@ -2418,41 +2704,47 @@ function zipStore(files){
 }
 function colName(n){var s='';n++;while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
 /* الشيت المحفوظ عند العميل: كل تفاصيل الوحدة + هيسدد إمتى وكام على شريحته */
-function xlsxColumns(){
+function xlsxColumns(p,units){
+  var hasGarden=units.some(function(u){return u[4]&&u[2]!==7});
+  var hasRoof=units.some(function(u){return u[4]&&u[2]===7});
+  var hasModel=units.some(function(u){return u[10]});
   var cols=[
-    {h:'م',w:7},{h:'العمارة',w:11},{h:'الشقة',w:10},{h:'الدور',w:16},
-    {h:'المساحة (م²)',w:12},{h:'الحديقة (م²)',w:12},{h:'التقسيم',w:12},{h:'التميّز',w:10},
+    {h:'الأولوية',w:10},{h:'العمارة',w:11},{h:'الشقة',w:10},{h:'الدور',w:16},
+    {h:'المساحة (م²)',w:12}
+  ];
+  if(hasGarden)cols.push({h:'الحديقة (م²)',w:12});
+  if(hasRoof)cols.push({h:'الرووف (م²)',w:12});
+  cols.push({h:'التقسيم',w:18},{h:'التميّز',w:10},
     {h:'سعر المتر قبل التميّز (ج)',w:18},{h:'سعر المتر بعد التميّز (ج)',w:18},
     {h:'إجمالي الوحدة (ج — مرجع الملحق)',w:20},{h:'إجمالي الوحدة ($)',w:16},
-    {h:'جدية الحجز عند التسجيل ($)',w:18},{h:'مصاريف الدراسة عند التسجيل ($)',w:18}
-  ];
+    {h:'جدية الحجز عند التسجيل ($)',w:18},{h:'مصاريف الدراسة عند التسجيل ($)',w:18});
   if(state.tier===100)
-    cols.push({h:'خصم الكاش 10% — بشرط إتمام السداد خلال شهر من التخصيص ($)',w:24});
+    cols.push({h:'خصم الكاش 10% — محسوب أصلًا جوه المطلوب اللي بعده، ما يتخصمش تاني، وبشرط إتمام السداد خلال شهر من التخصيص ($)',w:26});
   cols.push({h:'المطلوب خلال شهر من التخصيص — استكمال '+state.tier+'% بعد خصم الجدية ($)',w:26});
-  cols.push({h:'المطلوب خلال شهر تقريبًا بالجنيه بسعر يوم '+FX_DATE,w:24});
+  cols.push({h:'المطلوب خلال شهر بالجنيه تقريبًا بسعر يوم '+FX_DATE+' (ج)',w:24});
   if(state.tier===50)
     cols.push({h:'القسط ربع السنوي الواحد × 4 — الـ50% الباقية على سنة بدون فوائد، أول قسط بعد 3 شهور من نهاية فترة الاستكمال ($)',w:30});
   if(state.tier===25){
     cols.push({h:'قسط التكملة ربع السنوي الواحد × 8 — بيكمّل لحد 50% ($)',w:26});
     cols.push({h:'القسط ربع السنوي الواحد × 12 — الـ50% الباقية على 3 سنين بسعر البنك المركزي، قبل الفوائد ($)',w:30});
   }
-  cols.push({h:'مصاريف إدارية 1.5% خلال شهر من التخصيص ($)',w:22});
-  cols.push({h:'وديعة صيانة 10% عند الاستلام ($)',w:20});
+  cols.push({h:'مصاريف إدارية ومجلس أمناء 1.5% من إجمالي الوحدة — خلال شهر من التخصيص ($)',w:24});
+  cols.push({h:'وديعة صيانة 10% من إجمالي الوحدة'+(maintEstimated(p)?' (تقديرية)':'')+' — عند الاستلام ($)',w:24});
   cols.push({h:'الإجمالي الكلي شامل المصاريف والصيانة'+(state.tier===25?' قبل فوائد البنك المركزي':'')+' ($)',w:24});
   cols.push({h:'شريحة الاستكمال',w:14});
   cols.push({h:'التسليم',w:16});
   cols.push({h:'كود الوحدة',w:22});
-  cols.push({h:'النموذج',w:13});
+  if(hasModel)cols.push({h:'النموذج',w:13});
   return cols;
 }
 function payScheduleNote(p){
   var base='مواعيد السداد على شريحة '+state.tier+'%: جدية الحجز ومصاريف الدراسة عند التسجيل، ';
   if(state.tier===100)
-    base+='والمطلوب بعد خصم الكاش 10% والمصاريف الإدارية خلال شهر من التخصيص، ';
+    base+='والمطلوب بعد خصم الكاش 10% والمصاريف الإدارية ومجلس الأمناء 1.5% خلال شهر من التخصيص، ';
   else if(state.tier===50)
-    base+='والمطلوب والمصاريف الإدارية خلال شهر من التخصيص، ثم 4 أقساط ربع سنوية على سنة بدون فوائد أولها بعد 3 شهور من نهاية فترة الاستكمال، ';
+    base+='والمطلوب والمصاريف الإدارية ومجلس الأمناء 1.5% خلال شهر من التخصيص، ثم 4 أقساط ربع سنوية على سنة بدون فوائد أولها بعد 3 شهور من نهاية فترة الاستكمال، ';
   else
-    base+='والمطلوب والمصاريف الإدارية خلال شهر من التخصيص، ثم 8 أقساط ربع سنوية للتكملة لحد 50%، و12 قسطًا ربع سنويًا للـ50% الباقية على 3 سنين بسعر البنك المركزي (القسط قبل الفوائد)، ';
+    base+='والمطلوب والمصاريف الإدارية ومجلس الأمناء 1.5% خلال شهر من التخصيص، ثم 8 أقساط ربع سنوية للتكملة لحد 50%، و12 قسطًا ربع سنويًا للـ50% الباقية على 3 سنين بسعر البنك المركزي (القسط قبل الفوائد)، ';
   base+='ووديعة الصيانة 10%'+(maintEstimated(p)?' (تقديرية، حسب قواعد المطور وتتأكد رسميًا قبل الدفع)':'')
     +' عند الاستلام — التسليم '+p.delivery+'.';
   return base;
@@ -2464,7 +2756,11 @@ function xlsxCell(r,c,cell){
   return '<c r="'+ref+'"'+s+' t="inlineStr"><is><t xml:space="preserve">'+xmlEsc(cell.v)+'</t></is></c>';
 }
 function favSheetXML(p){
-  var favs=favList(p.id),cols=xlsxColumns(),lastCol=colName(cols.length-1);
+  var favs=favList(p.id),favUnits=favs.map(function(k){return unitByKey(p,k)}),
+      cols=xlsxColumns(p,favUnits),lastCol=colName(cols.length-1);
+  var hasGarden=favUnits.some(function(u){return u[4]&&u[2]!==7});
+  var hasRoof=favUnits.some(function(u){return u[4]&&u[2]===7});
+  var hasModel=favUnits.some(function(u){return u[10]});
   var splitCol=Math.ceil(cols.length/2),splitName=colName(splitCol),prevName=colName(splitCol-1);
   function linkRow(){
     var cells=[];
@@ -2482,20 +2778,27 @@ function favSheetXML(p){
     +'% (فرصتها: '+(chanceOf(p,state.tier)||'متقاربة بين الشرائح')+') · سعر المتر قبل التميّز '+fmt(p.price)
     +' ج · التسليم '+p.delivery+' · '+favs.length+' وحدة مفضلة · تاريخ الشيت '+today,s:2}]});
   rows.push({h:66,cells:[{v:payScheduleNote(p)
-    +' الدفع بالدولار وهو الرقم الأساسي، وإجمالي الوحدة بالجنيه مرجع الملحق، والجنيه التقريبي بسعر '+fxRateText()
-    +' ج يوم '+FX_DATE+'، والنهائي بسعر يوم السداد. تنبيه: '+FAV_NOT_BOOKING+'.',s:2}]});
-  rows.push({h:52,cells:cols.map(function(c){return{v:c.h,s:3}})});
+    +' الدفع بالدولار وهو الرقم الأساسي، وإجمالي الوحدة بالجنيه مرجع الملحق، وإجمالي الوحدة بالدولار محسوب منه بسعر مرجع '+FX_REF
+    +' ج، والجنيه التقريبي بسعر '+fxRateText()+' ج يوم '+FX_DATE+'، والنهائي بسعر يوم السداد. الأرقام بالدولار مقربة لأقرب دولار. تنبيه: '+FAV_NOT_BOOKING+'.',s:2}]});
+  rows.push({h:60,cells:cols.map(function(c){return{v:c.h,s:3}})});
   favs.forEach(function(key,i){
     var u=unitByKey(p,key),c=calcFromTotal(u[8],state.tier);
     var cells=[
-      {v:i+1,s:8},{v:u[0],s:4},{v:aptNo(p,u),s:4},
+      {v:i+1,s:8},{v:u[0],s:5},{v:aptNo(p,u),s:5},
       {v:FLOOR_NAMES[u[2]]||('دور '+u[2]),s:9},
-      {v:u[3],s:5},{v:u[4]?u[4]:'—',s:u[4]?5:4},
-      {v:u[5],s:9},{v:u[6],s:6},
-      {v:p.price,s:5},{v:Math.round(u[7]),s:5},
+      {v:u[3],s:5}
+    ];
+    if(hasGarden)cells.push(u[4]&&u[2]!==7?{v:u[4],s:5}:{v:'—',s:4});
+    if(hasRoof)cells.push(u[4]&&u[2]===7?{v:u[4],s:5}:{v:'—',s:4});
+    cells.push(
+      {v:u[5],s:9},
+      /* النسبة كسر حقيقي (0.10) بتنسيق نسبة مئوية، عشان تطلع 10%
+         في كل التطبيقات — تخزينها 10 كان بيطلعها 1000% على الموبايل */
+      {v:u[6]/100,s:6},
+      {v:p.price,s:5},{v:u[7],s:14},
       {v:Math.round(u[8]),s:10},{v:Math.round(u[8]/FX_REF),s:7},
       {v:10000,s:7},{v:50,s:7}
-    ];
+    );
     if(state.tier===100)cells.push({v:-Math.round(c.discount/FX_REF),s:7});
     cells.push({v:Math.round(c.due/FX_REF),s:7});
     cells.push({v:Math.round(c.due/FX_REF*FX_TODAY),s:5});
@@ -2507,10 +2810,10 @@ function favSheetXML(p){
     cells.push({v:Math.round(c.fees/FX_REF),s:7});
     cells.push({v:Math.round(c.maint/FX_REF),s:7});
     cells.push({v:Math.round(c.allIn/FX_REF),s:7});
-    cells.push({v:state.tier,s:6});
+    cells.push({v:state.tier/100,s:6});
     cells.push({v:p.delivery,s:9});
-    cells.push({v:u[9],s:9});
-    cells.push({v:u[10]?u[10]:'—',s:9});
+    cells.push({v:u[9],s:15});
+    if(hasModel)cells.push({v:u[10]?u[10]:'—',s:4});
     rows.push({h:22,cells:cells});
   });
   rows.push({h:12,cells:[]});
@@ -2529,9 +2832,12 @@ function favSheetXML(p){
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
   +'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
   +'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-  +'<sheetViews><sheetView workbookViewId="0" rightToLeft="1">'
-  +'<pane ySplit="6" topLeftCell="A7" activePane="bottomLeft" state="frozen"/>'
-  +'<selection pane="bottomLeft" activeCell="A7" sqref="A7"/></sheetView></sheetViews>'
+  +'<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'
+  +'<sheetViews><sheetView workbookViewId="0" rightToLeft="1" zoomScale="85">'
+  +'<pane xSplit="3" ySplit="6" topLeftCell="D7" activePane="bottomRight" state="frozen"/>'
+  +'<selection pane="topRight" activeCell="D1" sqref="D1"/>'
+  +'<selection pane="bottomLeft" activeCell="A7" sqref="A7"/>'
+  +'<selection pane="bottomRight" activeCell="D7" sqref="D7"/></sheetView></sheetViews>'
   +'<sheetFormatPr defaultRowHeight="18"/><cols>'+colXml+'</cols>'
   +'<sheetData>'+body+'</sheetData>'
   /* حماية الشيت: الترويسة والتذييل مقفلين، وبيانات العميل مفتوحة،
@@ -2567,9 +2873,10 @@ function favSheetXML(p){
 function xlsxStylesXML(){
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
   +'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-  +'<numFmts count="3"><numFmt numFmtId="164" formatCode="#,##0"/>'
-  +'<numFmt numFmtId="165" formatCode="0.##&quot;%&quot;"/>'
-  +'<numFmt numFmtId="166" formatCode="#,##0&quot; $&quot;"/></numFmts>'
+  +'<numFmts count="4"><numFmt numFmtId="164" formatCode="#,##0"/>'
+  +'<numFmt numFmtId="165" formatCode="0.##%"/>'
+  +'<numFmt numFmtId="166" formatCode="#,##0&quot; $&quot;"/>'
+  +'<numFmt numFmtId="167" formatCode="#,##0.##"/></numFmts>'
   +'<fonts count="7">'
   +'<font><sz val="11"/><name val="Calibri"/></font>'
   +'<font><b/><sz val="16"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'
@@ -2590,9 +2897,9 @@ function xlsxStylesXML(){
   +'<top style="thin"><color rgb="FFDDE4EF"/></top>'
   +'<bottom style="thin"><color rgb="FFDDE4EF"/></bottom><diagonal/></border></borders>'
   +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-  +'<cellXfs count="14">'
+  +'<cellXfs count="16">'
   +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
-  +'<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>'
   +'<xf numFmtId="0" fontId="2" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>'
   +'<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
   +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment horizontal="center" vertical="center"/><protection locked="0"/></xf>'
@@ -2600,11 +2907,13 @@ function xlsxStylesXML(){
   +'<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment horizontal="center" vertical="center"/><protection locked="0"/></xf>'
   +'<xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment horizontal="center" vertical="center"/><protection locked="0"/></xf>'
   +'<xf numFmtId="0" fontId="4" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment horizontal="center" vertical="center"/><protection locked="0"/></xf>'
-  +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment horizontal="right" vertical="center"/><protection locked="0"/></xf>'
+  +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment horizontal="right" vertical="center" wrapText="1"/><protection locked="0"/></xf>'
   +'<xf numFmtId="164" fontId="4" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment horizontal="center" vertical="center"/><protection locked="0"/></xf>'
-  +'<xf numFmtId="0" fontId="1" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+  +'<xf numFmtId="0" fontId="1" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center" indent="1"/></xf>'
   +'<xf numFmtId="0" fontId="5" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
   +'<xf numFmtId="0" fontId="6" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+  +'<xf numFmtId="167" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment horizontal="center" vertical="center"/><protection locked="0"/></xf>'
+  +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment horizontal="left" vertical="center"/><protection locked="0"/></xf>'
   +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 }
 function sheetName(p){return p.name.replace(/[\[\]:*?\/\\]/g,' ').slice(0,31)}
@@ -2640,7 +2949,12 @@ function favWorkbookBlob(list){
       +sheets.map(function(s){
           return '<sheet name="'+xmlEsc(sheetName(s.p))+'" sheetId="'+s.idx+'" r:id="rId'+s.idx+'"/>';
         }).join('')
-      +'</sheets></workbook>'},
+      +'</sheets><definedNames>'
+      +sheets.map(function(s,i){
+          return '<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''
+            +xmlEsc(sheetName(s.p)).replace(/'/g,"''")+'\'!$1:$6</definedName>';
+        }).join('')
+      +'</definedNames></workbook>'},
     {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
       +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
       +sheets.map(function(s){
@@ -2784,8 +3098,12 @@ function favPatterns(p){
     else if(bldgCount>=4)add('bldg',64,'موزّع اختياراتي على عمارات كتير في المشروع ('+bldgCount+' عمارات)');
   }
   /* حديقة وتقسيم */
-  var gardenShare=units.filter(function(u){return u[4]>0}).length/units.length;
-  if(gardenShare>=0.7)add('garden',88,'بدوّر على وحدات بحديقة');
+  var extraUnits=units.filter(function(u){return u[4]>0});
+  if(extraUnits.length/units.length>=0.7){
+    var allRoof=extraUnits.every(function(u){return u[2]===7});
+    var allGarden=extraUnits.every(function(u){return u[2]!==7});
+    add('garden',88,'بدوّر على وحدات ب'+(allRoof?'رووف':allGarden?'حديقة':'حديقة أو رووف'));
+  }
   var ld=dominantOf(units.map(function(u){return u[5]}));
   if(ld.share>=0.8)add('layout',72,'مركّز على تقسيم '+ld.v);
   /* أقوى نمط من كل محور، لحد ٤ أنماط */
@@ -2808,7 +3126,7 @@ function favCoverText(list){
       return '• '+p.name+' — '+favList(p.id).length+' وحدة:\n'
         +favPatterns(p).map(function(t){return '  - '+t}).join('\n');
     }).join('\n')
-    +'\nالشيت الكامل بكل التفاصيل ملف إكسيل منفصل هنا في نفس المحادثة.';
+    +'\nالشيت الكامل بكل التفاصيل في ملف إكسيل Masarak-Favorites ببعته في نفس المحادثة، لو ما وصلكمش قولولي أبعته تاني.';
 }
 function canShareFiles(){
   try{
@@ -2877,39 +3195,32 @@ function openSendSheet(list){
   list=list.filter(function(p){return favList(p.id).length});
   if(!list.length){toast('حدد وحداتك المفضلة الأول');return}
   var can=canShareFiles(),total=favTotalOf(list);
-  /* لينك واتساب (wa.me) بيبعت كلام بس ومستحيل يرفع ملف، فالملف هو
-     الخطوة الأولى الإلزامية: مشاركة ملف من الموبايل لو متاحة، أو
-     تنزيل الشيت وبعدين رفعه مستند جوه واتساب. زرار الرسالة النصية
-     مقفول لحد ما خطوة الملف تتم، عشان ما يتبعتش كلام من غير ملف. */
+  /* واتساب ما بيبعتش ملف مع رسالة جاهزة في خطوة واحدة، فالإرسال
+     خطوتين واضحين من أول نظرة: الشيت ملف الأول، وبعده الرسالة.
+     زرار الرسالة مقفول لحد ما خطوة الملف تتم، عشان الرسالة ما
+     توصلش لوحدها على إن الشيت اتبعت وهو ما اتبعتش. */
   $('#sheet').innerHTML='<button class="mini x" id="sheetX" aria-label="اقفل">✕</button>'
-  +'<h3>ابعت مفضلتك واتساب — الملف الأول</h3>'
-  +'<p class="lead">الشيت فيه كل التفاصيل على استكمال '+state.tier+'%، والرسالة أهم تفاصيل اختياراتك بس. الملف بيتبعت لوحده الأول في الخطوة ١، وبعد ما يوصل تبعت الرسالة في الخطوة ٢ — عشان واتساب ما يوقعش الملف لو اتبعتوا مع بعض.</p>'
-  +favNoticeHTML()
-  +sendSummaryHTML(list)
-  +'<div class="patternbox"><b>الرسالة اللي هتوصلنا:</b>\n'+esc(favCoverText(list))+'</div>'
+  +'<h3>ابعت مفضلتك لمسارك واتساب</h3>'
+  +'<p class="lead">مفضلتك '+total+' وحدة على استكمال '+state.tier+'%. خطوتين بس: <b>الشيت ملف الأول، وبعده الرسالة</b> — واتساب ما بيبعتهمش مع بعض في خطوة واحدة. الرسالة فيها أهم تفاصيل اختياراتك، والتفاصيل كلها في الشيت.</p>'
   +(can
     ?'<ol class="sendsteps">'
       +'<li id="sendStep1">ابعت الشيت <b>ملف لوحده</b>: هيفتحلك مشاركة الموبايل، اختار <b>واتساب</b> وبعدين <b>مسارك (01107833770)</b> ودوس إرسال، وبعدين ارجع هنا.'
       +'<button class="btn wa send-primary" id="sendShareBtn">١ · ابعت الشيت ملف واتساب</button>'
-      +'<small>الملف بيتبعت لوحده من غير كلام معاه، عشان واتساب ما ياخدش الكلام ويوقع الملف.</small></li>'
-      +'<li id="sendStep2">بعد ما الملف يوصل، ابعت الرسالة دي لوحدها في نفس المحادثة.'
+      +'<div class="send-alt"><b>مسارك مش ظاهر في قائمة المشاركة؟</b> الرقم مش محفوظ عندك. احفظ الشيت عندك، وارفعه مستند من المشبك في محادثة مسارك في الخطوة ٢.'
+      +'<button class="btn navy secondary" id="sendDlBtn">احفظ الشيت عندي الأول</button></div></li>'
+      +'<li id="sendStep2"><span id="sendStep2Text">بعد ما الملف يوصل، ابعت الرسالة دي لوحدها في نفس المحادثة.</span>'
       +'<a class="btn wa secondary locked" id="sendWaBtn" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" href="'+waLink(favCoverText(list))+'">٢ · ابعت الرسالة النصية</a></li>'
       +'</ol>'
-      +'<div class="send-secondary"><button class="btn ghost" id="sendDlBtn">احفظ نسخة الشيت عندي</button></div>'
     :'<ol class="sendsteps">'
-      +'<li id="sendStep1">احفظ الشيت ملف على موبايلك الأول.'
-      +'<button class="btn navy send-primary" id="sendDlBtn">١ · احفظ شيت المفضلة إكسيل</button>'
-      +'<small>في التنزيلات باسم Masarak-Favorites. من غير الخطوة دي مافيش ملف يترفع.</small></li>'
+      +'<li id="sendStep1">احفظ الشيت ملف على موبايلك الأول، في التنزيلات باسم Masarak-Favorites.'
+      +'<button class="btn navy send-primary" id="sendDlBtn">١ · احفظ شيت المفضلة إكسيل</button></li>'
       +'<li id="sendStep2">افتح واتساب مسارك، والرسالة هتلاقيها مكتوبة جاهزة. <b>قبل ما تدوس إرسال</b> دوس المشبك ← <b>مستند</b> ← اختار Masarak-Favorites من التنزيلات وابعت الملف، وبعدين ابعت الرسالة.'
       +'<a class="btn wa secondary locked" id="sendWaBtn" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1" href="'+waLink(favCoverText(list))+'">٢ · افتح واتساب مسارك وارفع الشيت مستند</a>'
-      +'<small>الزرار ده بيفتح المحادثة بالكلام بس، والملف بيترفع بإيدك من المشبك زي ما هو مكتوب فوق.</small>'
-      +(inAppBrowser()?'<small>لو الشيت ما ظهرش في التنزيلات، المتصفح اللي جوه التطبيق بيمنع حفظ الملفات أحيانًا: افتح نفس اللينك في متصفح الموبايل وحدد مفضلتك هناك من جديد، لأن اختياراتك محفوظة هنا بس.</small>':'')
+      +'<small>الزرار بيفتح محادثة مسارك على طول حتى لو الرقم مش محفوظ عندك، وبيفتحها بالكلام بس — الملف بيترفع بإيدك من المشبك.</small>'
+      +(inAppBrowser()?'<small>لو الشيت ما ظهرش في التنزيلات، افتح نفس اللينك في متصفح الموبايل وحدد مفضلتك هناك من جديد، لأن اختياراتك محفوظة هنا بس.</small>':'')
       +'</li>'
-      +'</ol>')
-  +'<p class="note">الشيت فيه '+total+' وحدة'
-  +(list.length>1?'، كل مشروع في ورقة':'')
-  +'. غيّرت حاجة؟ عدّل مفضلتك الأول.</p>';
-  openSheetUI('ابعت مفضلتك واتساب — الملف الأول');
+      +'</ol>');
+  openSheetUI('ابعت مفضلتك لمسارك واتساب');
   $('#sheetX').onclick=closeSheet;
   var waBtn=document.getElementById('sendWaBtn');
   function unlockWa(msg){
@@ -2927,19 +3238,21 @@ function openSendSheet(list){
       if(first)first.focus({preventScroll:false});
     }
   });
-  /* الملف اتحفظ عند العميل بس لسه ما وصلناش: الخطوة ٢ لازم تبقى
-     رفع مستند من المشبك، مش إرسال رسالة نصية لوحدها */
+  /* الملف اتحفظ عند العميل بس لسه ما وصلناش: الخطوة ٢ رفع مستند
+     من المشبك قبل الرسالة، مش رسالة نصية لوحدها */
   function markDownloaded(){
     if(shareBtn)shareBtn.textContent='✓ اتحفظ الشيت عندك — ارفعه مستند من المشبك في الخطوة ٢';
-    if(waBtn)waBtn.textContent='٢ · افتح واتساب مسارك وارفع الشيت مستند من المشبك';
+    var s2=document.getElementById('sendStep2Text');
+    if(s2)s2.innerHTML='افتح محادثة مسارك من الزرار ده، و<b>قبل ما تبعت الرسالة</b> دوس المشبك ← <b>مستند</b> ← اختار Masarak-Favorites من التنزيلات وابعت الملف، وبعدين ابعت الرسالة المكتوبة جاهزة.';
+    if(waBtn)waBtn.textContent='٢ · افتح محادثة مسارك وارفع الشيت مستند من المشبك';
     unlockWa('اتحفظ الشيت عندك. دوس الخطوة ٢ وارفعه مستند من المشبك قبل إرسال الرسالة.');
   }
   var shareBtn=document.getElementById('sendShareBtn');
   if(shareBtn)shareBtn.onclick=function(){
     shareFavSheet(list,true,function(outcome){
       if(outcome==='shared'){
-        shareBtn.textContent='✓ اتبعت الشيت ملف — كمّل الخطوة ٢ وابعت الرسالة';
-        unlockWa('اتشارك الشيت ملف. دلوقتي ابعت الرسالة بالخطوة ٢.');
+        shareBtn.textContent='✓ اتشارك الشيت ملف — لو بعتّه لمسارك، كمّل الخطوة ٢';
+        unlockWa('اتشارك الشيت ملف. لو بعتّه لمسارك، ابعت الرسالة بالخطوة ٢.');
       }else markDownloaded();
     });
   };
@@ -2978,35 +3291,75 @@ function bindExportButtons(root){
 }
 
 /* ---------- شاشة الوحدة المنبثقة ---------- */
+/* شاشة تفاصيل الشقة: كل تفاصيلها من الملحق، والعميل يختار شريحة
+   الاستكمال اللي تناسبه من جواها ويشوف هيدفع قد إيه كل قد إيه
+   بحسبتها كاملة، ويضيفها لمفضلته من نفس الشاشة من غير ما تقفل. */
 function openUnitSheet(p,key){
-  var u=unitByKey(p,key),c=calcFromTotal(u[8],state.tier);
-  var favs=favList(p.id),idx=favs.indexOf(key);
-  $('#sheet').innerHTML='<button class="mini x" id="sheetX" aria-label="اقفل">✕</button>'
-  +'<h3>'+esc(unitTitle(p,u))+'</h3>'
-  +'<p class="lead">من ملحق الأسعار الرسمي · كود الوحدة '+esc(u[9])+(u[10]?' · نموذج '+esc(u[10]):'')+'</p>'
-  +'<div class="kv">'
-  +'<div>المساحة<b>'+u[3]+' م²'+(u[4]?' + حديقة '+u[4]+' م²':'')+'</b></div>'
-  +'<div>التقسيم<b>'+esc(u[5])+'</b></div>'
-  +'<div>التميّز<b>'+u[6]+'%</b></div>'
-  +'<div>سعر المتر بعد التميّز<b>'+fmt(u[7])+' ج</b></div>'
-  +(u[4]?'<div>منها قيمة الحديقة/التراس ضمن الإجمالي<b>'+usd(u[8]-u[3]*u[7])+' $</b></div>':'')
-  +'<div>إجمالي الوحدة<b>'+usd(u[8])+' $</b></div>'
-  +'<div>بالجنيه تقريبًا<b>'+egpApprox(u[8])+'</b></div>'
-  +'</div>'
-  +'<div class="lbl" style="margin-top:18px">حسبتها على شريحتك — استكمال '+state.tier+'%</div>'
-  +linesHTML(p,state.tier,c)
-  +'<p class="note">'+rateNote()+'</p>'
-  +'<div class="sheetfavrow">'+heartBtnHTML(key,idx>=0,'عمارة '+u[0]+' شقة '+aptNo(p,u))
-  +'<span>'+(idx>=0?'في مفضلتك · دوس القلب للإزالة':'دوس القلب تضيفها لمفضلتك')+'</span></div>'
-  +'<div class="btnrow"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(interestMsg(p))+'">مهتم بالمشروع — كلمني واتساب</a></div>'
-  +'<p class="note">استخرج الشيت من «المفضلة» لما تخلص اختيارك.</p>';
+  var u=unitByKey(p,key);
+  if(!u)return;
+  function sheetHTML(){
+    var c=calcFromTotal(u[8],state.tier),on=favList(p.id).indexOf(key)>=0;
+    var pay={100:'خصم كاش 10% لو السداد خلال شهر من التخصيص',
+             50:'النص التاني 4 أقساط ربع سنوية على سنة بدون فوائد',
+             25:'تكملة لـ50% على 8 أقساط، والباقي على 3 سنين بسعر البنك المركزي'};
+    return '<button class="mini x" id="sheetX" aria-label="اقفل">✕</button>'
+    +'<h3>'+esc(unitTitle(p,u))+'</h3>'
+    +'<p class="lead">من ملحق الأسعار الرسمي · كود الوحدة '+esc(u[9])+(u[10]?' · نموذج '+esc(u[10]):'')+'</p>'
+    +'<div class="kv">'
+    +'<div>المساحة<b>'+u[3]+' م²'+(u[4]?' + '+extraLabel(u):'')+'</b></div>'
+    +'<div>التقسيم<b>'+esc(u[5])+'</b></div>'
+    +'<div>التميّز<b>'+u[6]+'%</b></div>'
+    +'<div>سعر المتر بعد التميّز<b>'+fmt(u[7])+' ج</b></div>'
+    +(u[4]?'<div>منها قيمة '+(u[2]===7?'الروف':'الحديقة/التراس')+' ضمن الإجمالي<b>'+usd(u[8]-u[3]*u[7])+' $</b></div>':'')
+    +'<div>إجمالي الوحدة شامل التميّز<b>'+usd(u[8])+' $</b></div>'
+    +'<div>بالجنيه تقريبًا<b>'+egpApprox(u[8])+'</b></div>'
+    +'<div>التسليم<b>'+esc(p.delivery)+'</b></div>'
+    +'</div>'
+    +'<div class="lbl" style="margin-top:18px">شريحة الاستكمال اللي تناسبك</div>'
+    +'<p class="tiernote" style="margin:0 0 10px">دي النسبة اللي هتدفعها من تمن الشقة خلال شهر من التخصيص، وكل ما علت علت أولويتك في اختيار الشقة. غيّرها والحسبة تحت تتظبط على طول.</p>'
+    +'<div class="tiergrid">'+[100,50,25].map(function(t){
+        var ch=chanceOf(p,t);
+        return '<button class="tierbtn'+(state.tier===t?' on':'')+'" data-sheet-tier="'+t+'" aria-pressed="'+(state.tier===t)+'">'
+        +'<span class="tp">'+t+'%</span><span class="tc '+(ch?chanceCls(ch):'off')+'" style="display:block">'
+        +(ch?esc(ch):'فرصة متقاربة')+'</span></button>';
+      }).join('')+'</div>'
+    +'<p class="tiernote"><b>شريحة '+state.tier+'%:</b> '+pay[state.tier]+'. الأولوية في الاختيار: 100% ثم 50% ثم 25%.</p>'
+    +(chanceOf(p,state.tier)==='ملهاش فرصة'
+      ?'<div class="warn">تنبيه: شريحة '+state.tier+'% ملهاش فرصة عمليًا في '+esc(p.name)+'. الدخول الحقيقي محتاج 100%.</div>'
+      :'')
+    +tierWarnHTML()
+    +'<div class="lbl" style="margin-top:16px">هتدفع قد إيه كل قد إيه — استكمال '+state.tier+'%</div>'
+    +linesHTML(p,state.tier,c)
+    +'<p class="note">'+rateNote()+'</p>'
+    +'<div class="sheetfavrow">'+heartBtnHTML(key,on,'عمارة '+u[0]+' شقة '+aptNo(p,u))
+    +'<span id="sheetFavText">'+(on?'في مفضلتك · دوس القلب للإزالة':'دوس القلب تضيفها لمفضلتك')+'</span></div>'
+    +'<div class="btnrow"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(interestMsg(p))+'">مهتم بالمشروع — كلمني واتساب</a></div>'
+    +'<p class="note">استخرج الشيت من «المفضلة» لما تخلص اختيارك.</p>';
+  }
+  function bindSheet(){
+    $('#sheetX').onclick=closeSheet;
+    $('#sheet').querySelectorAll('[data-sheet-tier]').forEach(function(b){
+      b.onclick=function(){
+        setTier(+b.getAttribute('data-sheet-tier'));
+        var st=$('#sheet').scrollTop;
+        $('#sheet').innerHTML=sheetHTML();bindSheet();
+        $('#sheet').scrollTop=st;
+        /* الشريحة اتغيرت: حدّث شريط الشرائح ومبالغ الكروت ورا الشاشة */
+        refreshTier(p);refreshProjectBody(p);
+        var nb=$('#sheet').querySelector('[data-sheet-tier="'+state.tier+'"]');
+        if(nb)nb.focus({preventScroll:true});
+      };
+    });
+    $('#sheet').querySelector('[data-heart]').onclick=function(){
+      toggleFav(p,key);
+      var on=favList(p.id).indexOf(key)>=0;
+      var t=document.getElementById('sheetFavText');
+      if(t)t.textContent=on?'في مفضلتك · دوس القلب للإزالة':'دوس القلب تضيفها لمفضلتك';
+    };
+  }
+  $('#sheet').innerHTML=sheetHTML();
   openSheetUI(unitTitle(p,u));
-  $('#sheetX').onclick=closeSheet;
-  $('#sheet').querySelector('[data-heart]').onclick=function(){
-    closeSheet();toggleFav(p,key);
-    var h=document.querySelector('[data-heart="'+key+'"]');
-    if(h)h.focus({preventScroll:true});
-  };
+  bindSheet();
 }
 function openSheetUI(label){
   document.documentElement.classList.add('sheet-open');
@@ -3165,10 +3518,10 @@ function renderConsult(){
     return PROJECTS.some(function(p){return p.city===c})});
   var favCard='<div class="card consultfavcard"><div class="lbl">عايز تضيف مفضلة لاستشارتك؟</div>'
     +(favs.length
-      ?'<p class="lead">عندك مفضلة محددة: '+favsTotal+' وحدة. روح لصفحة المفضلة تعدّلها أو تنزّل شيتها، أو ادخل استشارتها تبعتهالنا في خطوتين ونتناقش فيها معاك.</p>'
+      ?'<p class="lead">عندك مفضلة محددة: '+favsTotal+' وحدة. ابعتهالنا لمسارك على طول من هنا ونتناقش فيها معاك، أو روح لصفحة المفضلة تعدّلها وتحفظ شيتها.</p>'
         +sendSummaryHTML(favs)
-        +'<div class="btnrow"><button class="btn orange" id="cGoFav">روح لصفحة المفضلة ←</button>'
-        +'<button class="btn ghost" id="cGoConsultFav">استشارة المفضلة — ابعتها في خطوتين ←</button></div>'
+        +'<div class="btnrow"><button class="btn wa" data-send-all>ابعت مفضلتي لمسارك واتساب</button>'
+        +'<button class="btn ghost" id="cGoFav">روح لصفحة المفضلة ←</button></div>'
       :'<p class="lead">لسه ما حددتش مفضلة. إضافة المفضلة هتنقلك لصفحة المفضلة، ومنها تفتح مشروع وتختار العمارة والدور وتدوس القلب جنب الشقق اللي تعجبك، وبعدين تبعتهالنا ونتناقش فيها.</p>'
         +'<div class="btnrow"><button class="btn orange" id="cGoFav">إضافة مفضلة ← صفحة المفضلة</button></div>')
     +'</div>';
@@ -3206,59 +3559,6 @@ function renderConsult(){
   };
   var goFav=document.getElementById('cGoFav');
   if(goFav)goFav.onclick=function(){go('fav')};
-  var goCF=document.getElementById('cGoConsultFav');
-  if(goCF)goCF.onclick=function(){go('consultFav')};
-  observeReveals($('#app'));
-}
-
-/* ---------- استشارة المفضلة: من صفحة المفضلة، تبعت الشيت وأهم التفاصيل ---------- */
-function renderConsultFav(){
-  var list=favProjects(),total=favTotal();
-  if(!total){
-    $('#app').innerHTML='<button class="back" id="cfBack">→ صفحة المفضلة</button>'
-    +'<h2 class="page" style="margin-top:0">استشارة المفضلة</h2>'
-    +'<div class="card consultfavcard"><div class="lbl">لسه ما حددتش مفضلة</div>'
-    +'<p class="lead">من صفحة المفضلة اختار مشروع، وبعده العمارة والدور، ودوس القلب جنب الشقق اللي تعجبك، وبعدين ارجع هنا تبعتلنا مفضلتك ونتناقش فيها معاك.</p>'
-    +favNoticeHTML()
-    +'<div class="btnrow"><button class="btn orange" id="cfGoOff">حدد مفضلتي من صفحة المفضلة ←</button>'
-    +'<button class="btn ghost" id="cfGoConsult">روح للاستشارة العامة</button></div></div>';
-    document.getElementById('cfBack').onclick=function(){go('fav')};
-    document.getElementById('cfGoOff').onclick=function(){go('fav')};
-    document.getElementById('cfGoConsult').onclick=function(){go('consult')};
-    observeReveals($('#app'));
-    return;
-  }
-  $('#app').innerHTML='<button class="back" id="cfBack">→ صفحة المفضلة</button>'
-  +'<h2 class="page" style="margin-top:0">استشارة المفضلة</h2>'
-  +'<p class="lead">دي مفضلتك '+total+' وحدة. ابعتهالنا هنا في خطوتين بالشيت وأهم تفاصيل اختياراتك، وهنراجعها معاك ونتكلم في الماستر بلان وفرصتك وخدمة أسبقية الحجز قبل التسجيل.</p>'
-  +favNoticeHTML()
-  +'<div class="card sendcard"><div class="lbl">تفاصيل اختياراتك</div>'
-  +sendSummaryHTML(list)
-  +list.map(pickChipsHTML).join('')
-  +'<div class="lbl" style="margin-top:14px">شريحة الاستكمال <small>— الشيت والرسالة بيطلعوا عليها</small></div>'
-  +'<div class="chips">'+[100,50,25].map(function(t){
-      return '<button class="chip'+(state.tier===t?' on':'')+'" aria-pressed="'+(state.tier===t)+'" data-cftier="'+t+'">استكمال '+t+'%</button>';
-    }).join('')+'</div>'
-  +'<div class="patternbox" id="cfPattern"><b>أهم تفاصيل اختياراتك اللي هتوصلنا:</b>\n'+esc(favCoverText(list))+'</div>'
-  +'<div class="btnrow"><button class="btn wa send-primary" data-send-all>ابعت مفضلتي واتساب في خطوتين — الشيت وأهم التفاصيل</button></div>'
-  +'<p class="note">تنزيل الشيت ومشاركته من صفحة المفضلة في «استخراج المفضلة». الماستر بلان بيتناقش في الاستشارة بس، ومش معروض في الأبليكيشن.</p>'
-  +'<div class="btnrow"><button class="btn ghost" id="cfGoFav">عدّل أو نزّل أو شاير من صفحة المفضلة</button>'
-  +'<button class="btn ghost" id="cfGoOff">زوّد وحدات من صفحة المفضلة</button></div></div>'
-  +'<footer>مسارك إلى الإسكان — الأرقام من كراسة الشروط والملحقات الرسمية.<br>'+rateNote()+'</footer>';
-  document.getElementById('cfBack').onclick=function(){go('fav')};
-  document.getElementById('cfGoFav').onclick=function(){state.favFocus='__extract__';go('fav')};
-  document.getElementById('cfGoOff').onclick=function(){go('fav')};
-  $('#app').querySelectorAll('[data-cftier]').forEach(function(b){
-    b.onclick=function(){
-      setTier(+b.getAttribute('data-cftier'));
-      $('#app').querySelectorAll('[data-cftier]').forEach(function(x){
-        var on=+x.getAttribute('data-cftier')===state.tier;
-        x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));
-      });
-      var pat=document.getElementById('cfPattern');
-      if(pat)pat.innerHTML='<b>أهم تفاصيل اختياراتك اللي هتوصلنا:</b>\n'+esc(favCoverText(list));
-    };
-  });
   bindExportButtons($('#app'));
   observeReveals($('#app'));
 }
